@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="booting">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -525,9 +525,9 @@ html.sndon .sndhint{display:none}
 /* ---------- 开始画面：封面插画 + 毛笔 logo 入场动画 ---------- */
 #app.scr-title{padding:0}
 .tscr2{position:relative;flex:1;min-height:0;overflow:hidden;background:#0d1420}
-.cover{position:absolute;inset:0;background:#0d1420 url(assets/cover_v.jpg) center 70%/cover no-repeat;animation:coverIn 2.4s var(--out) both}
+.cover{position:absolute;inset:0;background:#0d1420 url(assets/cover_v.jpg) center 70%/cover no-repeat;animation:coverIn 2.8s var(--out) backwards;transition:filter 1s var(--out),transform 1.2s var(--out)}
 .cover::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 75% 45% at 50% 18%,rgba(8,12,22,.55),rgba(8,12,22,0) 70%),linear-gradient(transparent 62%,rgba(8,10,16,.75))}
-@keyframes coverIn{from{opacity:0;transform:scale(1.14);filter:brightness(.3) saturate(.6)}60%{opacity:1}to{opacity:1;transform:none;filter:none}}
+@keyframes coverIn{from{opacity:0;transform:scale(1.12);filter:brightness(.2) saturate(.5) blur(6px)}45%{opacity:1;filter:brightness(.55) saturate(.8) blur(1px)}to{opacity:1;transform:none;filter:none}}
 .embers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .embers i{position:absolute;bottom:26%;width:4px;height:4px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 8px 2px rgba(255,160,60,.7);opacity:0;animation:ember var(--d) linear var(--s) infinite}
 @keyframes ember{0%{opacity:0;transform:translate(0,0) scale(1)}10%{opacity:.9}100%{opacity:0;transform:translate(var(--x),-46vh) scale(.3)}}
@@ -549,8 +549,8 @@ html.sndon .sndhint{display:none}
 @keyframes lineIn{to{transform:scaleX(1)}}
 @keyframes diaIn{to{transform:rotate(225deg) scale(1)}}
 .ltag{font-family:Brush,serif;font-size:clamp(20px,5vw,32px);letter-spacing:.3em;color:#e6cfa0;margin-top:.2em;animation:fadeIn .8s var(--out) 2.8s both;-webkit-font-smoothing:antialiased}
-.tmenu{position:absolute;left:0;right:0;bottom:6vh;display:flex;flex-direction:column;align-items:center;gap:6px;animation:menuIn .7s var(--out) 3.1s both}
-@keyframes menuIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.tmenu{position:absolute;left:0;right:0;bottom:6vh;display:flex;flex-direction:column;align-items:center;gap:6px;animation:menuIn 1s var(--out) 3.1s backwards}
+@keyframes menuIn{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .tmenu .start{margin:0;animation:startGlow 2.4s ease-in-out 4s infinite}
 @keyframes startGlow{50%{box-shadow:0 0 0 4px #3b2414,0 8px 0 #1e110a,0 0 28px 6px rgba(247,201,72,.5)}}
 .tmenu .linkb{color:#f3e3bf;text-shadow:0 2px 0 #000}
@@ -570,9 +570,37 @@ html.sndon .sndhint{display:none}
   .tmenu{left:auto;right:4vw;bottom:5vh;width:auto;align-items:flex-end}
 }
 @media (prefers-reduced-motion:reduce){.cover,.logo2 *,.lzh,.tmenu,.embers i{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}.embers{display:none}}
+
+/* ---------- 加载页：全黑 + logo ---------- */
+#boot{position:fixed;inset:0;z-index:200;background:#000;display:grid;place-items:center;color:#f3e3bf}
+#boot .bl{display:flex;flex-direction:column;align-items:center}
+#boot .bz{font-family:Brush,serif;font-size:clamp(84px,17vw,150px);line-height:1;letter-spacing:.04em;opacity:0;-webkit-font-smoothing:antialiased;animation:bootIn 1.8s var(--out) .25s forwards,bootGlow 3.2s ease-in-out 2s infinite}
+#boot .be{font-family:Quest,serif;font-size:clamp(18px,3.4vw,28px);letter-spacing:.55em;margin:.5em 0 0 .55em;opacity:0;animation:bootSub 1.4s var(--out) 1s forwards;-webkit-font-smoothing:antialiased}
+#boot .bbar{width:clamp(90px,16vw,140px);height:1px;margin-top:34px;background:rgba(201,168,106,.16);overflow:hidden;opacity:0;animation:fadeIn 1s var(--out) 1.4s forwards}
+#boot .bbar i{display:block;height:100%;background:linear-gradient(90deg,rgba(201,168,106,.2),#e8cf98);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .9s var(--out)}
+@keyframes bootIn{from{opacity:0;filter:blur(16px);letter-spacing:.32em;transform:scale(.96)}to{opacity:1;filter:blur(0);letter-spacing:.04em;transform:none}}
+@keyframes bootSub{from{opacity:0;letter-spacing:.9em}to{opacity:.72;letter-spacing:.55em}}
+@keyframes bootGlow{50%{text-shadow:0 0 28px rgba(255,200,130,.28)}}
+#boot.done .bl{animation:bootOut 1s var(--io) forwards}
+#boot.done{animation:fadeOut 1.2s var(--io) .55s forwards;pointer-events:none}
+@keyframes bootOut{to{opacity:0;filter:blur(12px);transform:scale(1.06)}}
+html.booting .tscr2,html.booting .tscr2 *{animation-play-state:paused!important}
+/* 主页：打开设置时背景柔和退后 */
+.logo2,.tmenu{transition:opacity .6s var(--out),filter .6s var(--out),transform .7s var(--out)}
+.tscr2.setting .cover{filter:blur(5px) brightness(.5) saturate(.8);transform:scale(1.05)}
+.tscr2.setting .logo2,.tscr2.setting .tmenu,.tscr2.setting .embers{opacity:0;filter:blur(10px);transform:translateY(-12px);pointer-events:none}
+.embers{transition:opacity .6s var(--out)}
+.setupov{background:rgba(6,8,14,.28)!important;backdrop-filter:none!important;animation-duration:.5s!important}
+.setupov .ovc{animation:sheetIn .6s var(--out) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(28px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* 主页 ⇄ 游戏：黑幕淡入淡出 */
+.curtain{position:fixed;inset:0;z-index:150;background:#000;pointer-events:none;opacity:0;transition:opacity .55s var(--io)}
+.curtain.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#boot *{animation:none!important;opacity:1!important}#boot.done{animation:fadeOut .2s forwards}}
 </style>
 </head>
 <body>
+<div id="boot" aria-label="心声 Our Voice 正在加载"><div class="bl"><div class="bz">心声</div><div class="be">OUR&nbsp;VOICE</div><div class="bbar"><i></i></div></div></div>
 <canvas id="fx"></canvas>
 <script src="peerjs.min.js"></script>
 <script src="morphdom.min.js"></script>
@@ -1200,7 +1228,7 @@ function meter(v,max,red){let h='';for(let i=0;i<max;i++)h+=`<i class="${i<v?'on
 function renderSetup(){
   const vine=SCENE_T.vine,tab=ONLINE()?'online':(UIST.tab||(qs.get('room')?'online':'solo'));
   if(UIST.setup==null)UIST.setup=!!qs.get('room')||ONLINE();
-  return `<div class="tscr2 ${UIST.skipIntro?'skip':''}">
+  return `<div class="tscr2 ${UIST.skipIntro?'skip':''} ${UIST.setup?'setting':''}">
     <div class="cover" aria-hidden="true"></div>
     <div class="embers" aria-hidden="true"><i style="left:40%;--d:6.8s;--s:2.4s;--x:-34px"></i><i style="left:24%;--d:6.4s;--s:0.6s;--x:34px"></i><i style="left:23%;--d:6.7s;--s:1.3s;--x:-29px"></i><i style="left:47%;--d:5.0s;--s:1.4s;--x:30px"></i><i style="left:47%;--d:3.7s;--s:3.4s;--x:-12px"></i><i style="left:60%;--d:5.7s;--s:5.7s;--x:33px"></i><i style="left:57%;--d:4.9s;--s:5.9s;--x:-35px"></i><i style="left:55%;--d:6.5s;--s:1.7s;--x:-22px"></i><i style="left:54%;--d:3.9s;--s:1.9s;--x:-17px"></i><i style="left:26%;--d:5.5s;--s:3.8s;--x:7px"></i><i style="left:26%;--d:5.4s;--s:0.4s;--x:-33px"></i><i style="left:59%;--d:4.2s;--s:4.1s;--x:14px"></i><i style="left:69%;--d:4.6s;--s:3.5s;--x:18px"></i><i style="left:43%;--d:4.5s;--s:4.8s;--x:-9px"></i><i style="left:25%;--d:5.5s;--s:3.2s;--x:3px"></i><i style="left:66%;--d:5.1s;--s:3.7s;--x:-31px"></i></div>
     <div class="logo2">
@@ -1498,7 +1526,9 @@ function bldInfo(id){
   if(S.mode==='scen'){if(id==='school'&&dec(0))ban='女性不能进';if((id==='market'||id==='clinic')&&dec(2))ban='女性不能进';if(!ban&&dec(3))ban='女性要有人陪着才能去'}
   return `<b>${L.n}</b><p class="bi-get">${L.d()}</p>
     <p class="bi-s">位置 ${'<i class="bi-pip f"></i>'.repeat(occ.length)}${'<i class="bi-pip"></i>'.repeat(Math.max(0,free))} ${free>0?`还剩 ${free} 个`:'满了：可以花 1 信任借位'}</p>${RULE_LOCS.includes(id)?`<p class="bi-s">${w>=0?`主导：${pname(S.P[w])}（季末 +1 分）`:'现在没人主导'}${tk?`<br>这里有：${tk}`:''}${(S.tok[id]||[]).some(t=>t.k==='club')?'<br>别人进来要交猫头鹰 1 知识':''}</p>`:''}${ban?`<p class="bi-ban">${ban}</p>`:''}`}
-let SCREEN='',LASTOV='';
+let SCREEN='',LASTOV='',CUR=null;
+function curtain(on){if(reduce)return;if(!CUR){CUR=document.createElement('div');CUR.className='curtain';document.body.append(CUR)}CUR.getBoundingClientRect();CUR.classList.toggle('on',on)}
+function toGame(f){if(reduce||!$('.tscr2'))return f();curtain(true);sfx('swish');setTimeout(f,560)}
 function screenHtml(night){if(!S){if(!SCENE_T.vine)SCENE_T.vine=makeVine();return renderSetup()}if(night)return renderReveal();if(S.phase==='play'||S.phase==='council')return renderGame();return renderEnd()}
 const NUMQ=[];
 function morphOpts(){return{getNodeKey:n=>n.id||null,
@@ -1518,6 +1548,7 @@ function render(){
     {const tc=$('#tscene');if(tc)tc.style.display='none'}
     if(S)mountMap(night);
     fitMap();tweenNums()};
+  if(SCREEN==='title'&&scr!=='title'&&!reduce){curtain(true);setTimeout(()=>curtain(false),120)}
   if(SCREEN&&scr!==SCREEN&&scr!=='reveal'&&SCREEN!=='title'&&document.startViewTransition&&!reduce){SCREEN=scr;document.startViewTransition(apply)}else{SCREEN=scr;apply()}
   setTheme(musicFor());runFX();S&&(S.jp=null,S.newCard=null);
   const ov=$('.ov:not(.leave)'),oid=ov?ov.id:'';if(oid&&oid!==LASTOV){const fb=ov.querySelector('.btn:not(.ghost):not(:disabled)');if(fb)setTimeout(()=>fb.focus({preventScroll:true}),60)}LASTOV=oid;
@@ -1554,7 +1585,7 @@ const ACT={
   side:v=>{if(UIST.side!==v)sfx('swish');UIST.side=v;render()},zoom:()=>{UIST.zoom=!UIST.zoom;render()},rvn:()=>{U.rv=(U.rv||0)+1;render()},rvp:()=>{U.rv=Math.max(0,(U.rv||0)-1);render()},howto:()=>{UIST.tut=0;render()},tutn:()=>{if(UIST.tut<TUTN-1){UIST.tut++;sfx('tick');render()}else tutEnd()},tutp:()=>{UIST.tut=Math.max(0,UIST.tut-1);render()},tutx:()=>tutEnd(),coachx:()=>coachDone(),retut:()=>{UIST.set=false;UIST.tut=0;LS.set('ov_coach','');COACH.on=false;COACH.placed=COACH.built=COACH.council=false;render()},
   set:()=>{UIST.set=!UIST.set;render()},
   n:v=>{SET.n=+v;render()},me:v=>{SET.me=v;sfx('sel');render()},mode:v=>{SET.mode=v;if(NET.mode==='host')broadcastLobby();render()},
-  start:()=>{if(NET.mode==='client')return toast('等房主开始');if(NET.mode==='host'){if(NET.lobby.length<2)return toast('至少要 2 个人');SET.n=NET.lobby.length}newGame()},
+  start:()=>{if(NET.mode==='client')return toast('等房主开始');if(NET.mode==='host'){if(NET.lobby.length<2)return toast('至少要 2 个人');SET.n=NET.lobby.length}toGame(newGame)},
   tab:v=>{UIST.tab=v;render()},host:()=>hostRoom(),join:()=>{const c=($('#rc')||{}).value||'';if(c.trim().length<4)return toast('输入 4 位房间码');joinRoom(c.trim())},
   copy:()=>{const u=location.origin+location.pathname+'?room='+NET.code;try{navigator.clipboard.writeText(u);toast('邀请链接已复制')}catch(e){toast(u)}},
   leave:()=>leaveRoom(),
@@ -1585,7 +1616,20 @@ const ACT={
 };
 function auWake(){auInit();if(AU.ctx&&AU.ctx.state!=='running')AU.ctx.resume().then(()=>{document.documentElement.classList.add('sndon')}).catch(()=>{});else document.documentElement.classList.add('sndon')}
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,auWake,{capture:true,passive:true}));
-const T0=performance.now();let INKED=0;const ink=()=>{if(INKED||S)return;INKED=1;document.documentElement.dataset.ink=1;sfx('ink')};setTimeout(()=>{if(AU.on)ink()},2100);document.addEventListener('pointerdown',()=>setTimeout(()=>{if(AU.on&&performance.now()-T0<6000)ink()},120),{capture:true,once:true});document.addEventListener('pointerdown',()=>{if(!S&&!UIST.skipIntro&&performance.now()-T0<3600){UIST.skipIntro=true;const t=$('.tscr2');if(t)t.classList.add('skip')}},{capture:true});
+let T0=performance.now(),INKED=0;const ink=()=>{if(INKED||S)return;INKED=1;document.documentElement.dataset.ink=1;sfx('ink')};
+const BOOTING=()=>document.documentElement.classList.contains('booting');
+document.addEventListener('pointerdown',()=>setTimeout(()=>{if(!BOOTING()&&AU.on&&performance.now()-T0<6000)ink()},120),{capture:true});
+document.addEventListener('pointerdown',()=>{if(!S&&!BOOTING()&&!UIST.skipIntro&&performance.now()-T0<3600){UIST.skipIntro=true;const t=$('.tscr2');if(t)t.classList.add('skip')}},{capture:true});
+setTimeout(function boot(){const B=$('#boot'),bar=B&&B.querySelector('.bbar i');if(!B){document.documentElement.classList.remove('booting');return}
+  const land=matchMedia('(min-aspect-ratio:5/4)').matches,jobs=[];let done=0,fin=false;
+  const tick=()=>{done++;bar.style.setProperty('--p',Math.min(1,done/jobs.length))};
+  const img=src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=src});
+  jobs.push(document.fonts?document.fonts.ready:Promise.resolve(),img(land?'assets/cover_h.jpg':'assets/cover_v.jpg'),new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true})));
+  jobs.forEach(j=>j.then(tick));
+  const minT=new Promise(r=>setTimeout(r,reduce?400:2600)),maxT=new Promise(r=>setTimeout(r,9000));
+  const end=()=>{if(fin)return;fin=true;bar.style.setProperty('--p',1);setTimeout(()=>{B.classList.add('done');setTimeout(()=>{document.documentElement.classList.remove('booting');T0=performance.now();setTimeout(()=>{if(AU.on)ink()},2100)},reduce?0:650);setTimeout(()=>B.remove(),reduce?300:1900)},reduce?0:450)};
+  Promise.race([Promise.all([...jobs,minT]),maxT]).then(end);
+},0);
 let BTIP=null;
 document.addEventListener('mouseover',e=>{if(!HOVER()||!S)return;const t=e.target.closest('[data-bi]');
   if(!t){if(BTIP)BTIP.classList.remove('on');return}
