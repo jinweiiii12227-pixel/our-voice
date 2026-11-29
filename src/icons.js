@@ -1,0 +1,22 @@
+const SPR={
+owl:{p:{a:'#8a5a2b',b:'#4a2e15',c:'#ecd0a3',w:'#fff',e:'#1c120a',o:'#f0a030'},r:[
+"..b......b..","..bb....bb..","..aaaaaaaa..",".aaaaaaaaaa.",".awwaaaawwa.",".aweaooaewa.",".aaaaooaaaa.",".aaccccccaa.",".acccccccca.",".aaccccccaa.","..aaaaaaaa..","...o....o..."]},
+squirrel:{p:{a:'#d0702c',b:'#8a4216',c:'#f6dcb0',e:'#1c120a'},r:[
+"..a......a..",".aab....baa.",".aaaaaaaaaa.","aaaaaaaaaaaa","aaeaaaaaaeaa","aaaaccccaaaa",".aaccecccaa.",".aaccccccaa.","b.aaaaaaaa..","bb.acccca...","bbb.aaaa....",".bbb........"]},
+badger:{p:{a:'#7a7a88',b:'#2b2b33',w:'#f4f4f4',e:'#e8e8e8'},r:[
+"............",".bb......bb.",".bwbbwwbbwb.","bbbbbwwbbbbb","bbebbwwbbebb","aabbbwwbbbaa","aaaabwwbaaaa","aaaaawwaaaaa",".aaaabbaaaa.","..aaaaaaaa..","...aaaaaa...","............"]},
+turtle:{p:{a:'#5aa040',b:'#2e5a22',c:'#c4d47a',e:'#1c120a'},r:[
+"............","....cccc....","...ceccec...","...cccccc...","..bbbbbbbb..",".baabaabaab.",".baaabbaaab.",".bbaabaabbb.",".baabaabaab.","..bbbbbbbb..",".cc......cc.","............"]},
+f:{p:{r:'#e2543a',l:'#ff9d7a',g:'#4e9a3a'},r:["...gg...","..g.....",".rrrrr..","rrlrrrr.","rlrrrrr.","rrrrrrr.",".rrrrr..","..rrr..."]},
+w:{p:{b:'#a8692f',d:'#6b3e1f',y:'#e8c08a'},r:["........","........","bbbbbbd.","bbbbbdyd","bbbbbdyd","bbbbbbd.","........","........"]},
+k:{p:{u:'#3f6fc0',w:'#fff',d:'#8a9bb5'},r:["........",".uuuuuu.",".uwwwwu.",".uwddwu.",".uwwwwu.",".uwddwu.",".uuuuuu.","........"]},
+t:{p:{r:'#c23b5a',p:'#ff8fb0'},r:[".rr.rr..","rpprppr.","rpppppr.","rpppppr.",".rpppr..","..rpr...","...r....","........"]},
+tree:{p:{g:'#4e9a3a',d:'#2e6a22',b:'#7a4a22'},r:["..ggg...",".ggggg..","gggdggg.","ggggggg.",".ggdgg..","...b....","...b....","..bbb..."]},
+axe:{p:{s:'#9aa6b2',b:'#7a4a22'},r:[".ss.....","sss.....","sssb....",".s.b....","....b...",".....b..","......b.","........"]},
+school:{p:{y:'#f7c948',r:'#c2442e',w:'#f4e4c4',d:'#6b3e1f'},r:["...y....","..rrr...",".rrrrr..","rrrrrrr.",".wwwww..",".wdwdw..",".wwdww..",".wwdww.."]},
+market:{p:{r:'#e2543a',w:'#fff',b:'#8a5a2b',f:'#f7c948'},r:["rwrwrwrw","rwrwrwrw","b......b","b..f.f.b","bbbbbbbb","b......b","b......b","........"]},
+clinic:{p:{g:'#4e9a3a',l:'#9ad46a',b:'#7a4a22',o:'#2e5a22'},r:["...oo...","..oggo..",".oggggo.","oggllggo","ogglgggo",".oggggo.","..obbo..","...bb..."]},
+hall:{p:{y:'#f7c948',b:'#8a5a2b'},r:["...yy...","...yy...","........",".bbbbbb.","bbbbbbbb",".bbbbbb.","..b..b..","..b..b.."]},
+home:{p:{r:'#a0523a',h:'#e8d2a8',d:'#6b3e1f'},r:["...r....","..rrr...",".rrrrr..","rrrrrrr.",".hhhhh..",".hdhhh..",".hdhhh..","........"]},
+lamp:{p:{y:'#ffd84a',o:'#ff9a2a',b:'#8a5a2b',d:'#3b2414'},r:["...y....","..yyy...","..yoy...","...b....","..bbb...",".bdddb..",".bbbbb..","........"]}
+};
