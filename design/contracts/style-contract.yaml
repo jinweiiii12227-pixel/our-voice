@@ -1,0 +1,189 @@
+# 心声 Our Voice · 视觉契约（全局设计 Token 的唯一来源）
+# 数值全部取自当前代码 src/index.src.html（2026-11-29，UI v2）
+# status: draft —— 等主美（Jinwei）确认后改为 approved
+status: draft
+version: 1
+updated: 2026-11-29
+
+platform:
+  targets: [网页-桌面, 网页-手机竖屏, 网页-平板]
+  orientation: 桌面横屏 / 手机竖屏为主，手机横屏可用
+  reference_sizes:
+    desktop: 1440x900
+    laptop_min: 1280x720
+    phone: 390x844
+    phone_min: 375x667
+  scroll: none            # 整页永不滚动；只有面板内部可滚
+  viewport_height: 100dvh
+  safe_area:              # 现在还没接 env(safe-area-inset-*)，见 tasks.md
+    top: env(safe-area-inset-top)
+    right: env(safe-area-inset-right)
+    bottom: env(safe-area-inset-bottom)
+    left: env(safe-area-inset-left)
+    min_edge_px: 8
+  breakpoints:
+    phone: "max-width: 900px"
+    short: "max-height: 760px"
+    tiny: "max-height: 700px and max-width: 900px"
+  layout:
+    game_desktop: "顶栏 HUD 横跨 + 左地图舞台(1fr) + 右侧栏(300–380px)"
+    game_phone: "顶栏 HUD + 地图舞台 + 底部抽屉(54dvh)"
+    stage_overlays: "左上玩家分数条 · 左下回合提示 · 右下放大按钮"
+    side: "我的面板(固定) + 分页(卡池/我的社群/规则/记录，内部滚动)"
+    title: "标题 + 角色队列 + 木框卡片 + 开始按钮，整体居中一屏"
+    reveal: "夜景地图 + 文字卡 + 翻页导航（不滚动）"
+    gear: "右上角固定，设置浮层向下展开"
+
+visual_language:
+  theme: 温暖朴实的森林小日子；结局转入安静的深夜
+  mood: [轻松, 朴实, 温暖, 结局克制]
+  art: 32×32 网格像素画，等距 2:1 地图（瓦片 128×64）
+  complexity: 地图丰富、UI 面板克制
+  materials: [深色木框, 羊皮纸面板, 暖黄按钮, 夜晚深紫面板]
+  light: 左上方来光（面板顶内高光 #fff6df，底内阴影）
+  shadow: 硬阴影、无模糊；像素块状描边，不用圆形投影
+  highlight: 1 层顶部内高光
+  outline: 3–4px 纯色像素描边（#1e110a / #3b2414）
+  icon_view: 正面或 3/4 俯视像素图标，32×32 起，整数倍放大
+  rendering: image-rendering pixelated；禁止半像素缩放（字体按 12 的整数倍）
+
+colors:
+  ink: "#3b2414"
+  outline-dark: "#1e110a"
+  wood: "#4a2a16"
+  wood-light: "#c58b4f"
+  wood-dark: "#5a3418"
+  wood-trim: "#c9961d"
+  paper: "#f6e6c4"
+  paper-shade: "#e6cc96"
+  paper-frame: "#8a5a2b"
+  paper-highlight: "#fff6df"
+  card-face: "#fffaf0"
+  card-shade: "#e6d5b0"
+  gold: "#f7c948"
+  gold-shade: "#c9961d"
+  gold-text: "#f7d98a"
+  cream-text: "#fff1d6"
+  red: "#8a3a22"
+  red-shade: "#5e2414"
+  alert: "#e2543a"
+  purple: "#4e4270"
+  purple-shade: "#342a4e"
+  good: "#5fbf4a"
+  meter-empty: "#5a3418"
+  disabled: "#cfc4ae"
+  bg-game: "#2e1c11"
+  bg-title: "#120e24"
+  bg-night: "#120d18"
+  night-panel: "#1f1726"
+  night-frame: "#3a2c47"
+  night-text: "#e9dfcf"
+  season-sky: { spring: "#b4e2b8", summer: "#93d3ec", autumn: "#f3cb93", winter: "#d4e4ee" }
+  card-type:
+    school: "#3f6fc0"
+    market: "#d9822b"
+    clinic: "#d04848"
+    hall: "#8a5bb5"
+    forest: "#3f9b4a"
+  rarity: null  # 本作没有稀有度；"公共卡"用金色外框 + 金色光晕区分
+  rules:
+    - 主操作永远是 gold 底 + ink 字；次操作 paper 底；危险/结束类用 red
+    - 卡牌类别靠"类别色条 + 文字标签"双重表达，不只靠颜色
+    - 夜晚（揭晓）只用 night-* 与 gold，不出现季节色
+
+typography:
+  family: "Fusion Pixel 12px 比例宽度 简体中文（OFL）"
+  pixel_grid: 12            # 实际像素必须是 12 的整数倍：fit(t)=12*round(t*dpr/12)/dpr
+  sizes:                     # CSS px 目标值，运行时按 DPR 吸附
+    small: 13               # --fss，说明文字、标签
+    body: 17                # --fs，正文、按钮
+    large: 34               # --fsl，季节、标题、大数字
+    logo: "34×1.75"
+  weight: 400 only          # 像素字体不做粗体，强调靠颜色/尺寸
+  numbers: 同字体，变化时滚动 + 弹跳
+  on_busy_bg: "木框上用 cream-text/gold-text + 2px 深色投影；地图上的字一律放在羊皮纸铭牌里"
+  min_size: "不低于 small；手机居民标签 12px 为下限"
+  ai_text_policy: 生图一律不带文字，文字全部由代码排版
+
+geometry:
+  radius: 0                 # 全部直角像素块，不用圆角
+  outline: { thin: 2, base: 3, frame: 4 }
+  button: { min_height: 44, padding: "8px 18px", phone_min_height: 38 }
+  touch_target_min: 40
+  icon: { hud: 32, season: 40, season_big: 96, resource: 24 }
+  character: { map: 64, panel: 52, chip: 30–44 }
+  card: { columns_side: 2, header_band: true }
+  modal: { max_width: 560, max_height: "100dvh - 32px" }
+
+tokens:
+  color:
+    action-primary: "#f7c948"
+    action-primary-edge: "#c9961d"
+    action-secondary: "#f6e6c4"
+    action-danger: "#8a3a22"
+    action-special: "#4e4270"
+    text-default: "#3b2414"
+    text-on-dark: "#fff1d6"
+    text-accent-on-dark: "#f7d98a"
+    surface-panel: "#f6e6c4"
+    surface-card: "#fffaf0"
+    surface-hud: "#4a2a16"
+    surface-night: "#1f1726"
+    border-strong: "#1e110a"
+    focus-ring: "#e2543a"
+    state-good: "#5fbf4a"
+    state-alert: "#e2543a"
+    state-disabled: "#cfc4ae"
+    turn-active: "#f7c948"
+  spacing: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 }
+  motion:
+    ease-out: "cubic-bezier(.22,1,.36,1)"
+    ease-spring: "cubic-bezier(.34,1.56,.64,1)"
+    ease-inout: "cubic-bezier(.65,0,.35,1)"
+    press: 60ms
+    hover: 220ms
+    modal-in: 420ms
+    modal-out: 220ms
+    sheet-in: 450ms
+    walk: 700ms
+    number: 200–700ms
+    screen-change: 280ms out / 380ms in
+    reduced_motion: "prefers-reduced-motion 时关掉位移/弹跳，只留淡入淡出"
+
+components:
+  button:
+    default: "gold 底、ink 字、3px 描边、底部 5px 内阴影"
+    hover: "上移 2px，亮度 1.05"
+    pressed: "下移 1px + 缩到 .95，60ms"
+    selected: "保持上移 3px（居民 .r.on）"
+    disabled: "disabled 色、无动效、cursor not-allowed"
+    loading: "文字换成「连接中…」，按钮 disabled"
+    focus: "3px 红色虚线外框，偏移 3px"
+  card:
+    default: "card-face 底 + 类别色条 + 资源图标"
+    hover: "上浮 4px + 底部投影"
+    locked: "资源不够时 disabled 半灰"
+    public: "金色双层外框"
+    claimed: "进入「我的社群」芯片，新卡闪一下"
+  modal: { in: "淡入 + 弹出", out: "淡出 + 下沉", sheet: "从下往上滑入（议事、结果）" }
+  meter: "10×14 像素格；满格 good，危险 alert"
+  tabs: "选中 paper 底 + 顶部金线；未选 wood-dark 底"
+  turnbar: "深色半透明；轮到自己时转为 red"
+  player_chip: "羊皮纸；当前回合 gold 底并上移"
+  resource_bar: "四格图标 + 数字，数字变化滚动"
+
+interaction:
+  feedback:
+    place: "角色走到地点 + 浮字 + 音效"
+    build: "卡牌飞入 + 新卡芯片闪烁 + 音效"
+    crisis_fail: "屏幕抖动 + 红色闪屏（≤3 次/秒）"
+    turn_change: "回合条换人、玩家芯片上移"
+    season: "季节弹窗 + 换天色 + 换配乐"
+  states:
+    network_error: "toast 提示 + 玩家芯片半透明（掉线）"
+    not_enough: "卡牌 disabled，不弹错误"
+    waiting: "回合条显示「等 X 行动」，自己的按钮全部 disabled"
+  accessibility:
+    - 尊重系统「减少动态效果」
+    - 设置里有音乐/音效/界面音量
+    - 焦点框清楚，弹窗出现时自动聚焦主按钮
