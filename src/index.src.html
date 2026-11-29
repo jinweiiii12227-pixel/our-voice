@@ -58,12 +58,12 @@ small,.s{font-size:var(--fss)}
 .chw .ch.flip{transform:scaleX(-1)}
 .chw .dot{position:absolute;right:6px;top:4px;width:12px;height:12px;background:#ffd23f;box-shadow:0 0 0 3px #3b2414}
 .chw.sick .ch{filter:grayscale(1) brightness(.9)}
-.chw.hop .ch{animation:hop 1s steps(2) infinite}
+.chw.hop .ch{animation:hop 1s ease-in-out infinite}
 @keyframes hop{50%{transform:translateY(-5px)}}
-.bubble{color:var(--ink);background:#fff;padding:4px 8px;font-size:20px;line-height:1.3;box-shadow:0 0 0 3px var(--ink);transform:translate(-50%,-100%);white-space:normal;width:max-content;max-width:200px;text-align:center;pointer-events:none;animation:pop .3s steps(3)}
+.bubble{color:var(--ink);background:#fff;padding:4px 8px;font-size:20px;line-height:1.3;box-shadow:0 0 0 3px var(--ink);transform:translate(-50%,-100%);white-space:normal;width:max-content;max-width:200px;text-align:center;pointer-events:none;animation:fadeIn .3s var(--out) both}
 .bubble:after{content:'';position:absolute;left:50%;bottom:-12px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink)}
 .bubble.ok{background:#dff3d4}.bubble.bad{background:#f8d4cc}
-.youarrow{width:0;height:0;border:12px solid transparent;border-top:16px solid var(--gold);filter:drop-shadow(0 3px 0 var(--ink));animation:hop 1s steps(2) infinite}
+.youarrow{width:0;height:0;border:12px solid transparent;border-top:16px solid var(--gold);filter:drop-shadow(0 3px 0 var(--ink));animation:hop 1s ease-in-out infinite}
 .glow{width:40px;height:40px;background:radial-gradient(#ffd84a,rgba(255,216,74,0) 70%);mix-blend-mode:screen}
 /* 侧栏 */
 .me .who{display:flex;gap:12px;align-items:center}
@@ -97,7 +97,7 @@ small,.s{font-size:var(--fss)}
 .ov{position:fixed;inset:0;z-index:5;background:rgba(30,18,10,.55);display:grid;place-items:center;padding:16px;overflow:auto}
 .ov.sheet{background:none;place-items:end center;pointer-events:none}
 .ov.sheet .ovc{pointer-events:auto}
-.ovc{max-width:560px;width:100%;text-align:center;animation:pop .35s steps(4)}
+.ovc{max-width:560px;width:100%;text-align:center;animation:popIn .42s var(--spring) both}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{opacity:1}}
 .bubble{animation-name:popb}@keyframes popb{from{opacity:0}to{opacity:1}}
 .decree{background:#fff;margin:14px 0;padding:14px;box-shadow:0 0 0 3px var(--ink);position:relative;text-align:left}
@@ -113,7 +113,7 @@ small,.s{font-size:var(--fss)}
 .title{font-size:var(--fsl);line-height:1.1}
 .opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
 .parade{display:flex;justify-content:center;gap:14px;margin:16px 0}
-.parade .ch{width:64px;height:64px;animation:hop 1.2s steps(2) infinite}
+.parade .ch{width:64px;height:64px;animation:hop 1.2s ease-in-out infinite}
 .parade .ch:nth-child(2){animation-delay:.3s}.parade .ch:nth-child(3){animation-delay:.6s}.parade .ch:nth-child(4){animation-delay:.9s}
 .rank{display:flex;align-items:center;gap:10px;padding:8px;background:#efd9a8;margin:6px 0;text-align:left}
 .rank .ch{width:48px;height:48px}.rank.win{background:var(--gold)}
@@ -136,14 +136,14 @@ body.night{color:#e9dfcf}
 .sub{color:#efe2c2;margin:10px 0 70px;text-shadow:0 2px 0 #1e110a}
 .tcard{position:relative;max-width:620px;margin:0 auto;padding:30px 24px 18px;background:#f3e2bc}
 .sit{position:absolute;left:50%;top:-62px;transform:translateX(-50%);display:flex;gap:26px}
-.sit .ch{width:72px;height:72px;animation:hop 1.4s steps(2) infinite}
+.sit .ch{width:72px;height:72px;animation:hop 1.4s ease-in-out infinite}
 .sit .ch:nth-child(2){animation-delay:.35s}.sit .ch:nth-child(3){animation-delay:.7s}.sit .ch:nth-child(4){animation-delay:1.05s}
 .vine{position:absolute;width:56px;height:56px}.vine.tl{left:-10px;top:-10px}.vine.tr{right:-10px;top:-10px;transform:scaleX(-1)}.vine.bl{left:-10px;bottom:-10px;transform:scaleY(-1)}.vine.br{right:-10px;bottom:-10px;transform:scale(-1,-1)}
 .lbl2{margin:12px 0 6px}
 .opt{border:0;cursor:pointer;background:#fffaf0;min-height:52px;min-width:120px;padding:8px 18px;font-size:calc(var(--fs)*1.4);box-shadow:0 0 0 3px #3b2414,inset 0 -5px 0 #e0cfa8;margin:6px}
 .opt.wide{min-width:240px}.opt.on{background:var(--gold);box-shadow:0 0 0 3px #3b2414,inset 0 -5px 0 var(--golds),0 0 0 7px #f3e2bc,0 0 0 10px #8a5a2b}
 .opt:hover{transform:translateY(-2px)}.opt:active{transform:translateY(1px) scale(.98)}
-.start{border:0;cursor:pointer;margin:24px auto 18px;display:block;background:#f7c948;padding:14px 56px;font-size:calc(var(--fsl)*1);color:#3b2414;box-shadow:0 0 0 4px #3b2414,inset 0 -7px 0 #c9961d,inset 0 4px 0 #ffe38a,0 0 0 9px #8a5a2b,0 0 0 12px #3b2414,0 0 30px rgba(247,201,72,.5);animation:glow 2s steps(4) infinite}
+.start{border:0;cursor:pointer;margin:24px auto 18px;display:block;background:#f7c948;padding:14px 56px;font-size:calc(var(--fsl)*1);color:#3b2414;box-shadow:0 0 0 4px #3b2414,inset 0 -7px 0 #c9961d,inset 0 4px 0 #ffe38a,0 0 0 9px #8a5a2b,0 0 0 12px #3b2414,0 0 30px rgba(247,201,72,.5);animation:glow 2.4s ease-in-out infinite}
 .start:hover{transform:translateY(-3px)}.start:active{transform:translateY(2px) scale(.97)}
 @keyframes glow{50%{box-shadow:0 0 0 4px #3b2414,inset 0 -7px 0 #c9961d,inset 0 4px 0 #ffe38a,0 0 0 9px #8a5a2b,0 0 0 12px #3b2414,0 0 46px rgba(247,201,72,.8)}}
 .howto{max-width:760px;margin:0 auto;text-align:left;background:#f3e2bc}
@@ -154,7 +154,7 @@ body.night{color:#e9dfcf}
 .setpop label{display:grid;gap:4px}.setpop .chk{display:flex;gap:8px;align-items:center}
 .setpop input[type=range]{width:100%;accent-color:#c9961d;min-height:28px}
 /* 反馈特效 */
-.floater{position:absolute;transform:translate(-50%,0);font-size:26px;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:3px 0 0 #3b2414,-3px 0 0 #3b2414,0 3px 0 #3b2414,0 -3px 0 #3b2414;animation:floatup 1.3s steps(12) forwards}
+.floater{position:absolute;transform:translate(-50%,0);font-size:26px;color:#fff;white-space:nowrap;pointer-events:none;text-shadow:3px 0 0 #3b2414,-3px 0 0 #3b2414,0 3px 0 #3b2414,0 -3px 0 #3b2414;animation:floatup 1.4s var(--out) forwards}
 .floater.bad{color:#ffb4a0}.floater.good{color:#c8f5a0}
 @keyframes floatup{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}30%{transform:translate(-50%,-8px) scale(1)}100%{opacity:0;transform:translate(-50%,-60px)}}
 .chipfx{position:absolute;width:8px;height:8px;pointer-events:none;animation:chip .75s cubic-bezier(.2,.7,.4,1) forwards}
@@ -167,7 +167,7 @@ body.night{color:#e9dfcf}
 @keyframes popc{0%{transform:scale(0)}100%{transform:scale(1)}}
 .stamp.slam{animation:slam .35s .5s cubic-bezier(.2,1.5,.5,1) both}
 @keyframes slam{0%{transform:rotate(-4deg) scale(3);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:1}}
-.btn,.opt,.say,.card,.r{transition:transform .08s steps(2)}
+
 .btn:active,.say:active,.r:active{transform:translateY(2px) scale(.96)}
 
 .scb{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#3b2414;color:#fff1d6;padding:6px 10px;margin:4px 0 2px}.scb b{font-size:var(--fsl);line-height:1;color:#f7d98a}
@@ -183,11 +183,134 @@ body.night{color:#e9dfcf}
 @media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.logo{font-size:var(--fsl)}.sub{margin-bottom:64px}.sit{gap:10px;top:-52px}.sit .ch{width:56px;height:56px}.opt{min-width:96px;font-size:var(--fs)}.opt.wide{min-width:200px}.start{padding:12px 36px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv p,.rv .npan{opacity:1}}
+
+/* ================= v2 布局：不滚动的全屏游戏 + 丝滑动效 ================= */
+:root{--out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--io:cubic-bezier(.65,0,.35,1)}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#app{max-width:none;height:100dvh;padding:8px;display:flex;flex-direction:column;overflow:hidden}
+#app>*{min-height:0}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes popOut{to{opacity:0;transform:translateY(8px) scale(.96)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes walk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-4deg)}75%{transform:translateY(-5px) rotate(4deg)}}
+/* 按钮：悬浮微抬，按下回弹 */
+.btn,.opt,.say,.card,.r,.ttab,.stab,.start,.tool,.gear,.zoomb,.linkb,.op{transition:transform .22s var(--spring),box-shadow .22s var(--out),background-color .2s var(--out),filter .2s var(--out),opacity .2s}
+.btn:hover:not(:disabled),.opt:hover,.say:hover,.r:hover:not(:disabled),.zoomb:hover,.gear:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn:active:not(:disabled),.opt:active,.say:active,.r:active:not(:disabled),.stab:active,.ttab:active,.zoomb:active,.gear:active{transform:translateY(1px) scale(.95);transition-duration:.06s}
+.card:not(:disabled):hover{transform:translateY(-4px);box-shadow:0 0 0 3px var(--ink),0 10px 0 -4px rgba(30,17,10,.35),inset 0 -4px 0 #e6d5b0}
+.card:not(:disabled):active{transform:translateY(0) scale(.97);transition-duration:.06s}
+.card.k-pub:not(:disabled):hover{box-shadow:0 0 0 3px var(--ink),0 0 0 6px #f7c948,0 12px 0 -4px rgba(30,17,10,.35)}
+.start:hover{transform:translateY(-3px) scale(1.02)}.start:active{transform:translateY(1px) scale(.96);transition-duration:.06s}
+.r.on{transform:translateY(-3px)}
+[data-n].bump{display:inline-block;animation:bump .45s var(--spring)}
+/* 弹层：淡入 + 弹出；离开时淡出 */
+.ov{animation:fadeIn .25s var(--out) both;backdrop-filter:blur(2px)}
+.ov.leave{animation:fadeOut .22s var(--out) forwards;pointer-events:none}
+.ov.leave .ovc{animation:popOut .22s var(--out) forwards}
+.ov.sheet{backdrop-filter:none}
+.ov.sheet .ovc{animation:slideUp .45s var(--out) both}
+.ovc{max-height:calc(100dvh - 32px);overflow:auto;scrollbar-width:thin}
+/* 角色：换位置时走过去 */
+.chw{transition:left .7s var(--io),top .7s var(--io)}
+.chw.walk .ch{animation:walk .35s ease-in-out 2}
+.cstr,.bubble{transition:opacity .3s}
+.meter i{transition:background-color .4s var(--out),transform .3s var(--spring)}
+.tb i{transition:width .5s var(--out)}
+::view-transition-old(root){animation:fadeOut .28s var(--out) both}
+::view-transition-new(root){animation:fadeIn .38s var(--out) both}
+/* 游戏画面 */
+.game{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);grid-template-rows:auto minmax(0,1fr);gap:8px;min-height:0}
+.hud{grid-column:1/-1;margin:4px;padding:8px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-right:96px}
+.hud .brand{color:#f7d98a;text-shadow:0 2px 0 #1e110a}
+.hud .crisisc b{color:#ffd9a0}
+.stage{position:relative;margin:4px;background:#2e5a22;box-shadow:0 0 0 4px #1e110a,inset 0 0 0 3px #c9961d;overflow:hidden;min-height:0}
+.stage .mapwrap{position:absolute;inset:3px;overflow:hidden;contain:strict}
+.stage .mapwrap.zoomed{overflow:auto;scrollbar-width:none}.stage .mapwrap.zoomed::-webkit-scrollbar{display:none}
+.players{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:6;pointer-events:none;max-width:70%}
+.players .op{margin:0;padding:2px 10px 2px 2px;box-shadow:0 0 0 3px #1e110a,inset 0 0 0 2px #8a5a2b;background:rgba(246,230,196,.94)}
+.players .op small{display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:center}
+.players .op .tb{grid-column:1/-1;width:100%}
+.players .op.now{background:var(--gold);transform:translateY(-2px)}
+.players .op.off{opacity:.5}
+.scn{color:#8a3a22}
+.turnbar{position:absolute;left:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:8px;background:rgba(30,17,10,.86);color:#fff1d6;padding:4px 14px 4px 4px;box-shadow:0 0 0 3px #1e110a,inset 0 0 0 2px #c9961d;pointer-events:none;max-width:calc(100% - 110px);transition:background-color .3s}
+.turnbar .ch{width:44px;height:44px}.turnbar span{display:flex;flex-direction:column;line-height:1.3}.turnbar small{opacity:.85}
+.turnbar.mine{background:rgba(138,58,34,.92)}
+.zoomb{position:absolute;right:12px;bottom:12px;z-index:6;border:0;cursor:pointer;background:var(--paper);min-height:44px;padding:4px 14px;box-shadow:0 0 0 3px #1e110a,inset 0 -4px 0 var(--paper2)}
+.side{display:flex;flex-direction:column;gap:6px;min-height:0}
+.side .pan{margin:4px}
+.me{padding:12px}
+.me .who{display:flex;align-items:center;gap:10px}.me .who .ch{width:52px;height:52px}
+.whot{display:flex;flex-direction:column;line-height:1.25;flex:1}
+.bigsc{display:flex;align-items:baseline;gap:4px;background:#3b2414;color:#f7d98a;padding:2px 12px}.bigsc b{font-size:var(--fsl);line-height:1.1}
+.me .res{margin:8px 0 4px}.scline{opacity:.75;margin-bottom:6px}
+.me .rs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}.me .r{min-width:0}
+.btn.wide{width:calc(100% - 8px)}
+.stabs{display:flex;gap:4px;margin:0 4px}
+.stab{flex:1;border:0;cursor:pointer;background:#5a3418;color:#f6e6c4;padding:6px 4px;min-height:40px;box-shadow:inset 0 -4px 0 #3b2414}
+.stab.on{background:var(--paper);color:var(--ink);box-shadow:inset 0 4px 0 var(--gold)}
+.spanel{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;animation:fadeIn .25s var(--out)}
+.spanel .mk{grid-template-columns:repeat(2,minmax(0,1fr))}
+.goalbox{margin-top:12px}
+.log div{padding:4px 0;border-bottom:2px dashed #e0c894}
+/* 标题画面：一屏放下 */
+.scr-title .tscr{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 12px;max-width:760px;margin:0 auto}
+.scr-title .sub{margin:6px 0 64px}.scr-title .tcard{width:100%;animation:popIn .6s var(--spring) .1s both}.scr-title .logo{animation:fadeIn .8s var(--out) both}
+.scr-title .start{margin:20px auto 8px}
+.linkb{border:0;background:none;color:#efe2c2;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+.title2{font-size:var(--fsl);margin-bottom:6px}.howp{text-align:left}
+/* 结算画面 */
+.endscr{flex:1;display:grid;place-items:center;min-height:0}
+.endc{max-width:680px;width:100%;max-height:100%;overflow:auto;text-align:center;animation:popIn .5s var(--spring) both}
+/* 揭晓画面：一页一页 */
+.rvscr{flex:1;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:10px;min-height:0;max-width:980px;width:100%;margin:0 auto}
+.rvscr .mapwrap{position:relative;min-height:0;overflow:hidden;contain:strict}
+.rvcard{margin:0 4px;min-height:9em;animation:popIn .6s var(--out) both}
+.rvcard p{margin:.4em 0}.rvcard .big{font-size:var(--fsl);line-height:1.25}
+.rvnav{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.rvnav .btn:not(.ghost){color:#3b2414}.rvscr .mapwrap{margin:0 4px}
+.dots{display:flex;gap:6px;margin-right:auto;padding-left:6px}.dots i{width:10px;height:10px;background:#3a2c47;transition:background-color .3s,transform .3s var(--spring)}.dots i.on{background:#f7c948;transform:scale(1.3)}
+.gear{top:12px;bottom:auto;right:12px;min-height:40px;padding:6px 12px}
+.setpop{top:62px;bottom:auto}
+@media (max-width:900px){
+  #app{padding:4px}
+  .game{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,46dvh);gap:4px}
+  .hud{padding:6px 10px;gap:4px 12px;padding-right:80px}.hud .brand{display:none}.hud .crisisc small:last-child{display:none}
+  .meter i{width:6px;height:12px}
+  .side{min-height:0}.me{padding:8px}.me .who .ch{width:40px;height:40px}.me .r .ch{width:36px;height:36px}
+  .players{max-width:100%;left:8px;top:8px}.players .op .ch{width:30px;height:30px}
+  .turnbar{left:8px;bottom:8px}.turnbar .ch{width:34px;height:34px}.zoomb{right:8px;bottom:8px}
+  .side{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .game{grid-template-rows:auto minmax(0,1fr) minmax(0,54dvh)}
+  .me .scline,.me .who .whot small{display:none}
+  .me .who .ch{width:32px;height:32px}.bigsc b{font-size:var(--fs)}
+  .me .res{margin:4px 0}.me .res span{padding:0 6px}
+  .me .rs{margin-bottom:4px;gap:4px}.me .r{padding:2px}.me .r .ch{width:30px;height:30px}.me .r small{font-size:12px;line-height:1.2}
+  .me .btn.wide{padding:4px 10px;min-height:38px}
+  .stab{min-height:36px;padding:2px}
+}
+@media (max-height:640px){.scr-title .sub{margin-bottom:56px}.scr-title .logo{font-size:var(--fsl)}.tcard{padding:22px 16px 10px}.opt{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.chw{transition:none}}
+.scr-title .tscr{justify-content:safe center}
+@media (max-height:760px){
+  .scr-title .logo{font-size:calc(var(--fsl)*1.2)}.scr-title .sub{margin:2px 0 48px;font-size:14px}
+  .tcard{padding:16px 14px 8px}.opt{min-height:42px;padding:4px 14px;font-size:var(--fs);margin:4px}
+  .scr-title .start{padding:8px 44px;margin:12px auto 4px}
+}
+@media (max-height:700px) and (max-width:900px){.turnbar small{display:none}.players .op small .tb{display:none}}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
 <script src="peerjs.min.js"></script>
+<script src="morphdom.min.js"></script>
 <div id="app"></div>
 <script>
 {
@@ -369,7 +492,7 @@ function place(id,ri){
   add(p,L.go(p));
   if(FAC[p.fac].home===id){const e={};e[HOMEGAIN[id]]=r.g==='F'?2:1;add(p,e)}
   p.tab.forEach(c=>{if(c.fx.onLoc&&c.fx.onLoc[id])add(p,c.fx.onLoc[id])});
-  r.at=id;if(esc){esc.at=id;esc.esc=true}S.occ[id].push({p:S.cur,g:r.g});if(esc)S.occ[id].push({p:S.cur,g:'M',esc:1});
+  r.at=id;if(esc){esc.at=id;esc.esc=true}S.occ[id].push({p:S.cur,g:r.g,ri});if(esc)S.occ[id].push({p:S.cur,g:'M',esc:1,ri:p.R.indexOf(esc)});
   if(id==='school'||id==='ug')r.learned=true;
   {const dl=Object.keys(RN).map(k=>[k,p.res[k]-before[k]]).filter(v=>v[1]>0).map(v=>`+${v[1]} ${RN[v[0]]}`).join(' ');
    const d=L.home?HOMES[p.fac]:BLD[id],pt=iso(d.r,d.c);S.jp=id;
@@ -441,7 +564,7 @@ function lose(){S.resil=0;S.phase='lost';S.ov=null;render()}
 /* ---------- 地图 ---------- */
 function bldBox(def,x,y){const m=META[def.k],s=def.s;return{left:x-((m[2]+m[4])/2)*s,top:y+28-m[5]*s,w:m[0]*s,h:m[1]*s,bt:y+28-(m[5]-m[3])*s,z:Math.round(y+28)}}
 function charAt(fac,x,y,o={}){
-  return `<div class="chw ${o.sick?'sick':''} ${o.hop?'hop':''} ${o.drop?'drop':''}" style="left:${x-32}px;top:${y-60}px;z-index:${Math.round(y)+2}">${chImg(fac,o.dir||'se',o.flip?'flip':'')}${o.f&&S.mode==='scen'?'<i class="dot"></i>':''}</div>`}
+  return `<div ${o.id?`id="${o.id}"`:''} class="chw ${o.sick?'sick':''} ${o.hop?'hop':''} ${o.drop?'drop':''}" style="left:${x-32}px;top:${y-60}px;z-index:${Math.round(y)+2}">${chImg(fac,o.dir||'se',o.flip?'flip':'')}${o.f&&S.mode==='scen'?'<i class="dot"></i>':''}</div>`}
 /* 性能：静态层（天空、森林、地块、装饰）烘焙进 canvas，只在森林变化时重画；动态层每次更新 */
 const IMGS={};let IMGS_READY=false;
 const imgReady=Promise.all(Object.keys(META).map(k=>new Promise(res=>{const im=new Image();im.onload=im.onerror=()=>res();im.src=A(k);IMGS[k]=im}))).then(()=>{IMGS_READY=true;makeOutlines();if(S&&$('#mw'))render()});
@@ -467,7 +590,13 @@ function ensureMap(){
     DECO.forEach(([r,c,k])=>{const {x:X,y:Y}=iso(r,c);x.drawImage(SCENE[k],X/2-6,Y/2-4)})}
   return MAPEL;
 }
-function mountMap(night){const w=$('#mw');if(!w)return;const m=ensureMap();m.className='map '+(night?'night':'s'+S.season);m.querySelector('.dyn').innerHTML=dynHtml(night);w.append(m)}
+function mountMap(night){const w=$('#mw');if(!w)return;const m=ensureMap();m.className='map '+(night?'night':'s'+S.season);
+  const dyn=m.querySelector('.dyn');
+  morphdom(dyn,`<div class="dyn">${dynHtml(night)}</div>`,{getNodeKey:n=>n.id||null,onBeforeElUpdated:(f,t)=>{
+    if(f.isEqualNode(t))return false;
+    if(f.classList&&f.classList.contains('chw')&&(f.style.left!==t.style.left||f.style.top!==t.style.top)&&!reduce){t.classList.add('walk');clearTimeout(f._wt);f._wt=setTimeout(()=>f.classList.remove('walk'),720)}
+    return true}});
+  if(m.parentNode!==w)w.append(m)}
 function dynHtml(night){
   let h='';const items=[];
   const p=S.P[S.cur],r=myTurn()&&U.sel!=null?p.R[U.sel]:null,council=S.phase==='council'||S.ov==='hand'||S.ov==='give'||S.ov==='result';
@@ -476,26 +605,29 @@ function dynHtml(night){
     if(L){can=!council&&!night&&canPlace(r,L);const occ=S.occ[L.id];
       let ban='';if(S.mode==='scen'){if(id==='school'&&dec(0))ban='女性不能进';if((id==='market'||id==='clinic')&&dec(2))ban='女性不能进';if(!ban&&dec(3))ban='女性要人陪'}
       const full=isFull(L),cb=full&&can;plate=`<span class="plate ${cb?'borrow':''}" style="top:${d.below?b.h-(META[d.k][1]-META[d.k][5])*d.s+6:b.bt-b.top-56}px">${L.n}<span class="pips">${Array.from({length:L.slots},(_,i)=>`<i class="${occ[i]?'f':''}"></i>`).join('')}</span>${ban?`<span class="ban">${ban}</span>`:''}${cb?'<span class="brw">满了 · 花 1 信任借位</span>':''}</span>`;
-      occ.forEach((o,i)=>{const s=SLOTS[i%SLOTS.length];items.push(charAt(S.P[o.p].fac,x+s[0],y+28+s[1],{f:o.g==='F',flip:s[0]>20,drop:S.jp===L.id&&i>=occ.length-2}))})}
+      occ.forEach((o,i)=>{const s=SLOTS[i%SLOTS.length];items.push(charAt(S.P[o.p].fac,x+s[0],y+28+s[1],{id:council?null:`r${o.p}-${o.ri}`,f:o.g==='F',flip:s[0]>20,drop:S.jp===L.id&&i>=occ.length-2}))})}
     if(id==='fire'&&!night)plate=`<span class="plate" style="top:${b.bt-b.top-40}px">篝火广场</span>`;
-    h+=`<button class="bld ${can?'can':''} ${OUTL[d.k]?'':'nool'}" ${L?`data-a="loc" data-v="${id}"`:''} style="left:${b.left}px;top:${b.top}px;width:${b.w}px;height:${b.h}px;z-index:${b.z}" aria-label="${L?L.n:'篝火广场'}">${can&&OUTL[d.k]?`<img class="olw" src="${OUTL[d.k].w}" alt=""><img class="olg" src="${OUTL[d.k].g}" alt="">`:''}<img class="bimg" src="${A(d.k)}" style="width:${b.w}px;height:${b.h}px" alt="">${plate}</button>`}
+    h+=`<button id="b-${id}" class="bld ${can?'can':''} ${OUTL[d.k]?'':'nool'}" ${L?`data-a="loc" data-v="${id}"`:''} style="left:${b.left}px;top:${b.top}px;width:${b.w}px;height:${b.h}px;z-index:${b.z}" aria-label="${L?L.n:'篝火广场'}">${can&&OUTL[d.k]?`<img class="olw" src="${OUTL[d.k].w}" alt=""><img class="olg" src="${OUTL[d.k].g}" alt="">`:''}<img class="bimg" src="${A(d.k)}" style="width:${b.w}px;height:${b.h}px" alt="">${plate}</button>`}
   S.P.forEach((q,pi)=>{const d=HOMES[q.fac],{x,y}=iso(d.r,d.c),b=bldBox(d,x,y),mine=pi===S.cur&&!council&&!night;
     const can=mine&&S.mode==='scen'&&r&&avail(r);
-    h+=`<button class="bld ${can?'can':''} ${OUTL[d.k]?'':'nool'}" data-a="home" data-v="${pi}" style="left:${b.left}px;top:${b.top}px;width:${b.w}px;height:${b.h}px;z-index:${b.z}" aria-label="${FAC[q.fac].n}的家">${can&&OUTL[d.k]?`<img class="olw" src="${OUTL[d.k].w}" alt=""><img class="olg" src="${OUTL[d.k].g}" alt="">`:''}<img class="bimg" src="${A(d.k)}" style="width:${b.w}px;height:${b.h}px" alt=""><span class="plate" style="top:${b.bt-b.top-34}px">${FAC[q.fac].n}的家</span></button>`;
+    h+=`<button id="h-${pi}" class="bld ${can?'can':''} ${OUTL[d.k]?'':'nool'}" data-a="home" data-v="${pi}" style="left:${b.left}px;top:${b.top}px;width:${b.w}px;height:${b.h}px;z-index:${b.z}" aria-label="${FAC[q.fac].n}的家">${can&&OUTL[d.k]?`<img class="olw" src="${OUTL[d.k].w}" alt=""><img class="olg" src="${OUTL[d.k].g}" alt="">`:''}<img class="bimg" src="${A(d.k)}" style="width:${b.w}px;height:${b.h}px" alt=""><span class="plate" style="top:${b.bt-b.top-34}px">${FAC[q.fac].n}的家</span></button>`;
     if(mine)h+=`<div class="youarrow" style="left:${x-12}px;top:${b.bt-70}px;z-index:9999"></div>`;
     if(night&&q.everUg)h+=`<div class="glow" style="left:${x-20}px;top:${y-30}px;z-index:9998"></div>`;
-    q.tab.forEach((c,i)=>{const a=ARC[i%ARC.length],ny=y+a[1];items.push(`<img class="tl cstr ${c.name===S.newCard&&i===q.tab.length-1?'newc':''}" src="${spr(TICON[c.type])}" title="${c.name}" style="left:${x+a[0]-16}px;top:${ny-30}px;width:32px;height:32px;z-index:${ny}" alt="">`)});
+    q.tab.forEach((c,i)=>{const a=ARC[i%ARC.length],ny=y+a[1];items.push(`<img id="cs${pi}-${i}" class="tl cstr ${c.name===S.newCard&&i===q.tab.length-1?'newc':''}" src="${spr(TICON[c.type])}" title="${c.name}" style="left:${x+a[0]-16}px;top:${ny-30}px;width:32px;height:32px;z-index:${ny}" alt="">`)});
     const idle=council?[]:q.R.filter(z=>!z.at);
-    idle.forEach((z,i)=>items.push(charAt(q.fac,x-60+i*34,y+44+(i%2)*10,{f:z.g==='F',sick:z.sick})));
+    idle.forEach((z,i)=>items.push(charAt(q.fac,x-60+i*34,y+44+(i%2)*10,{id:`r${pi}-${q.R.indexOf(z)}`,f:z.g==='F',sick:z.sick})));
     const hm=S.occ.craft.concat(S.occ.ug).filter(o=>o.p===pi);
-    hm.forEach((o,i)=>items.push(charAt(q.fac,x+40+i*30,y+30,{f:o.g==='F',dir:'sw',drop:(S.jp==='craft'||S.jp==='ug')&&pi===S.cur&&i===hm.length-1})))});
+    hm.forEach((o,i)=>items.push(charAt(q.fac,x+40+i*30,y+30,{id:`r${pi}-${o.ri}`,f:o.g==='F',dir:'sw',drop:(S.jp==='craft'||S.jp==='ug')&&pi===S.cur&&i===hm.length-1})))});
   if(council&&!night){const f=BLD.fire,{x,y}=iso(f.r,f.c);
-    S.P.forEach((q,pi)=>{const s=SEATS[pi],cx=x+s[0],cy=y+28+s[1];items.push(charAt(q.fac,cx,cy,{dir:s[0]<0?'se':'sw',hop:S.ov==='council'&&pi===(S.first+S.ci)%S.n}));
-      const sp=S.speech[pi];if(sp)items.push(`<div class="bubble ${sp.good===true?'ok':sp.good===false?'bad':''}" style="left:${cx}px;top:${cy-70}px;z-index:99999">${sp.text}</div>`)})}
+    S.P.forEach((q,pi)=>{const s=SEATS[pi],cx=x+s[0],cy=y+28+s[1];items.push(charAt(q.fac,cx,cy,{id:`r${pi}-0`,dir:s[0]<0?'se':'sw',hop:S.ov==='council'&&pi===(S.first+S.ci)%S.n}));
+      const sp=S.speech[pi];if(sp)items.push(`<div id="bb${pi}" class="bubble ${sp.good===true?'ok':sp.good===false?'bad':''}" style="left:${cx}px;top:${cy-70}px;z-index:99999">${sp.text}</div>`)})}
   return h+items.join('');
 }
 const MW=N*TW+PADX*2,MH=Y0+N*TH+100;
-function fitMap(){const w=$('.mapwrap');if(!w)return;const m=w.querySelector('.map');const pad=w.classList.contains('wood')?12:0;const fitS=(w.clientWidth-pad)/MW,s=Math.min(1.2,w.clientWidth<760?Math.max(fitS,.62):fitS);m.style.transform=`scale(${s})`;m.style.left=pad/2+'px';m.style.top=pad/2+'px';w.style.height=MH*s+pad+'px';if(s>fitS+.01&&!w.dataset.c){w.scrollLeft=(MW*s+pad-w.clientWidth)/2;w.dataset.c=1}}
+function fitMap(){const w=$('#mw');if(!w)return;const m=w.querySelector('.map');if(!m)return;const W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;
+  const fit=Math.min(W/MW,H/MH),s=UIST.zoom?Math.min(1.1,fit*2):fit;m.style.transform=`scale(${s})`;
+  m.style.left=Math.max(0,(W-MW*s)/2)+'px';m.style.top=Math.max(0,(H-MH*s)/2)+'px';w.classList.toggle('zoomed',!!UIST.zoom);
+  if(UIST.zoom&&!w._z){w._z=1;w.scrollLeft=(MW*s-W)/2;w.scrollTop=(MH*s-H)/2}if(!UIST.zoom)w._z=0}
 addEventListener('resize',fitMap);
 
 /* ---------- 像素风场景：天空、远山、环绕森林（代码绘制） ---------- */
@@ -716,8 +848,8 @@ function renderSetup(){
       <p class="s">${SET.mode==='scen'?'这个副本取材自一件仍在发生的真实事件。玩完才会揭晓。':'只有森林和天气，适合先熟悉规则。'}</p>`}
     </div>
     ${tab==='online'&&NET.mode!=='host'?'':'<button class="start" data-a="start"><span>开始游戏</span></button>'}
-    <div class="pan howto"><details><summary>怎么玩（30 秒）</summary>
-    <p>每季开始会翻一张危机。轮到你时，在右边选一位居民，再点地图上发亮的建筑，派他去拿资源；或者花资源建一张卡，让你的社群越来越强。没事做了就点「本季休息」。分数随时看得到：建卡得社群分，同类卡凑套组有加分，危机时为森林出力也会得分。大家都休息后，所有人回到篝火广场，每人打出一张发言卡：承诺、呼吁或质疑。然后每个人偷偷为森林拿出资源。说到做到会加信任，食言会被大家看见。危机没应对好，森林会被砍掉树，树全没了所有人一起输。四季结束后分数最高的人赢。</p></details></div>
+    <button class="linkb" data-a="howto">怎么玩（30 秒）</button>
+    ${UIST.howto?`<div class="ov" id="ov-howto"><div class="ovc pan"><div class="title2">怎么玩</div><p class="howp">每季开始会翻一张危机。轮到你时，在右边选一位居民，再点地图上发亮的建筑，派他去拿资源；或者花资源建一张卡，让你的社群越来越强。没事做了就点「本季休息」。分数随时看得到：建卡得社群分，同类卡凑套组有加分，危机时为森林出力也会得分。大家都休息后，所有人回到篝火广场，每人打出一张发言卡：承诺、呼吁或质疑。然后每个人偷偷为森林拿出资源。说到做到会加信任，食言会被大家看见。危机没应对好，森林会被砍掉树，树全没了所有人一起输。四季结束后分数最高的人赢。</p><button class="btn" data-a="howto">知道了</button></div></div>`:''}
   </div>`;
 }
 const SCENE_T={};
@@ -750,53 +882,58 @@ function cardHtml(c,i,p,mt=true){const t=TYPE[c.type],cc=costOf(p,c),ok=afford(p
   const have=p.tab.filter(x=>x.type===c.type).length,setUp=SETB(have+1)-SETB(have);
   return `<button class="card k-${c.kind}" style="--c:${t.c}" data-a="build" data-v="${i}" ${ok&&mt?'':'disabled'}><span class="bar"><span>${t.n} · ${KIND[c.kind].n}</span><span>${c.vp} 分${aff?' +1':''}</span></span><span class="bd"><span>${c.name}</span>${costHtml(cc)}<small>${fxText(c)}</small>${setUp?`<small class="seth">凑套组 +${setUp} 分</small>`:''}</span></button>`}
 function renderGame(){
-  const p=S.P[ME()],F=FAC[p.fac],s=SEASON[S.season],c=S.crisis,mt=myTurn()&&S.phase==='play';
-  const resident=(r,i)=>`<button class="r ${U.sel===i&&mt?'on':''} ${r.sick?'sick':''}" data-a="sel" data-v="${i}" ${avail(r)&&mt?'':'disabled'}>${chImg(p.fac)}${r.g==='F'&&S.mode==='scen'?'<i class="dot"></i>':''}<small>${r.sick?'生病':r.esc?'陪同中':r.at?LOC[r.at].n:'空闲'}</small></button>`;
-  return `<header class="wood top">
-    <span>心声 Our Voice</span>
-    <span class="mrow"><img class="px sic" src="${A(SICON[S.season])}" alt=""><span class="sea">${s.n}</span><small>第 ${S.season+1}/4 季</small></span>
-    <span class="mrow"><small>本季危机</small>${c.n} · 需要 ${c.need} ${c.keys.map(k=>RN[k]).join('或')}</span>
-    <span class="mrow"><span class="hic">${img('forest')}</span><small>森林</small>${meter(S.resil,10)}</span>
-    ${S.mode==='scen'?`<span class="mrow"><span class="hic">${img('search')}</span><small>搜查</small>${meter(S.search,6,1)}</span>`:''}
+  const p=S.P[ME()],F=FAC[p.fac],s=SEASON[S.season],c=S.crisis,mt=myTurn()&&S.phase==='play',sc=scoreOf(p),cq=S.P[S.cur];
+  const resident=(r,i)=>`<button class="r ${U.sel===i&&mt?'on':''} ${r.sick?'sick':''}" data-a="sel" data-v="${i}" ${avail(r)&&mt?'':'disabled'} aria-label="居民 ${i+1}">${chImg(p.fac)}${r.g==='F'&&S.mode==='scen'?'<i class="dot"></i>':''}<small>${r.sick?'生病':r.esc?'陪同中':r.at?LOC[r.at].n:'空闲'}</small></button>`;
+  const tab=UIST.side||'cards';
+  const hint=S.phase==='council'?'大家回到篝火边议事':!mt?`等 ${pname(cq)} 行动`:U.sel==null?'先点一位居民，或者建一张卡':'点地图上发亮的建筑'+(S.mode==='scen'?'或你的家':'');
+  const panel=tab==='cards'?`<div class="mk">${S.market.map((c,i)=>cardHtml(c,i,p,mt)).join('')}</div>`
+    :tab==='mine'?`<div class="chips">${p.tab.map((c,i)=>`<span id="tc${i}" class="chip ${c.name===S.newCard&&i===p.tab.length-1?'newchip':''}" style="--c:${TYPE[c.type].c}">${c.name}</span>`).join('')||'<small>还没有建造。建好的卡也会出现在地图上你家旁边。</small>'}</div>
+      <div class="goalbox"><button class="btn purple" data-a="goal">${U.showGoal?'藏起来':'看我的秘密目标'}</button>${U.showGoal?`<p>${p.goal.t}（+${p.goal.v} 分）</p>`:''}</div>`
+    :tab==='rules'?`<div class="rules"><b>怎么赢：</b>分数 = 社群分（建卡）+ 套组分（同类卡 2 张 +1、3 张 +3、4 张 +6）+ 森林分（危机时每拿出 2 个资源 +1）+ 秘密目标。地点满了，可以花 1 信任借位。</div><div class="legend">${LOCS.filter(l=>!l.home||S.mode==='scen').map(l=>`<div><b>${l.n}</b> ${l.d()}</div>`).join('')}</div>`
+    :`<div class="log">${S.log.map(l=>`<div>${l}</div>`).join('')||'<small>还没有发生什么。</small>'}</div>`;
+  return `<div class="game">
+  <header class="hud wood">
+    <span class="brand">心声</span>
+    <span class="mrow season"><img class="px sic" src="${A(SICON[S.season])}" alt=""><span class="sea">${s.n}</span><small>${S.season+1}/4</small></span>
+    <span class="mrow crisisc"><small>危机</small><b>${c.n}</b><small>需要 ${c.need} ${c.keys.map(k=>RN[k]).join('/')}</small></span>
+    <span class="mrow"><span class="hic">${img('forest')}</span>${meter(S.resil,10)}</span>
+    ${S.mode==='scen'?`<span class="mrow"><span class="hic">${img('search')}</span>${meter(S.search,6,1)}</span>`:''}
   </header>
-  <div class="grid">
-    <section>
-      <div class="mapwrap wood" id="mw" style="padding:6px"></div>
-      <div class="pan"><div class="rules"><b>怎么赢：</b>分数 = 社群分（建卡）+ 套组分（同类卡 2 张 +1、3 张 +3、4 张 +6）+ 森林分（危机时每拿出 2 个资源 +1）+ 秘密目标。地点满了，可以花 1 信任借位。</div><div class="legend">${LOCS.filter(l=>!l.home||S.mode==='scen').map(l=>`<div><b>${l.n}</b> ${l.d()}</div>`).join('')}</div>
-      <div class="log" style="margin-top:8px">${S.log.map(l=>`<div>· ${l}</div>`).join('')}</div></div>
+  <main class="stage">
+    <div class="mapwrap" id="mw"></div>
+    <div class="players">${S.P.map((q,i)=>`<span id="pl${i}" class="op ${i===S.cur&&S.phase==='play'?'now':''} ${ONLINE()&&NET.lobby[i]&&!NET.lobby[i].on?'off':''}">${chImg(q.fac)}<small><span>${pname(q)}${q.passed?' · 休息':''}</span><b class="scn" data-n="${scoreOf(q).total}">${scoreOf(q).total}</b><span class="tb" title="信任 ${q.res.t}"><i style="width:${Math.min(100,q.res.t*14)}%"></i></span></small></span>`).join('')}</div>
+    <div class="turnbar ${mt?'mine':''}">${chImg(cq.fac)}<span>${mt?'轮到你':pname(cq)}<small>${hint}</small></span></div>
+    <button class="zoomb" data-a="zoom" aria-label="${UIST.zoom?'缩小地图':'放大地图'}">${UIST.zoom?'缩小':'放大'}</button>
+  </main>
+  <aside class="side">
+    <section class="pan me">
+      <div class="who">${chImg(p.fac)}<div class="whot"><b>${ONLINE()?pname(p):F.n}</b><small>${F.role} · 地盘：${LOC[F.home].n}</small></div><div class="bigsc"><b data-n="${sc.total}">${sc.total}</b><small>分</small></div></div>
+      <div class="res">${['f','w','k','t'].map(k=>`<span title="${RN[k]}">${img(k)}<b data-n="${p.res[k]}">${p.res[k]}</b></span>`).join('')}</div>
+      <div class="scline"><small>社群 ${sc.card} · 套组 ${sc.set} · 森林 ${sc.forest}</small></div>
+      <div class="rs">${p.R.map(resident).join('')}</div>
+      <button class="btn red wide" data-a="pass" ${mt?'':'disabled'}>本季休息</button>
     </section>
-    <aside>
-      <div class="others">${S.P.map((q,i)=>`<span class="op ${i===S.cur?'now':''}">${chImg(q.fac)}<small>${FAC[q.fac].n}${q.passed?' · 休息':''} · <b class="scn">${scoreOf(q).total} 分</b><span class="tb" title="信任 ${q.res.t}"><i style="width:${Math.min(100,q.res.t*14)}%"></i></span></small></span>`).join('')}</div>
-      <div class="pan me">
-        <div class="who">${chImg(p.fac)}<div><div>${ONLINE()?(mt?'轮到你了':`你是${F.n} · 等${pname(S.P[S.cur])}行动`):'轮到'+F.n}</div><small>${ONLINE()?pname(p)+' · ':''}${F.role} · 地盘：${LOC[F.home].n}</small></div></div>
-        <div class="res">${['f','w','k','t'].map(k=>`<span>${img(k)}${p.res[k]}</span>`).join('')}</div>
-        ${(sc=>`<div class="scb"><b>${sc.total} 分</b><small>社群 ${sc.card} · 套组 ${sc.set} · 森林 ${sc.forest}（秘密目标最后才加）</small></div>`)(scoreOf(p))}
-        <div class="lbl">你的居民（先点一位，再点地图上发亮的建筑${S.mode==='scen'?'或你的家':''}）</div>
-        <div class="rs">${p.R.map(resident).join('')}</div>
-        <div class="lbl">你的社群</div>
-        <div class="chips">${p.tab.map((c,i)=>`<span class="chip ${c.name===S.newCard&&i===p.tab.length-1?'newchip':''}" style="--c:${TYPE[c.type].c}">${c.name}</span>`).join('')||'<small>还没有建造</small>'}</div>
-        <div style="margin-top:12px"><button class="btn red" data-a="pass" ${mt?'':'disabled'}>本季休息</button><button class="btn purple" data-a="goal">${U.showGoal?`${p.goal.t}（+${p.goal.v}）`:'看我的秘密目标'}</button></div>
-      </div>
-      <div class="pan"><div class="lbl" style="margin-top:0">林间卡池 · 花资源建一张（算一次行动）</div><div class="mk">${S.market.map((c,i)=>cardHtml(c,i,p,mt)).join('')}</div></div>
-    </aside>
+    <nav class="stabs" role="tablist">${[['cards','卡池'],['mine','我的社群'],['rules','规则'],['log','记录']].map(([k,n])=>`<button role="tab" aria-selected="${tab===k}" class="stab ${tab===k?'on':''}" data-a="side" data-v="${k}">${n}</button>`).join('')}</nav>
+    <section class="pan spanel" id="sp-${tab}">${panel}</section>
+  </aside>
   </div>${overlay()}`;
 }
 function overlay(){
   const c=S.crisis;
   if(U.home&&S.phase==='play'&&myTurn()){const p=S.P[S.cur],r=p.R[U.sel];
-    return `<div class="ov"><div class="ovc pan"><div>在家里做什么？</div>
+    return `<div class="ov" id="ov-home"><div class="ovc pan"><div>在家里做什么？</div>
     <div class="step"><button class="btn" data-a="loc" data-v="craft">家中手工 · +1 果实</button><button class="btn" data-a="loc" data-v="ug" ${r&&r.g==='F'?'':'disabled'}>地下学堂 · +1 知识 · 搜查 +1</button></div>
     <small>${r&&r.g==='F'?'地下学堂有风险：搜查值满了，会有人来查。':'只有女性居民能办地下学堂。'}</small><br><button class="btn ghost" data-a="close">算了</button></div></div>`}
   if(!S.ov)return '';
   if(S.ov==='season'&&U.seen!==S.season){const D=DECREES[S.season];
-    return `<div class="ov"><div class="ovc pan"><img class="px sicb" src="${A(SICON[S.season])}" alt=""><div class="sea">${SEASON[S.season].n}</div><small>第 ${S.season+1} 季 · 共 4 季</small>
+    return `<div class="ov" id="ov-season${S.season}"><div class="ovc pan"><img class="px sicb" src="${A(SICON[S.season])}" alt=""><div class="sea">${SEASON[S.season].n}</div><small>第 ${S.season+1} 季 · 共 4 季</small>
     ${S.mode==='scen'?`<div class="decree"><span class="stamp slam">新规定</span><div>${D.t}</div><small>${D.d}</small></div>`:''}
     <div class="crisis"><div>本季危机：${c.n}</div><small>${c.d} 季末大家要一共拿出 ${c.need} 个${c.keys.map(k=>RN[k]).join('或')}。</small></div>
     <button class="btn" data-a="go">开始这一季</button></div></div>`}
   if(S.ov==='council'){const pi=SPEAKER(),q=S.P[pi];
-    if(ONLINE()&&pi!==NET.seat)return `<div class="ov sheet"><div class="ovc pan"><div>篝火议事</div><p>${pname(q)}（${FAC[q.fac].n}）正在想要说什么……</p><small>轮到你时，这里会出现发言卡。</small></div></div>`;
+    if(ONLINE()&&pi!==NET.seat)return `<div class="ov sheet" id="ov-cw${S.ci}"><div class="ovc pan"><div>篝火议事</div><p>${pname(q)}（${FAC[q.fac].n}）正在想要说什么……</p><small>轮到你时，这里会出现发言卡。</small></div></div>`;
     if(U.spCi!==S.ci+S.season*10){U.spCi=S.ci+S.season*10;U.sp={card:null,n:2,t:null}}const sp=U.sp;
-    return `<div class="ov sheet"><div class="ovc pan"><div>篝火议事 · ${ONLINE()?'轮到你':'轮到'+FAC[q.fac].n}发言</div><small>危机：${c.n}，需要 ${c.need} 个${c.keys.map(k=>RN[k]).join('或')}。大家都看得到你的发言。</small>
+    return `<div class="ov sheet" id="ov-cs${S.ci}"><div class="ovc pan"><div>篝火议事 · ${ONLINE()?'轮到你':'轮到'+FAC[q.fac].n}发言</div><small>危机：${c.n}，需要 ${c.need} 个${c.keys.map(k=>RN[k]).join('或')}。大家都看得到你的发言。</small>
     <div class="says">
       <button class="say ${sp.card==='promise'?'on':''}" data-a="card" data-v="promise"><b>承诺</b><small>我会拿出几个</small></button>
       <button class="say ${sp.card==='appeal'?'on':''}" data-a="card" data-v="appeal"><b>呼吁</b><small>请大家每人拿几个</small></button>
@@ -806,16 +943,16 @@ function overlay(){
     ${sp.card?`<p>“${sayText(sp)}”</p>`:''}
     <button class="btn" data-a="speak">说出来</button></div></div>`}
   if(S.ov==='hand'){const q=S.P[SPEAKER()];
-    return `<div class="ov"><div class="ovc pan"><div>该偷偷拿出资源了</div><div class="parade">${chImg(q.fac)}</div>
+    return `<div class="ov" id="ov-hand${S.ci}"><div class="ovc pan"><div>该偷偷拿出资源了</div><div class="parade">${chImg(q.fac)}</div>
     <p>请把设备交给 <b>${FAC[q.fac].n}</b>。<br><small>其他人先别看。</small></p><button class="btn" data-a="hand">我是${FAC[q.fac].n}</button></div></div>`}
   if(S.ov==='give'){const pi=ONLINE()?NET.seat:SPEAKER(),q=S.P[pi];
-    if(ONLINE()&&S.gave[pi])return `<div class="ov sheet"><div class="ovc pan"><div>已经交出了</div><p>等其他人决定（${Object.keys(S.gave).length}/${S.n}）</p></div></div>`;
+    if(ONLINE()&&S.gave[pi])return `<div class="ov sheet" id="ov-gw"><div class="ovc pan"><div>已经交出了</div><p>等其他人决定（${Object.keys(S.gave).length}/${S.n}）</p></div></div>`;
     const tot=Object.values(U.give).reduce((a,b)=>a+b,0),sp=S.speech[pi];
-    return `<div class="ov"><div class="ovc pan"><div>${ONLINE()?'':FAC[q.fac].n+'，'}你愿意为森林拿出多少？</div><small>只有你知道。需要 ${c.need} 个。${sp?`你刚刚说：“${sp.text}”`:''}</small>
+    return `<div class="ov" id="ov-give${pi}"><div class="ovc pan"><div>${ONLINE()?'':FAC[q.fac].n+'，'}你愿意为森林拿出多少？</div><small>只有你知道。需要 ${c.need} 个。${sp?`你刚刚说：“${sp.text}”`:''}</small>
     ${c.keys.map(k=>`<div class="step">${img(k)}<span>${RN[k]}（有 ${q.res[k]}）</span><button class="btn ghost" data-a="dn" data-v="${k}">−</button><b>${U.give[k]||0}</b><button class="btn ghost" data-a="up" data-v="${k}">+</button></div>`).join('')}
     <button class="btn" data-a="give">交出 ${tot} 个</button></div></div>`}
   if(S.ov==='result'){const R=S.res;
-    return `<div class="ov sheet"><div class="ovc pan"><div class="sea">${R.ok?'撑过去了':'没撑住'}</div>
+    return `<div class="ov sheet" id="ov-res${S.season}"><div class="ovc pan"><div class="sea">${R.ok?'撑过去了':'没撑住'}</div>
     <p>大家一共拿出 ${R.tot} 个（需要 ${c.need}）${R.bonus?`<br><small>其中 ${R.bonus} 个来自社群里的卡</small>`:''}</p>
     <div class="rlist">${R.talk.concat(R.msgs).map(m=>`<div><small>${m}</small></div>`).join('')}</div>
     <button class="btn" data-a="after">${S.resil<=0?'……':S.season>=3?'看看结局':'进入下一季'}</button></div></div>`}
@@ -825,42 +962,48 @@ function report(){const n=S.n,cl=v=>Math.max(4,Math.min(100,Math.round(v*100)));
   return [['教育',S.stat.k/(n*9)],['生计',S.stat.f/(n*14)],['健康',1-S.stat.sick/(n*3)],['信任',(kept+1)/(kept+broke+1)],['森林',S.resil/10]].map(d=>`<div class="dim"><small>${d[0]}</small><span class="b"><i style="width:${cl(d[1])}%"></i></span></div>`).join('')}
 function renderEnd(){
   const lost=S.phase==='lost',ranks=S.P.slice().sort((a,b)=>b.score-a.score);
-  return `<div class="setup pan" style="max-width:680px"><div class="title">${lost?'森林撑不住了':'四季过去了'}</div>
+  return `<div class="endscr"><div class="pan endc"><div class="title">${lost?'森林撑不住了':'四季过去了'}</div>
     ${lost?'<p>森林里的树都没了。没有人赢。</p>':ranks.map(p=>`<div class="rank ${p.win?'win':''}">${chImg(p.fac)}<div><div>${FAC[p.fac].n} · ${p.score} 分${p.win?' · 赢了':''}</div><small>社群 ${p.sc.card} · 套组 ${p.sc.set} · 森林 ${p.sc.forest} · 目标 ${p.goalOk?p.goal.v:0}（${p.goal.t}）<br>守信 ${p.kept} 次 · 食言 ${p.broke} 次${p.blocked?' · 森林太弱，公共贡献最少的不能获胜':''}</small></div></div>`).join('')}
     <div class="lbl">这片森林的结局</div>${report()}
-    ${S.mode==='scen'?`<p>这片森林里，女孩们一共有 <b>${S.lost}</b> 次没能学习。</p><button class="btn" data-a="reveal">然后呢？</button>`:'<button class="btn" data-a="again">再玩一局</button>'}</div>`}
-function renderReveal(){
-  const d=i=>`style="animation-delay:${i*.8}s"`;let i=0;
-  return `<div class="rv">
-    <div class="mapwrap" id="mw" style="margin-bottom:10px"></div>
-    <p ${d(i++)}>天黑了。学堂熄了灯。只有几扇窗还亮着。</p>
-    <p class="big" ${d(i++)}>刚才那些规定，不是编出来的。</p>
-    <p ${d(i++)}>自 2021 年起，它们正在阿富汗发生。</p>
-    <div class="npan" ${d(i++)}>${DECREES.map(D=>`<p style="opacity:1;animation:none">「${D.t}」<br><small>${D.real}</small></p>`).join('')}</div>
-    <p class="big" ${d(i++)}>森林里，女孩们有 ${S.lost} 次没能学习。</p>
-    <p ${d(i++)}>现实中，约 240 万阿富汗女孩仍被挡在中学门外。阿富汗是全世界唯一正式禁止女性接受小学以上教育的国家。</p>
-    <p ${d(i++)}>2021 年以来，264 条影响人权的法令里，有 166 条专门针对妇女和女孩。</p>
-    <p ${d(i++)}>到 2030 年，阿富汗可能失去多达 2 万名女教师和 5400 名女性医护人员。就像游戏里，整片森林都慢了下来。</p>
-    <div class="npan" ${d(i++)}><p style="opacity:1;animation:none">她们没有停下。</p><p style="opacity:1;animation:none"><small>那些亮着的窗，就像游戏里的地下学堂。现实中也有人在家中、在社区里继续教，继续学。</small></p></div>
-    <div class="npan" ${d(i++)}><p style="opacity:1;animation:none">围着篝火，再聊一聊</p><p style="opacity:1;animation:none"><small>你在游戏里为什么选择照规定做，或者冒险？<br>你在篝火边的承诺，后来做到了吗？为什么？<br>如果你是那个“陪同”的男性居民，你会做什么？</small></p></div>
-    <p ${d(i++)}><small>资料来源：<a href="https://news.un.org/en/story/2026/08/1168123">UN News（2026.8）</a> · <a href="https://www.unicef.org/press-releases/more-26-million-girls-afghanistan-have-been-denied-secondary-education-2021">UNICEF（2026.8）</a> · <a href="https://www.timeshighereducation.com/node/744414">Times Higher Education（2026.8）</a> · <a href="https://english.ahram.org.eg/News/574702.aspx">Ahram Online（2026.8）</a> · <a href="https://nation.africa/kenya/news/gender/i-lived-through-the-first-taliban-ban-on-afghan-girls-schools-watching-it-happen-again-is-heartbreaking-5582852">Nation（2026.8）</a></small></p>
-    <p ${d(i++)}><button class="btn" data-a="again">回到森林</button></p></div>`}
+    ${S.mode==='scen'?`<p>这片森林里，女孩们一共有 <b>${S.lost}</b> 次没能学习。</p><button class="btn" data-a="reveal">然后呢？</button>`:'<button class="btn" data-a="again">再玩一局</button>'}</div></div>`}
+const RV=()=>[
+  `<p>天黑了。学堂熄了灯。只有几扇窗还亮着。</p><p class="big">刚才那些规定，不是编出来的。</p><p>自 2021 年起，它们正在阿富汗发生。</p>`,
+  DECREES.map(D=>`<p>「${D.t}」<br><small>${D.real}</small></p>`).join(''),
+  `<p class="big">森林里，女孩们有 ${S.lost} 次没能学习。</p><p>现实中，约 240 万阿富汗女孩仍被挡在中学门外。阿富汗是全世界唯一正式禁止女性接受小学以上教育的国家。</p>`,
+  `<p>2021 年以来，264 条影响人权的法令里，有 166 条专门针对妇女和女孩。</p><p>到 2030 年，阿富汗可能失去多达 2 万名女教师和 5400 名女性医护人员。就像游戏里，整片森林都慢了下来。</p>`,
+  `<p class="big">她们没有停下。</p><p>那些亮着的窗，就像游戏里的地下学堂。现实中也有人在家中、在社区里继续教，继续学。</p>`,
+  `<p>围着篝火，再聊一聊</p><p><small>你在游戏里为什么选择照规定做，或者冒险？<br>你在篝火边的承诺，后来做到了吗？为什么？<br>如果你是那个“陪同”的男性居民，你会做什么？</small></p><p><small>资料来源：<a href="https://news.un.org/en/story/2026/08/1168123">UN News</a> · <a href="https://www.unicef.org/press-releases/more-26-million-girls-afghanistan-have-been-denied-secondary-education-2021">UNICEF</a> · <a href="https://www.timeshighereducation.com/node/744414">Times Higher Education</a> · <a href="https://english.ahram.org.eg/News/574702.aspx">Ahram Online</a> · <a href="https://nation.africa/kenya/news/gender/i-lived-through-the-first-taliban-ban-on-afghan-girls-schools-watching-it-happen-again-is-heartbreaking-5582852">Nation</a>（均为 2026 年 8 月）</small></p>`];
+function renderReveal(){const sl=RV(),i=Math.min(U.rv||0,sl.length-1);
+  return `<div class="rvscr"><div class="mapwrap" id="mw"></div>
+    <div class="rvcard npan" id="rv${i}">${sl[i]}</div>
+    <div class="rvnav"><span class="dots">${sl.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span>
+    ${i>0?'<button class="btn ghost" data-a="rvp">上一页</button>':''}${i<sl.length-1?'<button class="btn" data-a="rvn">继续</button>':'<button class="btn" data-a="again">回到森林</button>'}</div></div>`}
+let SCREEN='',LASTOV='';
+function screenHtml(night){if(!S){if(!SCENE_T.vine)SCENE_T.vine=makeVine();return renderSetup()}if(night)return renderReveal();if(S.phase==='play'||S.phase==='council')return renderGame();return renderEnd()}
+const NUMQ=[];
+function morphOpts(){return{getNodeKey:n=>n.id||null,
+  onBeforeElUpdated:(f,t)=>{if(f.id==='mw')return false;if(f.isEqualNode(t))return false;
+    if(f.dataset&&f.dataset.n!==undefined&&t.dataset.n!==f.dataset.n)NUMQ.push([f,+f.dataset.n,+t.dataset.n]);
+    if(f.tagName==='INPUT'&&f===document.activeElement)return false;return true},
+  onBeforeNodeDiscarded:n=>{if(n.nodeType===1&&n.classList&&n.classList.contains('ov')&&!n.classList.contains('leave')&&!reduce){const c=n.cloneNode(true);c.removeAttribute('id');c.classList.add('leave');c.querySelectorAll('[data-a]').forEach(e=>{e.removeAttribute('data-a');e.disabled=true});document.body.append(c);setTimeout(()=>c.remove(),240)}return true}}}
+function tweenNums(){const q=NUMQ.splice(0);q.forEach(([el,a,b])=>{if(reduce){el.textContent=b;return}const t0=performance.now(),d=Math.min(700,200+Math.abs(b-a)*60);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
+  const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 function render(){
   const a=$('#app'),night=S&&S.phase==='reveal';
-  document.body.classList.toggle('night',!!night);document.documentElement.classList.toggle('nighth',!!night);
-  if(!S){if(!SCENE_T.vine)SCENE_T.vine=makeVine();a.innerHTML=renderSetup()}
-  else if(night)a.innerHTML=renderReveal();
-  else if(S.phase==='play'||S.phase==='council')a.innerHTML=renderGame();
-  else a.innerHTML=renderEnd();
-  document.documentElement.classList.toggle('titleh',!S);
-  if(!S)drawTitleScene();else{const tc=$('#tscene');if(tc)tc.style.display='none'}
-  a.insertAdjacentHTML('beforeend',settingsHtml());
-  if(S)mountMap(night);
-  fitMap();setTheme(musicFor());runFX();S&&(S.jp=null,S.newCard=null);
-  const fb=$('.ov .btn:not(.ghost):not(:disabled)');if(fb)fb.focus({preventScroll:true});
+  const scr=!S?'title':night?'reveal':(S.phase==='play'||S.phase==='council')?'game':'end';
+  const apply=()=>{
+    document.body.classList.toggle('night',!!night);document.documentElement.classList.toggle('nighth',!!night);document.documentElement.classList.toggle('titleh',!S);
+    morphdom(a,`<div id="app" class="scr-${scr}">${screenHtml(night)}${settingsHtml()}</div>`,morphOpts());
+    if(!S)drawTitleScene();else{const tc=$('#tscene');if(tc)tc.style.display='none'}
+    if(S)mountMap(night);
+    fitMap();tweenNums()};
+  if(SCREEN&&scr!==SCREEN&&document.startViewTransition&&!reduce){SCREEN=scr;document.startViewTransition(apply)}else{SCREEN=scr;apply()}
+  setTheme(musicFor());runFX();S&&(S.jp=null,S.newCard=null);
+  const ov=$('.ov:not(.leave)'),oid=ov?ov.id:'';if(oid&&oid!==LASTOV){const fb=ov.querySelector('.btn:not(.ghost):not(:disabled)');if(fb)setTimeout(()=>fb.focus({preventScroll:true}),60)}LASTOV=oid;
   broadcastState();
 }
-const UIST={set:false,tab:null};
+addEventListener('resize',()=>{fitMap()});
+const UIST={set:false,tab:null,side:'cards',zoom:false,howto:false};
 function settingsHtml(){return `<button class="gear" data-a="set" aria-label="设置">${UIST.set?'关闭':'设置'}</button>${UIST.set?`<div class="setpop pan">
   <label>音乐 <input type="range" min="0" max="1" step="0.05" value="${PREF.music}" data-in="music"></label>
   <label>音效 <input type="range" min="0" max="1" step="0.05" value="${PREF.sfx}" data-in="sfx"></label>
@@ -879,9 +1022,10 @@ function doIntent(seat,i){if(!S)return;
   else if(i.a==='give'){if(S.ov!=='give')return;if(ONLINE())giveOnline(seat,i.g);else giveLocal(i.g)}
   else if(i.a==='after'){if(S.ov!=='result')return;afterResult()}
   else if(i.a==='go'){if(S.ov==='season'){S.ov=null;render()}}
-  else if(i.a==='reveal'){S.phase='reveal';FX.mode='fly';render();scrollTo(0,0)}
+  else if(i.a==='reveal'){S.phase='reveal';U.rv=0;FX.mode='fly';render()}
 }
 const ACT={
+  side:v=>{UIST.side=v;render()},zoom:()=>{UIST.zoom=!UIST.zoom;render()},rvn:()=>{U.rv=(U.rv||0)+1;render()},rvp:()=>{U.rv=Math.max(0,(U.rv||0)-1);render()},howto:()=>{UIST.howto=!UIST.howto;render()},
   set:()=>{UIST.set=!UIST.set;render()},
   n:v=>{SET.n=+v;render()},mode:v=>{SET.mode=v;if(NET.mode==='host')broadcastLobby();render()},
   start:()=>{if(NET.mode==='client')return toast('等房主开始');if(NET.mode==='host'){if(NET.lobby.length<2)return toast('至少要 2 个人');SET.n=NET.lobby.length}newGame()},
@@ -904,7 +1048,7 @@ const ACT={
   dn:k=>{if(U.give[k]>0){U.give[k]--;render()}},
   give:()=>{const g={...U.give};U.give={};dispatch({a:'give',g})},after:()=>dispatch({a:'after'}),
   reveal:()=>dispatch({a:'reveal'}),
-  again:()=>{if(ONLINE())leaveRoom();S=null;FX.mode='fly';document.documentElement.style.removeProperty('--sky');render();scrollTo(0,0)}
+  again:()=>{if(ONLINE())leaveRoom();S=null;U.rv=0;FX.mode='fly';document.documentElement.style.removeProperty('--sky');render()}
 };
 document.addEventListener('click',e=>{auInit();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();const t=e.target.closest('[data-a]');if(!t||t.disabled)return;sfx('tick');const f=ACT[t.dataset.a];if(f)f(t.dataset.v)});
 
