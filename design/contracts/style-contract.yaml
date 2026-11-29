@@ -189,3 +189,12 @@ interaction:
     - 尊重系统「减少动态效果」
     - 设置里有音乐/音效/界面音量
     - 焦点框清楚，弹窗出现时自动聚焦主按钮
+
+audio:
+  loudness: "约 -18 LUFS（手机目标），峰值 ≤ -1 dB；主输出后接限幅器"
+  buses: [music, sfx, ui, ambience]
+  unlock: "第一次触碰/按键就开声音；iPhone 先播放一段无声音频，静音键开着也能出声"
+  ambience: { day: 微风 + 鸟叫, winter: 风声, council: 篝火噼啪, night: 虫鸣 }
+  sfx:
+    ui: [tick 按钮, swish 切页, sel 选居民, hint 教程提示]
+    game: [step+pop 居民走过去, card+chime 建卡, fire 篝火议事, good/bad 危机结果, season 换季, win 结局]
