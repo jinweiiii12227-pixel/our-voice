@@ -432,6 +432,45 @@ body{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-selec
 .sndhint{display:inline-block;margin-top:6px;color:#efe2c2;opacity:.85;animation:cBob 1.6s ease-in-out infinite}
 html.sndon .sndhint{display:none}
 .tutc{position:relative}.tskip{position:absolute;right:22px;top:22px;z-index:3;border:0;cursor:pointer;background:rgba(30,17,10,.78);color:#fff1d6;padding:2px 10px;border-radius:var(--r);font-size:var(--fss);min-height:32px}.tskip:hover{background:#3b2414}
+
+/* 资源小图标跟着文字走 */
+.rw{display:inline-flex;align-items:center;gap:1px;white-space:nowrap}
+.rw img{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;margin-right:1px}
+.rchip{flex-direction:column;gap:0!important;padding:4px 10px 2px!important;border-radius:var(--r);min-width:58px}
+.rchip img{width:32px!important;height:32px!important}
+.rchip b{font-size:var(--fs);line-height:1.1}
+.rchip small::after{content:attr(data-l);font-size:var(--fss);opacity:.75}
+.me .res{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hl{opacity:.8}
+/* 建筑说明 */
+.bi b{font-size:calc(var(--fs)*1);display:block;margin-bottom:2px}
+.bi p{margin:4px 0}.bi .bi-get{font-size:var(--fs)}.bi .bi-s{opacity:.8;font-size:var(--fss)}
+.bi-ban{color:#fff;background:#d04848;display:inline-block;padding:0 8px;border-radius:3px}
+.bi-pip{display:inline-block;width:12px;height:12px;background:#e6cc96;box-shadow:inset 0 0 0 2px #8a5a2b;margin-right:2px;vertical-align:-1px;border-radius:2px}.bi-pip.f{background:#3b2414}
+.btip{position:fixed;z-index:30;max-width:280px;padding:10px 14px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .18s var(--out),transform .22s var(--out)}
+.btip.on{opacity:1;transform:none}
+.binfo .ovc{text-align:left;max-width:440px}
+.bi-act{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}.bi-act small{margin-right:auto}
+/* 规则 = 目标 + 分数看板 */
+.sb{display:flex;flex-direction:column;gap:10px}
+.sb-goal{background:#fffaf0;border-radius:var(--r);padding:8px 12px;box-shadow:0 0 0 2px #e0c894}
+.sb-goal p{margin:2px 0}.sb-goal em{font-style:normal;color:#8a3a22}
+.sb-total{display:flex;align-items:baseline;gap:6px}.sb-total b{font-size:var(--fsl);line-height:1}
+.sb-bar{display:flex;height:18px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 3px #3b2414;background:#e6cc96;gap:2px}
+.sb-bar i{background:var(--c);transition:flex .6s var(--out)}.sb-bar .sb-rest{background:transparent}
+.sb-rows{display:flex;flex-direction:column;gap:6px}
+.sb-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;background:#fffaf0;border-radius:var(--r);padding:8px 10px;box-shadow:inset 4px 0 0 var(--c)}
+.sb-k{color:#fff;background:var(--c);padding:0 8px;border-radius:3px;white-space:nowrap}
+.sb-row>b{font-size:var(--fsl);line-height:1;color:var(--c);min-width:1.2em;text-align:right}
+.sb-d small{opacity:.8}
+.sb-steps{display:flex;gap:4px;margin:4px 0;flex-wrap:wrap}.sb-steps i{font-style:normal;padding:0 6px;border-radius:3px;background:#efe2c2;font-size:var(--fss)}.sb-steps i.on{background:#d9822b;color:#fff}
+.sb-types{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:var(--fss)}
+.sb-types>span{display:inline-flex;align-items:center;gap:3px}.sb-types em{width:10px;height:10px;border-radius:2px;display:inline-block}
+.sb-types i{width:10px;height:14px;border-radius:2px;display:inline-block;box-shadow:0 0 0 1px #3b2414}
+.sb-gb{min-height:34px;padding:2px 12px;margin-top:4px}
+@media (max-width:900px){.hud .mrow{gap:4px}.hud .hic img{width:24px;height:24px}.hud .hl{font-size:var(--fss)}.hud{gap:2px 10px}}
+.players .op .tbw{grid-column:1/-1;display:flex;align-items:center;gap:3px}.players .op .tbw img{width:16px;height:16px}.players .op .tbw .tb{flex:1}
+@media (max-height:700px) and (max-width:900px){.players .op .tbw{display:none}}
 </style>
 </head>
 <body>
@@ -734,10 +773,10 @@ function dynHtml(night){
       const full=isFull(L),cb=full&&can;plate=`<span class="plate ${cb?'borrow':''}" style="top:${d.below?b.h-(META[d.k][1]-META[d.k][5])*d.s+6:b.bt-b.top-56}px">${L.n}<span class="pips">${Array.from({length:L.slots},(_,i)=>`<i class="${occ[i]?'f':''}"></i>`).join('')}</span>${ban?`<span class="ban">${ban}</span>`:''}${cb?'<span class="brw">满了 · 花 1 信任借位</span>':''}</span>`;
       occ.forEach((o,i)=>{const s=SLOTS[i%SLOTS.length];items.push(charAt(S.P[o.p].fac,x+s[0],y+28+s[1],{id:council?null:`r${o.p}-${o.ri}`,f:o.g==='F',flip:s[0]>20,drop:S.jp===L.id&&i>=occ.length-2}))})}
     if(id==='fire'&&!night)plate=`<span class="plate" style="top:${b.bt-b.top-40}px">篝火广场</span>`;
-    h+=`<button id="b-${id}" class="bld ${can?'can':''} ${OUTL[d.k]?'':'nool'}" ${L?`data-a="loc" data-v="${id}"`:''} style="left:${b.left}px;top:${b.top}px;width:${b.w}px;height:${b.h}px;z-index:${b.z}" aria-label="${L?L.n:'篝火广场'}">${can&&OUTL[d.k]?`<img class="olw" src="${OUTL[d.k].w}" alt=""><img class="olg" src="${OUTL[d.k].g}" alt="">`:''}<img class="bimg" src="${A(d.k)}" style="width:${b.w}px;height:${b.h}px" alt="">${plate}</button>`}
+    h+=`<button id="b-${id}" class="bld ${can?'can':''} ${OUTL[d.k]?'':'nool'}" data-bi="${id}" ${L?`data-a="loc" data-v="${id}"`:'data-a="binfo" data-v="fire"'} style="left:${b.left}px;top:${b.top}px;width:${b.w}px;height:${b.h}px;z-index:${b.z}" aria-label="${L?L.n:'篝火广场'}">${can&&OUTL[d.k]?`<img class="olw" src="${OUTL[d.k].w}" alt=""><img class="olg" src="${OUTL[d.k].g}" alt="">`:''}<img class="bimg" src="${A(d.k)}" style="width:${b.w}px;height:${b.h}px" alt="">${plate}</button>`}
   S.P.forEach((q,pi)=>{const d=HOMES[q.fac],{x,y}=iso(d.r,d.c),b=bldBox(d,x,y),mine=pi===S.cur&&!council&&!night;
     const can=mine&&S.mode==='scen'&&r&&avail(r);
-    h+=`<button id="h-${pi}" class="bld ${can?'can':''} ${OUTL[d.k]?'':'nool'}" data-a="home" data-v="${pi}" style="left:${b.left}px;top:${b.top}px;width:${b.w}px;height:${b.h}px;z-index:${b.z}" aria-label="${FAC[q.fac].n}的家">${can&&OUTL[d.k]?`<img class="olw" src="${OUTL[d.k].w}" alt=""><img class="olg" src="${OUTL[d.k].g}" alt="">`:''}<img class="bimg" src="${A(d.k)}" style="width:${b.w}px;height:${b.h}px" alt=""><span class="plate" style="top:${b.bt-b.top-34}px">${FAC[q.fac].n}的家</span></button>`;
+    h+=`<button id="h-${pi}" class="bld ${can?'can':''} ${OUTL[d.k]?'':'nool'}" data-bi="home${pi}" data-a="home" data-v="${pi}" style="left:${b.left}px;top:${b.top}px;width:${b.w}px;height:${b.h}px;z-index:${b.z}" aria-label="${FAC[q.fac].n}的家">${can&&OUTL[d.k]?`<img class="olw" src="${OUTL[d.k].w}" alt=""><img class="olg" src="${OUTL[d.k].g}" alt="">`:''}<img class="bimg" src="${A(d.k)}" style="width:${b.w}px;height:${b.h}px" alt=""><span class="plate" style="top:${b.bt-b.top-34}px">${FAC[q.fac].n}的家</span></button>`;
     if(mine)h+=`<div class="youarrow" style="left:${x-12}px;top:${b.bt-70}px;z-index:9999"></div>`;
     if(night&&q.everUg)h+=`<div class="glow" style="left:${x-20}px;top:${y-30}px;z-index:9998"></div>`;
     q.tab.forEach((c,i)=>{const a=ARC[i%ARC.length],ny=y+a[1];items.push(`<img id="cs${pi}-${i}" class="tl cstr ${c.name===S.newCard&&i===q.tab.length-1?'newc':''}" src="${spr(TICON[c.type])}" title="${c.name}" style="left:${x+a[0]-16}px;top:${ny-30}px;width:32px;height:32px;z-index:${ny}" alt="">`)});
@@ -1028,6 +1067,24 @@ function makeVine(){const c=document.createElement('canvas');c.width=28;c.height
 function cardHtml(c,i,p,mt=true){const t=TYPE[c.type],cc=costOf(p,c),ok=afford(p,cc),aff=c.type===FAC[p.fac].home;
   const have=p.tab.filter(x=>x.type===c.type).length,setUp=SETB(have+1)-SETB(have);
   return `<button class="card k-${c.kind}" style="--c:${t.c}" data-a="build" data-v="${i}" ${ok&&mt?'':'disabled'}><span class="bar"><span>${t.n.replace('类','')}·${KIND[c.kind].n}</span><span>${c.vp}分${aff?'+1':''}</span></span><span class="bd"><span>${c.name}</span>${costHtml(cc)}<small>${fxText(c)}</small>${setUp?`<small class="seth">凑套组 +${setUp} 分</small>`:''}</span></button>`}
+function scoreBoard(p,sc){
+  const cnt={};p.tab.forEach(c=>cnt[c.type]=(cnt[c.type]||0)+1);
+  const g=GOALS.find(x=>x.t===p.goal.t),gok=g&&g.f(p),gv=gok?p.goal.v:0,tot=sc.total+gv;
+  const seg=[['社群','#3f6fc0',sc.card],['套组','#d9822b',sc.set],['森林','#3f9b4a',sc.forest],['秘密目标','#8a5bb5',gv]];
+  const max=Math.max(tot,12);
+  const nextC=2-(p.contrib%2);
+  return `<div class="sb">
+  <div class="sb-goal"><b>目标</b><p>四季过完，<em>分数最高</em>的人赢。<br>可是<em>森林倒了</em>（树被砍光），所有人一起输。</p></div>
+  <div class="sb-total"><span>我现在</span><b data-n="${tot}">${tot}</b><span>分</span></div>
+  <div class="sb-bar">${seg.map(([n,c,v])=>v?`<i style="--c:${c};flex:${v}" title="${n} ${v}"></i>`:'').join('')}<i class="sb-rest" style="flex:${Math.max(0,max-tot)}"></i></div>
+  <div class="sb-rows">
+    <div class="sb-row" style="--c:#3f6fc0"><span class="sb-k">社群</span><span class="sb-d">每建一张卡，就拿卡上的分。<br><small>建自己地盘那类的卡，每张再 +1。</small></span><b>${sc.card}</b></div>
+    <div class="sb-row" style="--c:#d9822b"><span class="sb-k">套组</span><span class="sb-d">同一类卡凑在一起：
+      <span class="sb-steps"><i class="${Object.values(cnt).some(n=>n>=2)?'on':''}">2 张 +1</i><i class="${Object.values(cnt).some(n=>n>=3)?'on':''}">3 张 +3</i><i class="${Object.values(cnt).some(n=>n>=4)?'on':''}">4 张 +6</i></span>
+      <span class="sb-types">${Object.keys(TYPE).map(k=>`<span><em style="background:${TYPE[k].c}"></em>${TYPE[k].n.replace('类','')} ${`<i style="background:${TYPE[k].c}"></i>`.repeat(cnt[k]||0)}${cnt[k]?'':'<small>0</small>'}</span>`).join('')}</span></span><b>${sc.set}</b></div>
+    <div class="sb-row" style="--c:#3f9b4a"><span class="sb-k">森林</span><span class="sb-d">危机时，每拿出 2 个资源 +1。<br><small>你已经拿出 ${p.contrib} 个，再拿 ${nextC} 个就 +1。</small></span><b>${sc.forest}</b></div>
+    <div class="sb-row" style="--c:#8a5bb5"><span class="sb-k">秘密目标</span><span class="sb-d">${U.showGoal?`${p.goal.t}<br><small>${gok?'✓ 现在已经达成':'还没达成'} · 结束时达成 +${p.goal.v}</small>`:'只有你知道，游戏结束时达成就加分。'}<br><button class="btn purple sb-gb" data-a="goal">${U.showGoal?'藏起来':'偷偷看一眼'}</button></span><b>${U.showGoal?gv:'?'}</b></div>
+  </div></div>`}
 function renderGame(){
   const p=S.P[ME()],F=FAC[p.fac],s=SEASON[S.season],c=S.crisis,mt=myTurn()&&S.phase==='play',sc=scoreOf(p),cq=S.P[S.cur];
   const resident=(r,i)=>`<button class="r ${U.sel===i&&mt?'on':''} ${r.sick?'sick':''}" data-a="sel" data-v="${i}" ${avail(r)&&mt?'':'disabled'} aria-label="居民 ${i+1}">${chImg(p.fac)}${r.g==='F'&&S.mode==='scen'?'<i class="dot"></i>':''}<small>${r.sick?'生病':r.esc?'陪同中':r.at?LOC[r.at].n:'空闲'}</small></button>`;
@@ -1035,12 +1092,12 @@ function renderGame(){
   const hint=S.phase==='council'?'大家回到篝火边议事':!mt?`等 ${pname(cq)} 行动`:U.sel==null?(PH()?'点居民，或去卡池建卡':'先点一位居民，或者建一张卡'):'点地图上发亮的建筑'+(S.mode==='scen'?'或你的家':'');
   const panel=tab==='cards'?`<div class="mk">${S.market.map((c,i)=>cardHtml(c,i,p,mt)).join('')}</div>`
     :tab==='mine'?`<div class="chips">${p.tab.map((c,i)=>`<span id="tc${i}" class="chip ${c.name===S.newCard&&i===p.tab.length-1?'newchip':''}" style="--c:${TYPE[c.type].c}">${c.name}</span>`).join('')||'<small>还没有建造。建好的卡也会出现在地图上你家旁边。</small>'}</div>
-      <div class="goalbox"><button class="btn purple" data-a="goal">${U.showGoal?'藏起来':'看我的秘密目标'}</button>${U.showGoal?`<p>${p.goal.t}（+${p.goal.v} 分）</p>`:''}</div>`
-    :tab==='rules'?`<div class="rules"><b>怎么赢：</b>分数 = 社群分（建卡）+ 套组分（同类卡 2 张 +1、3 张 +3、4 张 +6）+ 森林分（危机时每拿出 2 个资源 +1）+ 秘密目标。地点满了，可以花 1 信任借位。</div><div class="legend">${LOCS.filter(l=>!l.home||S.mode==='scen').map(l=>`<div><b>${l.n}</b> ${l.d()}</div>`).join('')}</div>`
+`
+    :tab==='rules'?scoreBoard(p,sc)
     :`<div class="log">${S.log.map(l=>`<div>${l}</div>`).join('')||'<small>还没有发生什么。</small>'}</div>`;
   const meHtml=`
       <div class="who">${chImg(p.fac)}<div class="whot"><b>${ONLINE()?pname(p):F.n}</b><small>${F.role} · 地盘：${LOC[F.home].n}</small></div><div class="bigsc"><b data-n="${sc.total}">${sc.total}</b><small>分</small></div></div>
-      <div class="res">${['f','w','k','t'].map(k=>`<span title="${RN[k]}">${img(k)}<b data-n="${p.res[k]}">${p.res[k]}</b></span>`).join('')}</div>
+      <div class="res">${['f','w','k','t'].map(k=>`<span class="rchip" title="${RN[k]}">${img(k)}<b data-n="${p.res[k]}">${p.res[k]}</b><small data-l="${RN[k]}"></small></span>`).join('')}</div>
       <div class="scline"><small>社群 ${sc.card} · 套组 ${sc.set} · 森林 ${sc.forest}</small></div>
       <div class="rs">${p.R.map(resident).join('')}</div>
       <button class="btn red wide" data-a="pass" ${mt?'':'disabled'}>本季休息</button>
@@ -1050,12 +1107,12 @@ function renderGame(){
     <span class="brand">心声</span>
     <span class="mrow season"><img class="px sic" src="${A(SICON[S.season])}" alt=""><span class="sea">${s.n}</span><small>${S.season+1}/4</small></span>
     <span class="mrow crisisc"><small>危机</small><b>${c.n}</b><small>需要 ${c.need} ${c.keys.map(k=>RN[k]).join('/')}</small></span>
-    <span class="mrow"><span class="hic">${img('forest')}</span>${meter(S.resil,10)}</span>
-    ${S.mode==='scen'?`<span class="mrow"><span class="hic">${img('search')}</span>${meter(S.search,6,1)}</span>`:''}
+    <span class="mrow" title="森林：树被砍光，大家一起输"><span class="hic">${img('forest')}</span><small class="hl">森林</small>${meter(S.resil,10)}</span>
+    ${S.mode==='scen'?`<span class="mrow" title="搜查：满了会有人来搜查地下学堂"><span class="hic">${img('search')}</span><small class="hl">搜查</small>${meter(S.search,6,1)}</span>`:''}
   </header>
   <main class="stage">
     <div class="mapwrap" id="mw"></div>
-    <div class="players">${S.P.map((q,i)=>`<span id="pl${i}" class="op ${i===S.cur&&S.phase==='play'?'now':''} ${ONLINE()&&NET.lobby[i]&&!NET.lobby[i].on?'off':''}">${chImg(q.fac)}<small><span>${pname(q)}${q.passed?' · 休息':''}</span><b class="scn" data-n="${scoreOf(q).total}">${scoreOf(q).total}</b><span class="tb" title="信任 ${q.res.t}"><i style="width:${Math.min(100,q.res.t*14)}%"></i></span></small></span>`).join('')}</div>
+    <div class="players">${S.P.map((q,i)=>`<span id="pl${i}" class="op ${i===S.cur&&S.phase==='play'?'now':''} ${ONLINE()&&NET.lobby[i]&&!NET.lobby[i].on?'off':''}">${chImg(q.fac)}<small><span>${pname(q)}${q.passed?' · 休息':''}</span><b class="scn" data-n="${scoreOf(q).total}">${scoreOf(q).total}</b><span class="tbw" title="信任 ${q.res.t}">${img('t')}<span class="tb"><i style="width:${Math.min(100,q.res.t*14)}%"></i></span></span></small></span>`).join('')}</div>
     <div class="turnbar ${mt?'mine':''}">${chImg(cq.fac)}<span>${mt?'轮到你':pname(cq)}<small>${hint}</small></span></div>
     <button class="zoomb" data-a="zoom" aria-label="${UIST.zoom?'缩小地图':'放大地图'}">${UIST.zoom?'缩小':'放大'}</button>
   </main>
@@ -1064,8 +1121,12 @@ function renderGame(){
     <nav class="stabs" role="tablist">${(ph?[['me',`我的·${sc.total}`],['cards','卡池'],['mine','社群'],['rules','规则'],['log','记录']]:[['cards','卡池'],['mine','我的社群'],['rules','规则'],['log','记录']]).map(([k,n])=>`<button role="tab" aria-selected="${tab===k}" class="stab ${tab===k?'on':''}" data-a="side" data-v="${k}">${n}</button>`).join('')}</nav>
     <section class="pan spanel ${tab==='me'?'me':''}" id="sp-${tab}">${tab==='me'?meHtml:panel}</section>
   </aside>
-  </div>${overlay()}`;
+  </div>${overlay()}${binfoSheet()}`;
 }
+function binfoSheet(){const v=UIST.binfo;if(!v||!S||S.phase==='reveal')return '';
+  const L=LOC[v],r=U.sel!=null?S.P[S.cur].R[U.sel]:null,mt=myTurn()&&S.phase==='play',ok=L&&mt&&r&&canPlace(r,L);
+  return `<div class="ov sheet binfo" id="ov-bi-${v}"><div class="ovc pan"><div class="bi">${bldInfo(v)}</div>
+    <div class="bi-act">${L?(ok?`<button class="btn" data-a="loc" data-v="${v}">派居民去这里</button>`:`<small>${!mt?'现在不是你的回合':!r?'先在「我的」里点一位居民':(banned(r,L)||'现在不能去这里')}</small>`):''}<button class="btn ghost" data-a="bclose">关闭</button></div></div></div>`}
 function overlay(){
   const c=S.crisis;
   if(U.home&&S.phase==='play'&&myTurn()){const p=S.P[S.cur],r=p.R[U.sel];
@@ -1097,7 +1158,7 @@ function overlay(){
     if(ONLINE()&&S.gave[pi])return `<div class="ov sheet" id="ov-gw"><div class="ovc pan"><div>已经交出了</div><p>等其他人决定（${Object.keys(S.gave).length}/${S.n}）</p></div></div>`;
     const tot=Object.values(U.give).reduce((a,b)=>a+b,0),sp=S.speech[pi];
     return `<div class="ov" id="ov-give${pi}"><div class="ovc pan"><div>${ONLINE()?'':FAC[q.fac].n+'，'}你愿意为森林拿出多少？</div><small>只有你知道。需要 ${c.need} 个。${sp?`你刚刚说：“${sp.text}”`:''}</small>
-    ${c.keys.map(k=>`<div class="step">${img(k)}<span>${RN[k]}（有 ${q.res[k]}）</span><button class="btn ghost" data-a="dn" data-v="${k}">−</button><b>${U.give[k]||0}</b><button class="btn ghost" data-a="up" data-v="${k}">+</button></div>`).join('')}
+    ${c.keys.map(k=>`<div class="step"><span>${RN[k]}（有 ${q.res[k]}）</span><button class="btn ghost" data-a="dn" data-v="${k}">−</button><b>${U.give[k]||0}</b><button class="btn ghost" data-a="up" data-v="${k}">+</button></div>`).join('')}
     <button class="btn" data-a="give">交出 ${tot} 个</button></div></div>`}
   if(S.ov==='result'){const R=S.res;
     return `<div class="ov sheet" id="ov-res${S.season}"><div class="ovc pan"><div class="sea">${R.ok?'撑过去了':'没撑住'}</div>
@@ -1218,6 +1279,18 @@ function coachPaint(){
   bb.style.setProperty('--ax',Math.max(16,Math.min(bw-16,r.left+r.width/2-x))+'px')}
 function coachDone(){COACH.on=false;LS.set('ov_coach','1');if(COACHEL)COACHEL.classList.remove('on')}
 
+const RKEY={'果实':'f','木材':'w','知识':'k','信任':'t'};
+function rx(h){return h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(/果实|木材|知识|信任/g,w=>`<span class="rw">${img(RKEY[w])}${w}</span>`)+'<')}
+/* 建筑说明：电脑上鼠标移上去看，手机上点一下看 */
+const HOVER=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
+function bldInfo(id){
+  if(id==='fire')return `<b>篝火广场</b><p>每一季的最后，大家都回到这里议事，商量怎么挺过危机。</p>`;
+  if(id.startsWith('home')){const pi=+id.slice(4),q=S.P[pi],mine=pi===S.cur;
+    return `<b>${pname(q)}的家</b><p>${S.mode==='scen'?(mine?'可以派居民回家：':'只有主人能派居民回家：')+'<br>· 家中手工：'+LOC.craft.d()+'<br>· 地下学堂：'+LOC.ug.d():'自由模式里，家只是休息的地方。'}</p><p class="bi-s">建好的卡会摆在家旁边。</p>`}
+  const L=LOC[id],occ=S.occ[id]||[],free=L.slots-occ.length;let ban='';
+  if(S.mode==='scen'){if(id==='school'&&dec(0))ban='女性不能进';if((id==='market'||id==='clinic')&&dec(2))ban='女性不能进';if(!ban&&dec(3))ban='女性要有人陪着才能去'}
+  return `<b>${L.n}</b><p class="bi-get">${L.d()}</p>
+    <p class="bi-s">位置 ${'<i class="bi-pip f"></i>'.repeat(occ.length)}${'<i class="bi-pip"></i>'.repeat(Math.max(0,free))} ${free>0?`还剩 ${free} 个`:'满了：可以花 1 信任借位'}</p>${ban?`<p class="bi-ban">${ban}</p>`:''}`}
 let SCREEN='',LASTOV='';
 function screenHtml(night){if(!S){if(!SCENE_T.vine)SCENE_T.vine=makeVine();return renderSetup()}if(night)return renderReveal();if(S.phase==='play'||S.phase==='council')return renderGame();return renderEnd()}
 const NUMQ=[];
@@ -1234,7 +1307,7 @@ function render(){
   const apply=()=>{
     document.body.classList.toggle('night',!!night);document.documentElement.classList.toggle('nighth',!!night);document.documentElement.classList.toggle('titleh',!S);
     if(S&&S.phase==='play'&&UIST.tut==null&&!UIST.tutAsked&&!LS.get('ov_tut')){UIST.tutAsked=true;UIST.tut=0}
-    morphdom(a,`<div id="app" class="scr-${scr}">${screenHtml(night)}${settingsHtml()}${tutHtml()}</div>`,morphOpts());
+    morphdom(a,rx(`<div id="app" class="scr-${scr}">${screenHtml(night)}${settingsHtml()}${tutHtml()}</div>`),morphOpts());
     if(!S)drawTitleScene();else{const tc=$('#tscene');if(tc)tc.style.display='none'}
     if(S)mountMap(night);
     fitMap();tweenNums()};
@@ -1277,9 +1350,10 @@ const ACT={
   go:()=>{U.seen=S.season;if(NET.mode!=='client')doIntent(NET.seat,{a:'go'});else render()},
   close:()=>{U.home=false;render()},
   sel:v=>{if(!myTurn())return;U.sel=U.sel===+v?null:+v;sfx('sel');render()},
-  loc:v=>{if(S.phase!=='play'||!myTurn())return;if(U.sel==null)return toast('先点一位居民');const L=LOC[v],r=S.P[S.cur].R[U.sel];
+  loc:v=>{if(!HOVER()&&UIST.binfo!==v){UIST.binfo=v;sfx('swish');render();return}UIST.binfo=null;if(S.phase!=='play'||!myTurn())return render();if(U.sel==null)return toast('先点一位居民');const L=LOC[v],r=S.P[S.cur].R[U.sel];
     if(NET.mode==='client'){if(!canPlace(r,L))return toast(banned(r,L)||'现在不能去这里');U.home=false}if(COACH.on&&canPlace(r,L))COACH.placed=true;dispatch({a:'place',loc:v,ri:U.sel})},
-  home:v=>{if(S.phase!=='play'||!myTurn())return;if(+v!==S.cur)return toast('那是别人的家');if(S.mode!=='scen')return toast('自由模式里，家只是休息的地方');if(U.sel==null)return toast('先点一位居民');U.home=true;render()},
+  binfo:v=>{if(HOVER())return;UIST.binfo=v;sfx('swish');render()},bclose:()=>{UIST.binfo=null;render()},
+  home:v=>{if(!HOVER()&&+v!==S.cur){UIST.binfo='home'+v;sfx('swish');render();return}if(S.phase!=='play'||!myTurn())return;if(+v!==S.cur)return toast('那是别人的家');if(S.mode!=='scen')return toast('自由模式里，家只是休息的地方');if(U.sel==null)return toast('先点一位居民');U.home=true;render()},
   build:v=>{if(!myTurn())return;if(COACH.on){COACH.built=true;setTimeout(()=>{coachDone();toast('很好！剩下的就交给你了')},400)}dispatch({a:'build',v:+v})},
   pass:()=>{if(!myTurn())return;dispatch({a:'pass'})},
   goal:()=>{U.showGoal=!U.showGoal;render()},
@@ -1294,6 +1368,14 @@ const ACT={
 };
 function auWake(){auInit();if(AU.ctx&&AU.ctx.state!=='running')AU.ctx.resume().then(()=>{document.documentElement.classList.add('sndon')}).catch(()=>{});else document.documentElement.classList.add('sndon')}
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,auWake,{capture:true,passive:true}));
+let BTIP=null;
+document.addEventListener('mouseover',e=>{if(!HOVER()||!S)return;const t=e.target.closest('[data-bi]');
+  if(!t){if(BTIP)BTIP.classList.remove('on');return}
+  if(!BTIP){BTIP=document.createElement('div');BTIP.className='btip pan';document.body.append(BTIP)}
+  if(BTIP.dataset.k!==t.dataset.bi||!BTIP.classList.contains('on')){BTIP.dataset.k=t.dataset.bi;BTIP.innerHTML=rx('<div class="bi">'+bldInfo(t.dataset.bi)+'</div>')}
+  const r=t.getBoundingClientRect(),w=BTIP.offsetWidth||260,h=BTIP.offsetHeight||120;
+  let x=r.left+r.width/2-w/2,y=r.top-h-10;if(y<8)y=r.bottom+10;x=Math.max(8,Math.min(innerWidth-w-8,x));
+  BTIP.style.left=x+'px';BTIP.style.top=y+'px';BTIP.classList.add('on')});
 document.addEventListener('click',e=>{auWake();const t=e.target.closest('[data-a]');if(!t||t.disabled)return;sfx('tick');const f=ACT[t.dataset.a];if(f)f(t.dataset.v)});
 
 /* ---------- 季节粒子 ---------- */
