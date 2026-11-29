@@ -1091,9 +1091,10 @@ const SFX={
   hint:t=>{tone(88,t,.18,{type:'sine',v:.08,bus:AU.ui});tone(95,t+.09,.3,{type:'sine',v:.07,bus:AU.ui,echo:1})},
   card:t=>{noise(t,.12,{f:3000,ft:'highpass',v:.1});tone(76,t+.05,.15,{type:'triangle',v:.1});tone(83,t+.12,.3,{type:'triangle',v:.1,echo:1})},
   fire:t=>{for(let i=0;i<6;i++)noise(t+Math.random()*.6,.04,{f:1800,ft:'bandpass',v:.14});noise(t,.7,{f:300,v:.08})},
+  ink:t=>{noise(t,.32,{f:2600,ft:'bandpass',v:.09});noise(t+.05,.45,{f:500,v:.07});[[1,.16,3.2],[2,.06,2.2],[2.76,.05,1.6],[5.4,.025,.9]].forEach(([r,v,d])=>tone(0,t+.12,d,{hz:110*r,type:'sine',v,a:.004,echo:1}))},
   win:t=>[72,76,79,84,88].forEach((m,i)=>tone(m,t+i*.12,.8,{v:.12,echo:1}))
 };
-const LOCALSFX=['tick','coin','sel','swish','hint','page'];
+const LOCALSFX=['tick','coin','sel','swish','hint','page','ink'];
 function sfx(n){if(!LOCALSFX.includes(n))netfx('sfx',[n]);if(!AU.on)return;try{SFX[n](AU.ctx.currentTime+.01)}catch(e){}}
 /* 配乐：每个主题 = 速度、和弦进行、旋律音阶、乐器 */
 const THEMES={
@@ -1212,7 +1213,6 @@ function renderSetup(){
     <div class="tmenu">
       <button class="start" data-a="setup"><span>开始游戏</span></button>
       <button class="linkb" data-a="howto">怎么玩（30 秒）</button>
-      <span class="sndhint">♪ 点一下画面就有声音</span>
     </div>
     ${UIST.setup?`<div class="ov setupov" id="ov-setup"><div class="ovc setupc">
     <div class="tcard pan">
@@ -1585,7 +1585,7 @@ const ACT={
 };
 function auWake(){auInit();if(AU.ctx&&AU.ctx.state!=='running')AU.ctx.resume().then(()=>{document.documentElement.classList.add('sndon')}).catch(()=>{});else document.documentElement.classList.add('sndon')}
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,auWake,{capture:true,passive:true}));
-const T0=performance.now();document.addEventListener('pointerdown',()=>{if(!S&&!UIST.skipIntro&&performance.now()-T0<3600){UIST.skipIntro=true;const t=$('.tscr2');if(t)t.classList.add('skip')}},{capture:true});
+const T0=performance.now();let INKED=0;const ink=()=>{if(INKED||S)return;INKED=1;document.documentElement.dataset.ink=1;sfx('ink')};setTimeout(()=>{if(AU.on)ink()},2100);document.addEventListener('pointerdown',()=>setTimeout(()=>{if(AU.on&&performance.now()-T0<6000)ink()},120),{capture:true,once:true});document.addEventListener('pointerdown',()=>{if(!S&&!UIST.skipIntro&&performance.now()-T0<3600){UIST.skipIntro=true;const t=$('.tscr2');if(t)t.classList.add('skip')}},{capture:true});
 let BTIP=null;
 document.addEventListener('mouseover',e=>{if(!HOVER()||!S)return;const t=e.target.closest('[data-bi]');
   if(!t){if(BTIP)BTIP.classList.remove('on');return}
