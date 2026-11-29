@@ -1,8 +1,8 @@
 # 心声 Our Voice · 视觉契约（全局设计 Token 的唯一来源）
 # 数值全部取自当前代码 src/index.src.html（2026-11-29，UI v2）
-# status: draft —— 等主美（Jinwei）确认后改为 approved
-status: draft
-version: 1
+# 2026-11-29 主美确认：4px 小圆角、平滑缓动、手机面板收进分页、小字放大
+status: approved
+version: 2
 updated: 2026-11-29
 
 platform:
@@ -27,7 +27,7 @@ platform:
     tiny: "max-height: 700px and max-width: 900px"
   layout:
     game_desktop: "顶栏 HUD 横跨 + 左地图舞台(1fr) + 右侧栏(300–380px)"
-    game_phone: "顶栏 HUD + 地图舞台 + 底部抽屉(54dvh)"
+    game_phone: "顶栏 HUD + 地图舞台 + 底部抽屉(44dvh)；抽屉分页：我的·分数 / 卡池 / 社群 / 规则 / 记录，默认「我的」"
     stage_overlays: "左上玩家分数条 · 左下回合提示 · 右下放大按钮"
     side: "我的面板(固定) + 分页(卡池/我的社群/规则/记录，内部滚动)"
     title: "标题 + 角色队列 + 木框卡片 + 开始按钮，整体居中一屏"
@@ -43,7 +43,7 @@ visual_language:
   light: 左上方来光（面板顶内高光 #fff6df，底内阴影）
   shadow: 硬阴影、无模糊；像素块状描边，不用圆形投影
   highlight: 1 层顶部内高光
-  outline: 3–4px 纯色像素描边（#1e110a / #3b2414）
+  outline: 3–4px 纯色描边（#1e110a / #3b2414），用外扩描边环，跟随 4px 圆角
   icon_view: 正面或 3/4 俯视像素图标，32×32 起，整数倍放大
   rendering: image-rendering pixelated；禁止半像素缩放（字体按 12 的整数倍）
 
@@ -95,7 +95,7 @@ typography:
   family: "Fusion Pixel 12px 比例宽度 简体中文（OFL）"
   pixel_grid: 12            # 实际像素必须是 12 的整数倍：fit(t)=12*round(t*dpr/12)/dpr
   sizes:                     # CSS px 目标值，运行时按 DPR 吸附
-    small: 13               # --fss，说明文字、标签
+    small: 15               # --fss，说明文字、标签（2× 屏实际 18px，3× 屏 16px，1× 屏 12px）
     body: 17                # --fs，正文、按钮
     large: 34               # --fsl，季节、标题、大数字
     logo: "34×1.75"
@@ -106,13 +106,15 @@ typography:
   ai_text_policy: 生图一律不带文字，文字全部由代码排版
 
 geometry:
-  radius: 0                 # 全部直角像素块，不用圆角
+  radius: 4                 # --r；面板、按钮、卡牌、弹窗、芯片统一 4px
+  radius_tab: "4px 4px 0 0"
+  radius_exempt: [地图瓦片, 像素图标, 角色, 资源格子]   # 像素图本身不加圆角
   outline: { thin: 2, base: 3, frame: 4 }
   button: { min_height: 44, padding: "8px 18px", phone_min_height: 38 }
   touch_target_min: 40
   icon: { hud: 32, season: 40, season_big: 96, resource: 24 }
   character: { map: 64, panel: 52, chip: 30–44 }
-  card: { columns_side: 2, header_band: true }
+  card: { columns_side: 2, header_band: "类别·种类 ＋ 分数，单行不换行" }
   modal: { max_width: 560, max_height: "100dvh - 32px" }
 
 tokens:
