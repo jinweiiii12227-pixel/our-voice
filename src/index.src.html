@@ -597,6 +597,49 @@ html.booting .tscr2,html.booting .tscr2 *{animation-play-state:paused!important}
 .curtain{position:fixed;inset:0;z-index:150;background:#000;pointer-events:none;opacity:0;transition:opacity .55s var(--io)}
 .curtain.on{opacity:1}
 @media (prefers-reduced-motion:reduce){#boot *{animation:none!important;opacity:1!important}#boot.done{animation:fadeOut .2s forwards}}
+
+/* 选角：四格等宽 */
+.opts.facs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:560px;margin:0 auto}
+.opts.facs .fo{margin:0;min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:10px 4px 8px;min-height:0}
+.opts.facs .fo .ch{width:56px;height:56px}
+.opts.facs .fo b{font-weight:400;font-size:var(--fs);line-height:1.3;margin-top:4px}
+.opts.facs .fo small{font-size:var(--fsx);opacity:.75;line-height:1.3;white-space:nowrap}
+@media (max-width:560px){.opts.facs{gap:6px}.opts.facs .fo{padding:8px 2px 6px}.opts.facs .fo .ch{width:44px;height:44px}.opts.facs .fo small{font-size:calc(var(--fsx)*.9)}}
+/* 玩家栏：等宽、可收起 */
+.players{display:grid!important;grid-template-columns:repeat(var(--n),minmax(0,148px)) 28px;gap:6px;align-items:stretch;max-width:calc(100% - 140px)!important;pointer-events:none}
+.players .op{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;margin:0;padding:3px 8px 3px 3px!important;min-width:0;transition:background-color .3s var(--out),opacity .3s,transform .3s var(--out)}
+.players .op.rest{opacity:.6}
+.players .pav{position:relative;display:block;line-height:0}
+.players .pav .botb{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);margin:0;padding:0 3px;font-size:10px;line-height:13px;white-space:nowrap;letter-spacing:0}
+.players .op small{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:4px;row-gap:3px;align-items:center;min-width:0}
+.players .op .pnm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.players .op .scn{min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.players .op .vpb{grid-column:1/-1;width:100%}
+.pcol{pointer-events:auto;border:0;cursor:pointer;background:rgba(246,230,196,.94);box-shadow:0 0 0 3px #1e110a,inset 0 0 0 2px #8a5a2b;color:#3b2414;font:inherit;padding:0;border-radius:3px;transition:transform .2s var(--spring),background-color .2s}
+.pcol:hover{background:#fff3d6}.pcol:active{transform:scale(.92)}
+.players.mini{grid-template-columns:repeat(var(--n),auto) 28px}
+.players.mini .op{grid-template-columns:auto auto;padding-right:8px!important}
+.players.mini .op small{grid-template-columns:auto}
+.players.mini .pnm,.players.mini .vpb{display:none}
+@media (max-width:900px){
+  .players{grid-template-columns:repeat(var(--n),minmax(0,1fr)) 24px;max-width:calc(100% - 96px)!important;gap:5px}
+  .players .op{gap:4px;padding:2px 5px 2px 2px!important}
+  .players .pnm{display:none}
+  .players .op small{grid-template-columns:auto}
+  .players .op .scn{text-align:left}
+  .players.mini{grid-template-columns:repeat(var(--n),auto) 24px}
+}
+/* 规则：你怎么玩 */
+.howme{background:#fffaf0;border-radius:var(--r);padding:10px 12px;box-shadow:inset 4px 0 0 var(--c),0 0 0 2px #e0c894;margin-bottom:8px}
+.hm-h{display:flex;gap:8px;align-items:center}.hm-h .ch{width:40px;height:40px;flex:none}
+.hm-h b{display:block;color:var(--c);font-weight:400}.hm-h small{display:block;font-size:var(--fsx);line-height:1.45}
+.howme ol{margin:8px 0 6px;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:6px}
+.howme li{counter-increment:st;display:grid;grid-template-columns:22px 1fr;column-gap:8px;font-size:var(--fsx);line-height:1.5}
+.howme li::before{content:counter(st);grid-row:1/3;width:22px;height:22px;border-radius:3px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:var(--fsx)}
+.howme li b{font-weight:400;color:#3b2414;font-size:var(--fss)}
+.hm-tip{margin:4px 0 2px;font-size:var(--fsx);line-height:1.5;background:#fdf0c8;padding:5px 8px;border-radius:3px}
+.hm-foot{display:block;font-size:var(--fsx);opacity:.7;line-height:1.45}
+.rel em{display:block;font-style:normal;font-size:10px;line-height:1.2;opacity:.85;margin-top:1px}
 </style>
 </head>
 <body>
@@ -635,9 +678,32 @@ const FAC={
   squirrel:{n:'松鼠',role:'商贩',home:'market',start:{f:2,w:3,k:0,t:0},R:['M','M','F','F'],tok:'stall',tn:'摊位',
     how:'在有你居民的地点盖摊位，立刻得分。每个摊位每季开始给你 1 个当地资源。'},
   badger:{n:'獾',role:'议事长',home:'hall',start:{f:2,w:1,k:0,t:2},R:['M','M','M','F','F'],tok:null,
-    how:'每季开始公开加一条承诺：去某个地点。这季把清单上的地点都去过，季末拿「清单长度」的分；没做到就失信，扣 2 分，清单清空重来。'},
+    how:'每季开始公开加一条承诺：去某个地点。这季全做到，季末拿「条数 + 1」分；没做到的每条扣 1 分并划掉。'},
   turtle:{n:'乌龟',role:'游历长老',home:'clinic',start:{f:2,w:1,k:1,t:1},R:['M','F','F'],tok:null,
     how:'满了的地点也能直接进去（但你不算主导）。可以帮人送资源，关系越好分越多；也可以揭发和你同在一处的人；还能完成森林任务。'}};
+const STEPS={
+  owl:{t:'你是森林里的老师：到处开读书会。',s:[
+    ['派居民出门','点一位居民，再点地图上的地点，就会拿到那里的资源。知识在学堂最多。'],
+    ['开读书会','在有你居民的地点，花知识开一个，立刻得分。越后面开的越值钱：1、1、2、2、3、4 分。'],
+    ['收过路费','别人走进有你读书会的地点，要交你 1 知识。']],
+    tip:'先在大家常去的地方开，过路费收得多。知识不够就回学堂拿。'},
+  squirrel:{t:'你是做生意的：到处盖摊位。',s:[
+    ['派居民出门','点一位居民，再点地图上的地点，就会拿到那里的资源。盖摊位要木材。'],
+    ['盖摊位','在有你居民的地点，花木材盖一个，立刻得分：1、1、2、3、3、4 分。'],
+    ['摊位生钱','每季开始，每个摊位送你 1 个那里的资源。']],
+    tip:'越早盖，收的资源越多。'},
+  badger:{t:'你是说到做到的议事长：靠守承诺拿分。',s:[
+    ['许下承诺','每季开始，选一个地点加进你的承诺清单，所有人都看得到。'],
+    ['去打勾','这季派居民去清单上的每个地点，去过就打勾。'],
+    ['季末算账','全打勾：拿「条数 + 1」分。有没做到的：每条扣 1 分，并从清单划掉。'],
+    ['额外加分','季末你主导的承诺地点，每个再 +1 分。']],
+    tip:'清单越长分越多，但也越难全做到，别贪心。'},
+  turtle:{t:'你是到处走的长老：靠帮人、做任务拿分。你只有 3 位居民，但满了的地点也能进去。',s:[
+    ['先出门','点一位居民，再点地图上的地点。去有别人在的地方，才能帮忙或揭发。'],
+    ['帮忙（最主要的分）','和别人在同一个地点时，点「帮忙」送他 1 个资源。帮同一个人：第 1 次 +1 分，第 2 次 +2，第 3 次 +3，之后每次 +1。'],
+    ['做任务','点「任务」看清单。每个任务写着地点和要交的资源：你有居民在那里、资源够，就能交掉拿 1–2 分。'],
+    ['揭发（小心用）','和别人在同一个地点时，可以拿掉他一个读书会/摊位，或请他一位居民回家。第一次会和他闹翻（0 分，之后他不收你帮忙），再揭发他每次 +1 分。']],
+    tip:'先挑一个常碰面的人一直帮，3 次就能拿 6 分。资源不够就去采集点拿。'}};
 const TOKC={club:[1,2,2,3,3,4],stall:[1,1,2,2,3,3]};
 const TOKV={club:[1,1,2,2,3,4],stall:[1,1,2,3,3,4]};
 const TOKR={club:'k',stall:'w'};
@@ -1248,7 +1314,7 @@ function renderSetup(){
       ${['tl','tr','bl','br'].map(k=>`<img class="vine px ${k}" src="${vine}" alt="">`).join('')}
       <div class="ttabs"><button class="ttab ${tab==='solo'?'on':''}" data-a="tab" data-v="solo" ${ONLINE()?'disabled':''}>单人</button><button class="ttab ${tab==='local'?'on':''}" data-a="tab" data-v="local" ${ONLINE()?'disabled':''}>同一台设备</button><button class="ttab ${tab==='online'?'on':''}" data-a="tab" data-v="online">线上联机</button></div>
       ${tab==='online'?onlinePanel():`${tab==='solo'?`<div class="lbl2">你想当谁？</div>
-      <div class="opts">${['owl','squirrel','badger','turtle'].map(f=>`<button class="opt fo ${SET.me===f?'on':''}" data-a="me" data-v="${f}">${chImg(f)}<small>${FAC[f].n}·${FAC[f].role}</small></button>`).join('')}</div>
+      <div class="opts facs">${['owl','squirrel','badger','turtle'].map(f=>`<button class="opt fo ${SET.me===f?'on':''}" data-a="me" data-v="${f}">${chImg(f)}<b>${FAC[f].n}</b><small>${FAC[f].role}</small></button>`).join('')}</div>
       <div class="lbl2">几个电脑对手？</div>
       <div class="opts">${[2,3].map(n=>`<button class="opt ${SET.n===n+1?'on':''}" data-a="n" data-v="${n+1}">${n} 个</button>`).join('')}</div>`:`<div class="lbl2">几个人玩？（同一台设备轮流）</div>
       <div class="opts">${[3,4].map(n=>`<button class="opt ${SET.n===n?'on':''}" data-a="n" data-v="${n}">${n} 人</button>`).join('')}</div>`}
@@ -1292,9 +1358,13 @@ function cardHtml(c,i,p,mt=true){const t=TYPE[c.type],cc=costOf(p,c),ok=afford(p
 function scoreBoard(p,pi){const F=FAC[p.fac],rk=S.P.map((q,i)=>[q,i]).sort((a,b)=>b[0].vp-a[0].vp);
   return `<div class="sb">
   <div class="sb-goal"><b>目标</b><p>谁先拿到 <em>${WIN} 分</em>，谁立刻赢。<br><small>第 ${MAXSEASON} 季结束还没人到，就比分数。</small></p></div>
+  <div class="howme" style="--c:${FCOL[p.fac]}"><div class="hm-h">${chImg(p.fac)}<div><b>你怎么玩 · ${F.n}</b><small>${STEPS[p.fac].t}</small></div></div>
+    <ol>${STEPS[p.fac].s.map(([a,b])=>`<li><b>${a}</b><span>${rx(b)}</span></li>`).join('')}</ol>
+    <p class="hm-tip">小建议：${STEPS[p.fac].tip}</p>
+    <small class="hm-foot">每回合只做一件事：派一位居民、建一张卡，或用上面的阵营行动。</small></div>
   <div class="track">${rk.map(([q,i])=>`<div class="tr-row ${i===pi?'me':''}" style="--c:${FCOL[q.fac]}">${chImg(q.fac)}<span class="tr-n">${pname(q)}</span><span class="tr-bar"><i style="width:${Math.min(100,q.vp/WIN*100)}%"></i></span><b>${q.vp}</b></div>`).join('')}</div>
   <div class="sb-rows">
-    <div class="sb-row" style="--c:${FCOL[p.fac]}"><span class="sb-k">${F.role}</span><span class="sb-d">${F.how}</span><b>${p.vs.fac||0}</b></div>
+    <div class="sb-row" style="--c:${FCOL[p.fac]}"><span class="sb-k">${F.role}</span><span class="sb-d">${STEPS[p.fac].t}<br><small>具体做法看上面「你怎么玩」。</small></span><b>${p.vs.fac||0}</b></div>
     <div class="sb-row" style="--c:#c9961d"><span class="sb-k">主导</span><span class="sb-d">每季结束，在一个地点人最多（居民 + 读书会/摊位）的人主导它，+1 分。<br><small>别人借位进你主导的地点，要付你 1 信任。乌龟不算主导。</small></span><b>${p.vs.rule||0}</b></div>
     <div class="sb-row" style="--c:#3f6fc0"><span class="sb-k">建卡</span><span class="sb-d">有些卡直接给分，多数卡帮你多拿资源。<br><small>自己地盘那类的卡，便宜 1。</small></span><b>${p.vs.card||0}</b></div>
     <div class="sb-row" style="--c:#8a3a22"><span class="sb-k">互动</span><span class="sb-d">篝火广场：和别人交易，或花 2 信任揭发别人（拿掉对方一个读书会/摊位，或把对方一位居民请回家）。</span><b></b></div>
@@ -1311,8 +1381,8 @@ function facHtml(p,pi,mt){const F=FAC[p.fac];
     return `<div class="fac" style="--c:${FCOL[p.fac]}"><div class="fac-h"><b>公开承诺</b><small>这季全做到 +${p.prom.length?v:0} 分</small></div>
     <div class="proms">${p.prom.map((l,i)=>`<span class="prom ${p.done[i]?'ok':''}">${p.done[i]?'✓ ':''}${LOC[l].n}</span>`).join('')||'<small>还没有承诺</small>'}</div>
     <small class="fac-d">派居民去清单上的地点就会打勾。没做到的，每条扣 1 分。</small></div>`}
-  const others=S.P.map((q,j)=>j===pi?'':`<span class="rel r${relOf(p,j)}">${chImg(q.fac)}${RELN[relOf(p,j)]}</span>`).join('');
-  return `<div class="fac" style="--c:${FCOL[p.fac]}"><div class="fac-h"><b>游历</b><small>帮人、揭发、做任务</small></div>
+  const others=S.P.map((q,j)=>{if(j===pi)return '';const r=relOf(p,j),nv=r<0?0:r>=3?1:[0,1,2,3][r+1];return `<span class="rel r${r}">${chImg(q.fac)}${RELN[r]}<em>${r<0?'揭发 +1':`帮忙 +${nv}`}</em></span>`}).join('');
+  return `<div class="fac" style="--c:${FCOL[p.fac]}"><div class="fac-h"><b>游历</b><small>和别人在同一地点才能帮忙/揭发</small></div>
     <div class="rels">${others}</div>
     <div class="fac-bs"><button class="btn" data-a="pick" data-v="aid" ${mt?'':'disabled'}>帮忙</button><button class="btn" data-a="pick" data-v="strike" ${mt?'':'disabled'}>揭发</button><button class="btn" data-a="pick" data-v="quest" ${mt?'':'disabled'}>任务</button></div></div>`}
 function renderGame(){
@@ -1341,7 +1411,7 @@ function renderGame(){
   </header>
   <main class="stage">
     <div class="mapwrap" id="mw"></div>
-    <div class="players">${S.P.map((q,i)=>`<span id="pl${i}" class="op ${i===S.cur&&S.phase==='play'?'now':''} ${ONLINE()&&NET.lobby[i]&&!NET.lobby[i].on?'off':''}" style="--fc:${FCOL[q.fac]}">${chImg(q.fac)}<small><span>${pname(q)}${q.bot?'<em class="botb">电脑</em>':''}${q.passed?' · 休息':''}</span><b class="scn" data-n="${q.vp}">${q.vp}</b><span class="vpb" title="${q.vp}/${WIN} 分"><i style="width:${Math.min(100,q.vp/WIN*100)}%"></i></span></small></span>`).join('')}</div>
+    <div class="players ${UIST.pmini?'mini':''}" style="--n:${S.P.length}">${S.P.map((q,i)=>`<span id="pl${i}" class="op ${i===S.cur&&S.phase==='play'?'now':''} ${q.passed?'rest':''} ${ONLINE()&&NET.lobby[i]&&!NET.lobby[i].on?'off':''}" style="--fc:${FCOL[q.fac]}" title="${pname(q)}${q.bot?'（电脑）':''}${q.passed?' · 休息中':''} · ${q.vp}/${WIN} 分"><span class="pav">${chImg(q.fac)}${q.bot?'<em class="botb">电脑</em>':''}</span><small><span class="pnm">${pname(q)}</span><b class="scn" data-n="${q.vp}">${q.vp}</b><span class="vpb"><i style="width:${Math.min(100,q.vp/WIN*100)}%"></i></span></small></span>`).join('')}<button class="pcol" data-a="pcol" aria-label="${UIST.pmini?'展开':'收起'}玩家栏">${UIST.pmini?'▸':'◂'}</button></div>
     <div class="turnbar ${mt?'mine':''}">${chImg(cq.fac)}<span>${mt?'轮到你':pname(cq)+(cq.bot?'（电脑）':'')}<small>${hint}</small></span></div>
     <button class="zoomb" data-a="zoom" aria-label="${UIST.zoom?'缩小地图':'放大地图'}">${UIST.zoom?'缩小':'放大'}</button>
   </main>
@@ -1526,6 +1596,7 @@ function bldInfo(id){
   if(S.mode==='scen'){if(id==='school'&&dec(0))ban='女性不能进';if((id==='market'||id==='clinic')&&dec(2))ban='女性不能进';if(!ban&&dec(3))ban='女性要有人陪着才能去'}
   return `<b>${L.n}</b><p class="bi-get">${L.d()}</p>
     <p class="bi-s">位置 ${'<i class="bi-pip f"></i>'.repeat(occ.length)}${'<i class="bi-pip"></i>'.repeat(Math.max(0,free))} ${free>0?`还剩 ${free} 个`:'满了：可以花 1 信任借位'}</p>${RULE_LOCS.includes(id)?`<p class="bi-s">${w>=0?`主导：${pname(S.P[w])}（季末 +1 分）`:'现在没人主导'}${tk?`<br>这里有：${tk}`:''}${(S.tok[id]||[]).some(t=>t.k==='club')?'<br>别人进来要交猫头鹰 1 知识':''}</p>`:''}${ban?`<p class="bi-ban">${ban}</p>`:''}`}
+try{UIST.pmini=!!localStorage.getItem('ov_pmini')}catch(e){}
 let SCREEN='',LASTOV='',CUR=null;
 function curtain(on){if(reduce)return;if(!CUR){CUR=document.createElement('div');CUR.className='curtain';document.body.append(CUR)}CUR.getBoundingClientRect();CUR.classList.toggle('on',on)}
 function toGame(f){if(reduce||!$('.tscr2'))return f();curtain(true);sfx('swish');setTimeout(f,560)}
@@ -1581,6 +1652,7 @@ function doIntent(seat,i){if(!S)return;
   else if(i.a==='reveal'){S.phase='reveal';U.rv=0;FX.mode='fly';render()}
 }
 const ACT={
+  pcol:()=>{UIST.pmini=!UIST.pmini;try{localStorage.setItem('ov_pmini',UIST.pmini?'1':'')}catch(e){}sfx('sel');render()},
   setup:()=>{UIST.setup=!UIST.setup;sfx('swish');render()},
   side:v=>{if(UIST.side!==v)sfx('swish');UIST.side=v;render()},zoom:()=>{UIST.zoom=!UIST.zoom;render()},rvn:()=>{U.rv=(U.rv||0)+1;render()},rvp:()=>{U.rv=Math.max(0,(U.rv||0)-1);render()},howto:()=>{UIST.tut=0;render()},tutn:()=>{if(UIST.tut<TUTN-1){UIST.tut++;sfx('tick');render()}else tutEnd()},tutp:()=>{UIST.tut=Math.max(0,UIST.tut-1);render()},tutx:()=>tutEnd(),coachx:()=>coachDone(),retut:()=>{UIST.set=false;UIST.tut=0;LS.set('ov_coach','');COACH.on=false;COACH.placed=COACH.built=COACH.council=false;render()},
   set:()=>{UIST.set=!UIST.set;render()},
