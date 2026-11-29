@@ -321,6 +321,70 @@ body{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-selec
 }
 .card .bar{white-space:nowrap;gap:6px;overflow:hidden}.stab{white-space:nowrap}
 .game,.rvscr{animation:fadeIn .45s var(--out) both}
+
+/* ---------- 新手教程 ---------- */
+#app:has(.ov.tut) .ov:not(.tut){visibility:hidden}
+.ov.tut{z-index:20}
+.tutc{max-width:520px;padding:16px 18px 12px}
+.tutc .title2{margin-top:10px}.tutc p{margin:4px 0 10px}
+.tutnav{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}.tutnav .dots{margin-right:auto}
+.tutstage{height:170px;border-radius:var(--r);background:linear-gradient(#b4e2b8 0 58%,#7cc35a 58%);box-shadow:inset 0 0 0 3px #3b2414;overflow:hidden;position:relative}
+.tst{position:absolute;inset:0}
+.tst .ch{width:64px;height:64px}
+.tgrass{position:absolute;left:0;right:0;bottom:0;height:28px;background:repeating-linear-gradient(90deg,#5fbf4a 0 8px,#6fca58 8px 16px)}
+/* 1 欢迎：大家跳进森林 */
+.s0{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding-bottom:20px}
+.tch{animation:tIn 3.6s var(--spring) infinite;animation-delay:calc(var(--k)*.18s);z-index:1}
+@keyframes tIn{0%{transform:translateY(-120px);opacity:0}18%{transform:none;opacity:1}24%{transform:translateY(-10px)}30%,88%{transform:none;opacity:1}100%{opacity:0}}
+/* 2 派居民：光标点居民 → 走到学堂 → 拿到知识 */
+.s1 .tbld{position:absolute;right:34px;bottom:12px;width:120px;filter:drop-shadow(0 0 0 #fff);animation:tGlow 4s ease-in-out infinite}
+.twalk{position:absolute;left:40px;bottom:16px;animation:tWalk 4s var(--io) infinite}
+.twalk .ch{animation:tBob .3s ease-in-out infinite alternate}
+.tcur{position:absolute;width:18px;height:18px;background:#f7c948;box-shadow:0 0 0 3px #3b2414;border-radius:2px;clip-path:polygon(0 0,100% 55%,55% 60%,40% 100%);animation:tCur 4s var(--io) infinite}
+.tpop{position:absolute;right:70px;top:18px;display:flex;align-items:center;gap:4px;background:#fffaf0;padding:2px 8px;border-radius:var(--r);box-shadow:0 0 0 3px #3b2414;opacity:0;animation:tPop 4s var(--spring) infinite}
+.tpop img{width:24px;height:24px}
+@keyframes tCur{0%{left:20px;top:20px;opacity:0}8%{opacity:1}22%{left:78px;top:110px}26%{transform:scale(.8)}30%{transform:none}48%{left:78px;top:110px}62%{left:calc(100% - 100px);top:90px}66%{transform:scale(.8)}70%{transform:none}90%{opacity:1}100%{left:calc(100% - 100px);top:90px;opacity:0}}
+@keyframes tWalk{0%,30%{transform:none}70%,100%{transform:translateX(calc(min(520px,90vw) - 250px))}}
+@keyframes tBob{to{transform:translateY(-4px)}}
+@keyframes tGlow{0%,60%{filter:none}66%,90%{filter:drop-shadow(0 0 6px #fff7a0) brightness(1.12)}100%{filter:none}}
+@keyframes tPop{0%,70%{opacity:0;transform:translateY(10px) scale(.6)}76%,94%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+/* 3 建卡：资源飞进卡里 */
+.s2 .tcard{position:absolute;left:50%;top:26px;width:110px;height:120px;margin-left:-55px;background:#fffaf0;border-radius:var(--r);box-shadow:0 0 0 3px #3b2414;display:flex;flex-direction:column;overflow:hidden;animation:tCard 4s var(--spring) infinite}
+.s2 .tcard b{background:#d9822b;color:#fff;font-weight:400;padding:2px 8px}.s2 .tcard small{padding:4px 8px}
+.tfly{position:absolute;top:60px}.tfly img{width:32px;height:32px}
+.tfly.f1{left:12%;animation:tFly1 4s var(--io) infinite}.tfly.f2{right:12%;animation:tFly2 4s var(--io) infinite}
+.s2 .tpop{right:auto;left:calc(50% + 50px);top:14px;animation-delay:-.6s}
+@keyframes tFly1{0%,10%{transform:none;opacity:1}45%{transform:translateX(calc(min(520px,90vw)*.38 - 40px)) scale(.6);opacity:0}100%{opacity:0}}
+@keyframes tFly2{0%,20%{transform:none;opacity:1}55%{transform:translateX(calc(-1*(min(520px,90vw)*.38 - 40px))) scale(.6);opacity:0}100%{opacity:0}}
+@keyframes tCard{0%,50%{transform:scale(.9);opacity:.5}60%{transform:scale(1.08);opacity:1}68%,100%{transform:none;opacity:1}}
+/* 4 危机：围着篝火拿出资源 */
+.s3 .tfire{position:absolute;left:50%;bottom:14px;width:96px;margin-left:-48px}
+.tsit{position:absolute}
+.tgive{position:absolute;left:50%;bottom:60px;opacity:0;animation:tGive 4s var(--io) infinite;animation-delay:calc(var(--k)*.5s)}
+.tgive img{width:28px;height:28px}
+@keyframes tGive{0%{opacity:0;transform:translate(var(--sx),var(--sy))}15%{opacity:1}45%{opacity:1;transform:translate(-14px,10px) scale(.7)}55%,100%{opacity:0;transform:translate(-14px,20px) scale(.4)}}
+.tmeter{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;gap:3px;background:#3b2414;padding:3px;border-radius:3px}
+.tmeter i{width:12px;height:14px;background:#5a3418}
+.tmeter i:nth-child(-n+2){background:#5fbf4a}
+.tmeter i:nth-child(3){animation:tFill 4s step-end infinite .9s}.tmeter i:nth-child(4){animation:tFill 4s step-end infinite 1.4s}.tmeter i:nth-child(5){animation:tFill 4s step-end infinite 1.9s}
+@keyframes tFill{0%{background:#5a3418}20%,100%{background:#5fbf4a}}
+/* 5 怎么赢：分数条一节节长高 */
+.s4{display:flex;justify-content:center;align-items:flex-end;gap:18px;padding-bottom:12px}
+.tbar{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px}
+.tbar i{width:40px;height:calc(var(--v)*30px);background:var(--c);border-radius:3px 3px 0 0;box-shadow:0 0 0 3px #3b2414;transform-origin:bottom;animation:tGrow 3.6s var(--spring) infinite;animation-delay:calc(var(--k)*.25s)}
+.tbar small{color:#3b2414;background:#fffaf0;padding:0 4px;border-radius:3px;white-space:nowrap}
+@keyframes tGrow{0%{transform:scaleY(0)}25%,90%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:.4}}
+/* 第一局的高亮提示 */
+#coach{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;transition:opacity .3s var(--out)}
+#coach.on{opacity:1}
+.cspot{position:fixed;border-radius:8px;box-shadow:0 0 0 4px #f7c948,0 0 0 9999px rgba(20,12,6,.42);transition:left .45s var(--out),top .45s var(--out),width .45s var(--out),height .45s var(--out);animation:cPulse 1.4s ease-in-out infinite}
+@keyframes cPulse{50%{box-shadow:0 0 0 7px #f7c948,0 0 0 9999px rgba(20,12,6,.42)}}
+.cbub{position:fixed;background:#fffaf0;color:var(--ink);padding:10px 12px 8px;border-radius:var(--r);box-shadow:0 0 0 3px #3b2414,0 6px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;gap:4px;transition:left .45s var(--out),top .45s var(--out);animation:cBob 1.6s ease-in-out infinite}
+.cbub::before{content:'';position:absolute;left:var(--ax);top:-12px;margin-left:-8px;border:8px solid transparent;border-bottom:8px solid #3b2414;border-top:0}
+.cbub.up::before{top:auto;bottom:-12px;border-bottom:0;border-top:8px solid #3b2414}
+.cskip{pointer-events:auto;align-self:flex-end;border:0;background:none;color:#8a5a2b;text-decoration:underline;cursor:pointer;font-size:var(--fss);padding:2px}
+@keyframes cBob{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.tst *,.cspot,.cbub{animation:none!important}.tpop{opacity:1}}
 </style>
 </head>
 <body>
@@ -495,7 +559,7 @@ const isFull=L=>S.occ[L.id].length>=L.slots;
 function canPlace(r,L){return r&&avail(r)&&(!isFull(L)||S.P[S.cur].res.t>=1)&&!(L.fOnly&&r.g!=='F')&&!banned(r,L)}
 function place(id,ri){
   const p=S.P[S.cur],r=p.R[ri],L=LOC[id];
-  if(!r||!avail(r))return toast('先在右边点一位居民');
+  if(!r||!avail(r))return toast('先点一位居民');
   const borrow=isFull(L);if(borrow&&p.res.t<1)return toast('这里满了。花 1 信任才能借位');
   if(L.fOnly&&r.g!=='F')return toast('只有女性居民能办地下学堂');
   const b=banned(r,L);if(b)return toast(b);
@@ -995,6 +1059,63 @@ function renderReveal(){const sl=RV(),i=Math.min(U.rv||0,sl.length-1);
     <div class="rvcard npan" id="rv${i}">${sl[i]}</div>
     <div class="rvnav"><span class="dots">${sl.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span>
     ${i>0?'<button class="btn ghost" data-a="rvp">上一页</button>':''}${i<sl.length-1?'<button class="btn" data-a="rvn">继续</button>':'<button class="btn" data-a="again">回到森林</button>'}</div></div>`}
+
+/* ---------- 新手教程：① 动画短片 ② 第一局的高亮提示 ---------- */
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const TUTN=5;
+function tutStage(i){
+  const T=(n,c='')=>`<img class="px ${c}" src="${A(n)}" alt="">`;
+  if(i===0)return `<div class="tst s0">${['owl','squirrel','badger','turtle'].map((f,k)=>`<span class="tch" style="--k:${k}">${chImg(f,k<2?'se':'sw')}</span>`).join('')}<span class="tgrass"></span></div>`;
+  if(i===1)return `<div class="tst s1">${T('b_school','tbld')}<span class="twalk">${chImg('owl','se')}</span><span class="tcur"></span><span class="tpop">+2 ${img('k')}</span></div>`;
+  if(i===2)return `<div class="tst s2"><span class="tfly f1">${img('f')}</span><span class="tfly f2">${img('w')}</span><span class="tcard"><b>果子摊</b><small>市集类</small></span><span class="tpop">+1 分</span></div>`;
+  if(i===3)return `<div class="tst s3">${T('b_fire','tfire')}${[['owl','8%','14px','-150px','-10px'],['squirrel','calc(92% - 64px)','14px','140px','-10px'],['badger','22%','64px','-90px','-60px']].map(([f,x,y,sx,sy],k)=>`<span class="tsit" style="left:${x};bottom:${y}">${chImg(f,k===1?'sw':'se')}</span><span class="tgive" style="--k:${k};--sx:${sx};--sy:${sy}">${img(['f','w','k'][k])}</span>`).join('')}<span class="tmeter"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>`;
+  return `<div class="tst s4">${[['社群',3,'#3f6fc0'],['套组',2,'#d9822b'],['森林',2,'#3f9b4a'],['秘密目标',2,'#8a5bb5']].map(([n,v,c],k)=>`<span class="tbar" style="--k:${k};--v:${v};--c:${c}"><i></i><small>${n}</small></span>`).join('')}</div>`}
+const TUTTXT=[
+  ['欢迎来到森林','你和朋友各带一个小社群，住在同一片森林里。一局有四季，每一季大家轮流行动。'],
+  ['派居民去干活','轮到你时，先点一位居民，再点地图上发亮的地方。居民会走过去，帮你拿回资源。'],
+  ['用资源建卡','资源够了，就去卡池建一张卡。建卡能得分，同一类的卡凑在一起还有额外分。'],
+  ['季末：一起挺过危机','每一季结束都有一场危机。大家围着篝火商量，再偷偷拿出资源。凑够了，森林就挺过去；不够，森林会受伤。'],
+  ['怎么赢','四季过完，分数最高的人赢。拿出资源帮森林，也会加你的森林分。可是森林倒了，所有人一起输。']];
+function tutHtml(){const i=UIST.tut;if(i==null)return '';const [h,p]=TUTTXT[i];
+  return `<div class="ov tut" id="ov-tut"><div class="ovc pan tutc" id="tut${i}">
+    <div class="tutstage">${tutStage(i)}</div>
+    <div class="title2">${h}</div><p>${p}</p>
+    <div class="tutnav"><span class="dots">${TUTTXT.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span>
+      ${i<TUTN-1?'<button class="btn ghost" data-a="tutx">跳过</button>':''}${i>0?'<button class="btn ghost" data-a="tutp">上一步</button>':''}
+      <button class="btn" data-a="tutn">${i<TUTN-1?'下一步':S?'开始玩':'知道了'}</button></div></div></div>`}
+function tutEnd(){UIST.tut=null;LS.set('ov_tut','1');if(S&&!LS.get('ov_coach'))COACH.on=true;render()}
+/* 第一局的高亮提示 */
+const COACH={on:false,placed:false,built:false,council:false};
+function coachStep(){
+  if(!COACH.on||!S||UIST.tut!=null)return null;
+  if($('.ov:not(.leave)'))return null;
+  if(S.phase==='council'&&!COACH.council)return {sel:'.stage',txt:'篝火议事：先说说你打算拿出多少资源，再偷偷决定。',at:'top',once:'council'};
+  if(S.phase!=='play'||!myTurn())return null;
+  const ph=PH(),tab=UIST.side||(ph?'me':'cards');
+  if(!COACH.placed){
+    if(U.sel==null){if(ph&&tab!=='me')return {sel:'[data-v=me].stab',txt:'先打开「我的」'};return {sel:'.r:not([disabled])',txt:'① 先点一位居民'}}
+    return {sel:'.bld.can',txt:'② 再点地图上发亮的地方'}}
+  if(!COACH.built){const c=$('.card:not([disabled])');
+    if(!c)return null;
+    if(ph&&tab!=='cards')return {sel:'[data-v=cards].stab',txt:'③ 资源够了！打开卡池'};
+    return {sel:'.card:not([disabled])',txt:'③ 资源够了，建一张卡吧'}}
+  return null}
+let COACHEL=null;
+function coachPaint(){
+  if(!COACHEL){COACHEL=document.createElement('div');COACHEL.id='coach';COACHEL.innerHTML='<div class="cspot"></div><div class="cbub"><span class="ctxt"></span><button class="cskip" data-a="coachx">跳过教程</button></div>';document.body.append(COACHEL)}
+  const st=coachStep(),t=st&&$(st.sel);
+  if(!st||!t){COACHEL.classList.remove('on');return}
+  if(st.once==='council'){COACH.council=true}
+  const r=t.getBoundingClientRect(),pad=6,sp=COACHEL.querySelector('.cspot'),bb=COACHEL.querySelector('.cbub');
+  Object.assign(sp.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+  COACHEL.querySelector('.ctxt').textContent=st.txt;COACHEL.classList.add('on');
+  const bw=Math.min(300,innerWidth-24),below=st.at!=='top'&&r.bottom+90<innerHeight;
+  let x=Math.max(12,Math.min(innerWidth-bw-12,r.left+r.width/2-bw/2)),y=below?r.bottom+pad+14:Math.max(12,r.top-pad-14-bb.offsetHeight);
+  if(st.at==='top')y=r.top+16;
+  bb.style.width=bw+'px';bb.style.left=x+'px';bb.style.top=y+'px';bb.classList.toggle('up',!below&&st.at!=='top');
+  bb.style.setProperty('--ax',Math.max(16,Math.min(bw-16,r.left+r.width/2-x))+'px')}
+function coachDone(){COACH.on=false;LS.set('ov_coach','1');if(COACHEL)COACHEL.classList.remove('on')}
+
 let SCREEN='',LASTOV='';
 function screenHtml(night){if(!S){if(!SCENE_T.vine)SCENE_T.vine=makeVine();return renderSetup()}if(night)return renderReveal();if(S.phase==='play'||S.phase==='council')return renderGame();return renderEnd()}
 const NUMQ=[];
@@ -1010,22 +1131,23 @@ function render(){
   const scr=!S?'title':night?'reveal':(S.phase==='play'||S.phase==='council')?'game':'end';
   const apply=()=>{
     document.body.classList.toggle('night',!!night);document.documentElement.classList.toggle('nighth',!!night);document.documentElement.classList.toggle('titleh',!S);
-    morphdom(a,`<div id="app" class="scr-${scr}">${screenHtml(night)}${settingsHtml()}</div>`,morphOpts());
+    if(S&&S.phase==='play'&&UIST.tut==null&&!UIST.tutAsked&&!LS.get('ov_tut')){UIST.tutAsked=true;UIST.tut=0}
+    morphdom(a,`<div id="app" class="scr-${scr}">${screenHtml(night)}${settingsHtml()}${tutHtml()}</div>`,morphOpts());
     if(!S)drawTitleScene();else{const tc=$('#tscene');if(tc)tc.style.display='none'}
     if(S)mountMap(night);
     fitMap();tweenNums()};
   if(SCREEN&&scr!==SCREEN&&scr!=='reveal'&&SCREEN!=='title'&&document.startViewTransition&&!reduce){SCREEN=scr;document.startViewTransition(apply)}else{SCREEN=scr;apply()}
   setTheme(musicFor());runFX();S&&(S.jp=null,S.newCard=null);
   const ov=$('.ov:not(.leave)'),oid=ov?ov.id:'';if(oid&&oid!==LASTOV){const fb=ov.querySelector('.btn:not(.ghost):not(:disabled)');if(fb)setTimeout(()=>fb.focus({preventScroll:true}),60)}LASTOV=oid;
-  broadcastState();
+  broadcastState();requestAnimationFrame(()=>requestAnimationFrame(coachPaint));
 }
 const PH=()=>matchMedia('(max-width:900px)').matches;let LASTPH=PH();
-addEventListener('resize',()=>{const p=PH();if(p!==LASTPH){LASTPH=p;if(S)render();return}fitMap()});
+addEventListener('resize',()=>{coachPaint();const p=PH();if(p!==LASTPH){LASTPH=p;if(S)render();return}fitMap()});
 const UIST={set:false,tab:null,side:null,zoom:false,howto:false};
 function settingsHtml(){return `<button class="gear" data-a="set" aria-label="设置">${UIST.set?'关闭':'设置'}</button>${UIST.set?`<div class="setpop pan">
   <label>音乐 <input type="range" min="0" max="1" step="0.05" value="${PREF.music}" data-in="music"></label>
   <label>音效 <input type="range" min="0" max="1" step="0.05" value="${PREF.sfx}" data-in="sfx"></label>
-  <label class="chk"><input type="checkbox" ${PREF.calm?'checked':''} data-in="calm"> 减少画面晃动和闪光</label></div>`:''}`}
+  <label class="chk"><input type="checkbox" ${PREF.calm?'checked':''} data-in="calm"> 减少画面晃动和闪光</label><button class="btn ghost wide" data-a="retut">重看新手教程</button></div>`:''}`}
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;PREF[k]=k==='calm'?e.target.checked:+e.target.value;applyVol();savePref()});
 
 /* ---------- 交互 ---------- */
@@ -1043,7 +1165,7 @@ function doIntent(seat,i){if(!S)return;
   else if(i.a==='reveal'){S.phase='reveal';U.rv=0;FX.mode='fly';render()}
 }
 const ACT={
-  side:v=>{UIST.side=v;render()},zoom:()=>{UIST.zoom=!UIST.zoom;render()},rvn:()=>{U.rv=(U.rv||0)+1;render()},rvp:()=>{U.rv=Math.max(0,(U.rv||0)-1);render()},howto:()=>{UIST.howto=!UIST.howto;render()},
+  side:v=>{UIST.side=v;render()},zoom:()=>{UIST.zoom=!UIST.zoom;render()},rvn:()=>{U.rv=(U.rv||0)+1;render()},rvp:()=>{U.rv=Math.max(0,(U.rv||0)-1);render()},howto:()=>{UIST.tut=0;render()},tutn:()=>{if(UIST.tut<TUTN-1){UIST.tut++;sfx('tick');render()}else tutEnd()},tutp:()=>{UIST.tut=Math.max(0,UIST.tut-1);render()},tutx:()=>tutEnd(),coachx:()=>coachDone(),retut:()=>{UIST.set=false;UIST.tut=0;LS.set('ov_coach','');COACH.on=false;COACH.placed=COACH.built=COACH.council=false;render()},
   set:()=>{UIST.set=!UIST.set;render()},
   n:v=>{SET.n=+v;render()},mode:v=>{SET.mode=v;if(NET.mode==='host')broadcastLobby();render()},
   start:()=>{if(NET.mode==='client')return toast('等房主开始');if(NET.mode==='host'){if(NET.lobby.length<2)return toast('至少要 2 个人');SET.n=NET.lobby.length}newGame()},
@@ -1053,10 +1175,10 @@ const ACT={
   go:()=>{U.seen=S.season;if(NET.mode!=='client')doIntent(NET.seat,{a:'go'});else render()},
   close:()=>{U.home=false;render()},
   sel:v=>{if(!myTurn())return;U.sel=U.sel===+v?null:+v;render()},
-  loc:v=>{if(S.phase!=='play'||!myTurn())return;if(U.sel==null)return toast('先在右边点一位居民');const L=LOC[v],r=S.P[S.cur].R[U.sel];
-    if(NET.mode==='client'){if(!canPlace(r,L))return toast(banned(r,L)||'现在不能去这里');U.home=false}dispatch({a:'place',loc:v,ri:U.sel})},
-  home:v=>{if(S.phase!=='play'||!myTurn())return;if(+v!==S.cur)return toast('那是别人的家');if(S.mode!=='scen')return toast('自由模式里，家只是休息的地方');if(U.sel==null)return toast('先在右边点一位居民');U.home=true;render()},
-  build:v=>{if(!myTurn())return;dispatch({a:'build',v:+v})},
+  loc:v=>{if(S.phase!=='play'||!myTurn())return;if(U.sel==null)return toast('先点一位居民');const L=LOC[v],r=S.P[S.cur].R[U.sel];
+    if(NET.mode==='client'){if(!canPlace(r,L))return toast(banned(r,L)||'现在不能去这里');U.home=false}if(COACH.on&&canPlace(r,L))COACH.placed=true;dispatch({a:'place',loc:v,ri:U.sel})},
+  home:v=>{if(S.phase!=='play'||!myTurn())return;if(+v!==S.cur)return toast('那是别人的家');if(S.mode!=='scen')return toast('自由模式里，家只是休息的地方');if(U.sel==null)return toast('先点一位居民');U.home=true;render()},
+  build:v=>{if(!myTurn())return;if(COACH.on){COACH.built=true;setTimeout(()=>{coachDone();toast('很好！剩下的就交给你了')},400)}dispatch({a:'build',v:+v})},
   pass:()=>{if(!myTurn())return;dispatch({a:'pass'})},
   goal:()=>{U.showGoal=!U.showGoal;render()},
   card:v=>{U.sp.card=v;render()},sn:v=>{U.sp.n=Math.max(0,Math.min(8,U.sp.n+ +v));render()},st:v=>{U.sp.t=+v;render()},
