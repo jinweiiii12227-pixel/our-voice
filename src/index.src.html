@@ -677,6 +677,20 @@ html.booting .tscr2,html.booting .tscr2 *{animation-play-state:paused!important}
 .mc-img{width:56px;height:56px;border-radius:8px;background:center/cover}
 .mc-t{min-width:0}.mc-t small{display:block;font-size:var(--fsx);opacity:.7}.mc-t b{display:block;font-family:Brush,serif;font-weight:400;font-size:26px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc-ch{white-space:nowrap}
 .mc-ch{font-size:var(--fsx);opacity:.8}
+
+/* 规则：每个人怎么拿分 */
+.hscore{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.hs-h{font-weight:400;font-size:var(--fss);color:#3b2414}
+.hs{background:#fffaf0;border-radius:var(--r);padding:8px 10px;box-shadow:inset 4px 0 0 var(--c),0 0 0 2px #ecdcb4}
+.hs.me{box-shadow:inset 4px 0 0 var(--c),0 0 0 2px var(--c)}
+.hs-who{display:flex;align-items:center;gap:6px;margin-bottom:4px}.hs-who .ch{width:28px;height:28px}
+.hs-who b{font-weight:400;color:var(--c)}.hs-who small{font-size:var(--fsx);opacity:.6}
+.hs-r{display:grid;grid-template-columns:minmax(4.6em,auto) 1fr;gap:8px;align-items:start;padding:3px 0;border-top:1px dashed #ecdcb4}
+.hs-r em{font-style:normal;padding:0 6px;color:#fff;background:var(--c);border-radius:3px;text-align:center;font-size:var(--fsx);line-height:1.6;white-space:nowrap}
+.hs-r span b{font-weight:400;font-size:var(--fsx);color:#3b2414;margin-right:6px}.hs-r span small{font-size:var(--fsx);opacity:.75;line-height:1.45}
+.hs:not(.me) .hs-r span small{display:none}
+.stab.ping{position:relative}.stab.ping::after{content:'';position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:#e2533a;box-shadow:0 0 0 2px #fff3d6;animation:pingP 1.4s ease-in-out infinite}
+@keyframes pingP{50%{transform:scale(1.35)}}
 </style>
 </head>
 <body>
@@ -741,6 +755,11 @@ const STEPS={
     ['做任务','点「任务」看清单。每个任务写着地点和要交的资源：你有居民在那里、资源够，就能交掉拿 1–2 分。'],
     ['揭发（小心用）','和别人在同一个地点时，可以拿掉他一个读书会/摊位，或请他一位居民回家。第一次会和他闹翻（0 分，之后他不收你帮忙），再揭发他每次 +1 分。']],
     tip:'先挑一个常碰面的人一直帮，3 次就能拿 6 分。资源不够就去采集点拿。'}};
+const SCORE={
+  owl:[['开读书会','+1～4','去有你居民的地点花知识开，越后开的越值钱'],['主导地点','每季 +1','季末某地点你的居民 + 读书会最多'],['建卡','看卡','有些卡写着分数']],
+  squirrel:[['盖摊位','+1～4','去有你居民的地点花木材盖，越后盖的越值钱'],['主导地点','每季 +1','季末某地点你的居民 + 摊位最多'],['建卡','看卡','有些卡写着分数']],
+  badger:[['守承诺','条数 +1','这季把承诺清单上的地点都去一遍'],['承诺地点','每个 +1','季末你还主导着承诺过的地点'],['主导地点','每季 +1','季末某地点你的居民最多'],['失信','每条 −1','没做到的承诺']],
+  turtle:[['帮忙','+1 +2 +3','和同一个人在同一地点，一直送他资源'],['做任务','+1～2','去任务写的地点，交出资源'],['揭发','+1','只对已经闹翻的人有分']]};
 const TOKC={club:[1,2,2,3,3,4],stall:[1,1,2,2,3,3]};
 const TOKV={club:[1,1,2,2,3,4],stall:[1,1,2,3,3,4]};
 const TOKR={club:'k',stall:'w'};
@@ -848,6 +867,7 @@ const pname=q=>q.name||FAC[q.fac].n;
 let S=null;const SET={n:3,mode:'scen',me:'owl'};
 const SNAME=i=>(i>=4?'第二年 ':'')+SEASON[i%4].n;
 function newGame(){
+  UIST.rseen=false;UIST.side=matchMedia('(max-width:900px)').matches?null:'rules';
   if(ONLINE())SET.n=NET.lobby.length;const facs=['owl','squirrel','badger','turtle'].slice(0,SET.n);
   const solo=!ONLINE()&&(UIST.tab||'solo')==='solo';if(solo&&!facs.includes(SET.me))facs[facs.length-1]=SET.me;
   const deck=[];(SET.mode==='scen'?CARDS.concat(SCEN_CARDS):CARDS).forEach(d=>{for(let i=0;i<d[6];i++)deck.push({name:d[0],type:d[1],kind:d[2],cost:d[3],vp:d[4],fx:d[5]})});
@@ -1420,7 +1440,8 @@ function cardHtml(c,i,p,mt=true){const t=TYPE[c.type],cc=costOf(p,c),ok=afford(p
 function scoreBoard(p,pi){const F=FAC[p.fac],rk=S.P.map((q,i)=>[q,i]).sort((a,b)=>b[0].vp-a[0].vp);
   return `<div class="sb">
   <div class="sb-goal"><b>目标</b><p>谁先拿到 <em>${WIN} 分</em>，谁立刻赢。<br><small>第 ${MAXSEASON} 季结束还没人到，就比分数。</small></p></div>
-  <div class="howme" style="--c:${FCOL[p.fac]}"><div class="hm-h">${chImg(p.fac)}<div><b>你怎么玩 · ${F.n}</b><small>${STEPS[p.fac].t}</small></div></div>
+  <div class="hscore"><b class="hs-h">怎么拿分</b>${[pi,...S.P.map((q,i)=>i).filter(i=>i!==pi)].filter((i,k,a)=>a.findIndex(j=>S.P[j].fac===S.P[i].fac)===k).map(i=>{const q=S.P[i];return `<div class="hs ${i===pi?'me':''}" style="--c:${FCOL[q.fac]}"><div class="hs-who">${chImg(q.fac)}<b>${i===pi?'你 · ':''}${FAC[q.fac].n}</b>${i===pi?'':`<small>${pname(q)}</small>`}</div>${SCORE[q.fac].map(([a,v,d])=>`<div class="hs-r"><em>${v}</em><span><b>${a}</b><small>${d}</small></span></div>`).join('')}</div>`}).join('')}</div>
+  <div class="howme" style="--c:${FCOL[p.fac]}"><div class="hm-h">${chImg(p.fac)}<div><b>一步步来 · ${F.n}</b><small>${STEPS[p.fac].t}</small></div></div>
     <ol>${STEPS[p.fac].s.map(([a,b])=>`<li><b>${a}</b><span>${rx(b)}</span></li>`).join('')}</ol>
     <p class="hm-tip">小建议：${STEPS[p.fac].tip}</p>
     <small class="hm-foot">每回合只做一件事：派一位居民、建一张卡，或用上面的阵营行动。</small></div>
@@ -1479,7 +1500,7 @@ function renderGame(){
   </main>
   <aside class="side">
     ${ph?'':`<section class="pan me">${meHtml}</section>`}
-    <nav class="stabs" role="tablist">${(ph?[['me',`我的·${sc.total}`],['cards','卡池'],['mine','社群'],['rules','规则'],['log','记录']]:[['cards','卡池'],['mine','我的社群'],['rules','规则'],['log','记录']]).map(([k,n])=>`<button role="tab" aria-selected="${tab===k}" class="stab ${tab===k?'on':''}" data-a="side" data-v="${k}">${n}</button>`).join('')}</nav>
+    <nav class="stabs" role="tablist">${(ph?[['me',`我的·${sc.total}`],['cards','卡池'],['mine','社群'],['rules','规则'],['log','记录']]:[['cards','卡池'],['mine','我的社群'],['rules','规则'],['log','记录']]).map(([k,n])=>`<button role="tab" aria-selected="${tab===k}" class="stab ${tab===k?'on':''} ${k==='rules'&&!UIST.rseen&&tab!=='rules'?'ping':''}" data-a="side" data-v="${k}">${n}</button>`).join('')}</nav>
     <section class="pan spanel ${tab==='me'?'me':''}" id="sp-${tab}">${tab==='me'?meHtml:panel}</section>
   </aside>
   </div>${overlay()}${pickHtml()}${binfoSheet()}`;
@@ -1719,7 +1740,7 @@ const ACT={
   stage:v=>{UIST.setup=v;sfx('swish');render();if(v==='mode')requestAnimationFrame(()=>mScrollTo(Math.max(0,MODES.findIndex(x=>x.id===SET.mode))))},
   mnav:v=>mScrollTo((UIST.mi||0)+(+v)),
   mpick:v=>{v=+v;if(v!==(UIST.mi||0))return mScrollTo(v);const m=MODES[v];if(m.lock){sfx('hint');return toast('新的副本还在准备中')}SET.mode=m.id;sfx('card');UIST.setup='cfg';render()},
-  side:v=>{if(UIST.side!==v)sfx('swish');UIST.side=v;render()},zoom:()=>{UIST.zoom=!UIST.zoom;render()},rvn:()=>{U.rv=(U.rv||0)+1;render()},rvp:()=>{U.rv=Math.max(0,(U.rv||0)-1);render()},howto:()=>{UIST.tut=0;render()},tutn:()=>{if(UIST.tut<TUTN-1){UIST.tut++;sfx('tick');render()}else tutEnd()},tutp:()=>{UIST.tut=Math.max(0,UIST.tut-1);render()},tutx:()=>tutEnd(),coachx:()=>coachDone(),retut:()=>{UIST.set=false;UIST.tut=0;LS.set('ov_coach','');COACH.on=false;COACH.placed=COACH.built=COACH.council=false;render()},
+  side:v=>{if(UIST.side!==v)sfx('swish');UIST.side=v;if(v==='rules')UIST.rseen=true;render()},zoom:()=>{UIST.zoom=!UIST.zoom;render()},rvn:()=>{U.rv=(U.rv||0)+1;render()},rvp:()=>{U.rv=Math.max(0,(U.rv||0)-1);render()},howto:()=>{UIST.tut=0;render()},tutn:()=>{if(UIST.tut<TUTN-1){UIST.tut++;sfx('tick');render()}else tutEnd()},tutp:()=>{UIST.tut=Math.max(0,UIST.tut-1);render()},tutx:()=>tutEnd(),coachx:()=>coachDone(),retut:()=>{UIST.set=false;UIST.tut=0;LS.set('ov_coach','');COACH.on=false;COACH.placed=COACH.built=COACH.council=false;render()},
   set:()=>{UIST.set=!UIST.set;render()},
   n:v=>{SET.n=+v;render()},me:v=>{SET.me=v;sfx('sel');render()},mode:v=>{SET.mode=v;if(NET.mode==='host')broadcastLobby();render()},
   start:()=>{if(NET.mode==='client')return toast('等房主开始');if(NET.mode==='host'){if(NET.lobby.length<2)return toast('至少要 2 个人');SET.n=NET.lobby.length}toGame(newGame)},
