@@ -510,6 +510,13 @@ html.sndon .sndhint{display:none}
 *{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}
 .spanel,.ovc,.endc{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .spanel{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent);padding-bottom:30px}
+
+/* 侧栏整块一起滑动，分页标签滑到顶时贴住 */
+.side{display:block!important;overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
+.side>.pan,.side>.stabs{margin-bottom:6px}
+.side .spanel{overflow:visible;flex:none;-webkit-mask-image:none;mask-image:none;padding-bottom:30px;min-height:0}
+.side .stabs{position:sticky;top:0;z-index:4;background:#2e1c11;padding:4px 0;margin:0 4px 6px}
+.costl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.disc{font-style:normal;font-size:var(--fsx);background:#3f9b4a;color:#fff;padding:0 5px;border-radius:3px}
 </style>
 </head>
 <body>
@@ -1148,7 +1155,7 @@ function makeVine(){const c=document.createElement('canvas');c.width=28;c.height
   [[7,9],[18,6],[5,24]].forEach(([X,Y])=>{x.fillStyle='#3b2414';x.fillRect(X-1,Y-1,3,3);x.fillStyle='#ff9fbd';x.fillRect(X-1,Y,3,1);x.fillRect(X,Y-1,1,3);x.fillStyle='#ffd84a';x.fillRect(X,Y,1,1)});
   return c.toDataURL()}
 function cardHtml(c,i,p,mt=true){const t=TYPE[c.type],cc=costOf(p,c),ok=afford(p,cc),aff=c.type===FAC[p.fac].home;
-  return `<button class="card k-${c.kind}" style="--c:${t.c}" data-a="build" data-v="${i}" ${ok&&mt?'':'disabled'}><span class="bar"><span>${t.n.replace('类','')}·${KIND[c.kind].n}</span><span>${c.vp?c.vp+'分':''}${aff?' 便宜1':''}</span></span><span class="bd"><span>${c.name}</span>${costHtml(cc)}<small>${fxText(c)}</small></span></button>`}
+  return `<button class="card k-${c.kind}" style="--c:${t.c}" data-a="build" data-v="${i}" ${ok&&mt?'':'disabled'}><span class="bar"><span>${t.n.replace('类','')}·${KIND[c.kind].n}</span><span>${c.vp?c.vp+' 分':''}</span></span><span class="bd"><span>${c.name}</span><span class="costl">${costHtml(cc)}${aff?'<em class="disc">地盘 便宜1</em>':''}</span><small>${fxText(c)}</small></span></button>`}
 function scoreBoard(p,pi){const F=FAC[p.fac],rk=S.P.map((q,i)=>[q,i]).sort((a,b)=>b[0].vp-a[0].vp);
   return `<div class="sb">
   <div class="sb-goal"><b>目标</b><p>谁先拿到 <em>${WIN} 分</em>，谁立刻赢。<br><small>第 ${MAXSEASON} 季结束还没人到，就比分数。</small></p></div>
