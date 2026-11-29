@@ -214,7 +214,7 @@ body{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-selec
 .ov.leave .ovc{animation:popOut .22s var(--out) forwards}
 .ov.sheet{backdrop-filter:none}
 .ov.sheet .ovc{animation:slideUp .45s var(--out) both}
-.ovc{max-height:calc(100dvh - 32px);overflow:auto;scrollbar-width:thin}
+.ovc{max-height:calc(100dvh - 32px);overflow:auto;scrollbar-width:none}
 /* 角色：换位置时走过去 */
 .chw{transition:left .7s var(--io),top .7s var(--io)}
 .chw.walk .ch{animation:walk .35s ease-in-out 2}
@@ -254,7 +254,7 @@ body{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-selec
 .stabs{display:flex;gap:4px;margin:0 4px}
 .stab{flex:1;border:0;cursor:pointer;background:#5a3418;color:#f6e6c4;padding:6px 4px;min-height:40px;box-shadow:inset 0 -4px 0 #3b2414}
 .stab.on{background:var(--paper);color:var(--ink);box-shadow:inset 0 4px 0 var(--gold)}
-.spanel{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;animation:fadeIn .25s var(--out)}
+.spanel{flex:1;min-height:0;overflow:auto;scrollbar-width:none;animation:fadeIn .25s var(--out)}
 .spanel .mk{grid-template-columns:repeat(2,minmax(0,1fr))}
 .goalbox{margin-top:12px}
 .log div{padding:4px 0;border-bottom:2px dashed #e0c894}
@@ -504,6 +504,12 @@ html.sndon .sndhint{display:none}
 .tr-row b{text-align:right}
 .endbar{display:flex;height:10px;border-radius:3px;overflow:hidden;margin:4px 0;gap:2px;max-width:280px}
 @media (max-width:900px){.fire2{grid-template-columns:1fr}}
+.mk2{width:64px;height:64px;pointer-events:none;animation:popIn .5s var(--spring) both;filter:drop-shadow(0 3px 0 rgba(30,17,10,.25))}
+
+/* 可以滑动，但隐藏滑动条；底部淡出提示还有内容 */
+*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+.spanel,.ovc,.endc{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.spanel{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent);padding-bottom:30px}
 </style>
 </head>
 <body>
@@ -836,7 +842,7 @@ function mountMap(night){const w=$('#mw');if(!w)return;const m=ensureMap();m.cla
     return true}});
   if(m.parentNode!==w)w.append(m)}
 function rulTag(l){const w=ruler(l),bi=BADGER(),b=bi>=0?S.P[bi]:null,pr=b&&b.prom.some((x,i)=>x===l&&!b.done[i]);
-  return (w>=0?`<span class="rul" style="--c:${FCOL[S.P[w].fac]}">${chImg(S.P[w].fac)}主导</span>`:'')+(pr?'<span class="prm">獾承诺</span>':'')}
+  return (w>=0?`<span class="rul" style="--c:${FCOL[S.P[w].fac]}">${chImg(S.P[w].fac)}主导</span>`:'')}
 function dynHtml(night){
   let h='';const items=[];
   const p=S.P[S.cur],r=myTurn()&&U.sel!=null?p.R[U.sel]:null,council=S.ov==='result';
@@ -845,7 +851,10 @@ function dynHtml(night){
     if(L){can=!council&&!night&&canPlace(r,L);const occ=S.occ[L.id];
       let ban='';if(S.mode==='scen'){if(id==='school'&&dec(0))ban='女性不能进';if((id==='market'||id==='clinic')&&dec(2))ban='女性不能进';if(!ban&&dec(3))ban='女性要人陪'}
       const full=isFull(L),cb=full&&can;plate=`<span class="plate ${cb?'borrow':''}" style="top:${d.below?b.h-(META[d.k][1]-META[d.k][5])*d.s+6:b.bt-b.top-56}px">${L.n}<span class="pips">${Array.from({length:L.slots},(_,i)=>`<i class="${occ[i]?'f':''}"></i>`).join('')}</span>${RULE_LOCS.includes(id)?rulTag(id):''}${ban?`<span class="ban">${ban}</span>`:''}${cb?'<span class="brw">满了 · 花 1 信任借位</span>':''}</span>`;
-      if(RULE_LOCS.includes(id))S.tok[id].forEach((t,i)=>{const q=S.P[t.p],tx=x+(i?70:-70)-22,ty=y+40;items.push(`<span id="tk-${id}-${t.p}" class="tok ${t.k}" style="left:${tx}px;top:${ty}px;z-index:${ty+60};--c:${FCOL[q.fac]}">${t.k==='club'?img('k'):`<img class="px" src="${spr('market')}" alt="">`}</span>`)});
+      if(RULE_LOCS.includes(id)&&!night){const put=(key,dx,dy,cls,zb=0)=>{const gx=x+dx,gy=y+dy;items.push(`<img id="${key}" class="tl mk2 ${cls}" src="${A(cls)}" style="left:${gx-32}px;top:${gy-56}px;z-index:${Math.round(gy)+zb}" alt="">`)};
+        S.tok[id].forEach(t=>put(`tk-${id}-${t.k}`,t.k==='club'?74:-74,82,t.k==='club'?'k_club':'k_stall'));
+        const w=ruler(id);if(w>=0)put(`fl-${id}`,86,-14,'f_'+S.P[w].fac,200);
+        const bi=BADGER(),bb=bi>=0?S.P[bi]:null;if(bb&&bb.prom.some((l,i)=>l===id&&!bb.done[i]))put(`pr-${id}`,-86,-14,'k_promise',200)}
       occ.forEach((o,i)=>{const s=SLOTS[i%SLOTS.length];items.push(charAt(S.P[o.p].fac,x+s[0],y+28+s[1],{id:council?null:`r${o.p}-${o.ri}`,f:o.g==='F',flip:s[0]>20,drop:S.jp===L.id&&i>=occ.length-2}))})}
     h+=`<button id="b-${id}" class="bld ${can?'can':''} ${OUTL[d.k]?'':'nool'}" data-bi="${id}" ${L?`data-a="loc" data-v="${id}"`:'data-a="binfo" data-v="fire"'} style="left:${b.left}px;top:${b.top}px;width:${b.w}px;height:${b.h}px;z-index:${b.z}" aria-label="${L?L.n:'篝火广场'}">${can&&OUTL[d.k]?`<img class="olw" src="${OUTL[d.k].w}" alt=""><img class="olg" src="${OUTL[d.k].g}" alt="">`:''}<img class="bimg" src="${A(d.k)}" style="width:${b.w}px;height:${b.h}px" alt="">${plate}</button>`}
   S.P.forEach((q,pi)=>{const d=HOMES[q.fac],{x,y}=iso(d.r,d.c),b=bldBox(d,x,y),mine=pi===S.cur&&!council&&!night;
