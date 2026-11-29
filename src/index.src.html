@@ -517,6 +517,8 @@ html.sndon .sndhint{display:none}
 .side .spanel{overflow:visible;flex:none;-webkit-mask-image:none;mask-image:none;padding-bottom:30px;min-height:0}
 .side .stabs{position:sticky;top:0;z-index:4;background:#2e1c11;padding:4px 0;margin:0 4px 6px}
 .costl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.disc{font-style:normal;font-size:var(--fsx);background:#3f9b4a;color:#fff;padding:0 5px;border-radius:3px}
+.botb{font-style:normal;font-size:var(--fsx);background:#3b2414;color:#f7d98a;padding:0 4px;border-radius:3px;margin-left:3px}
+.opt.fo{display:inline-flex;flex-direction:column;align-items:center;min-width:0;padding:4px 8px;gap:0}.opt.fo .ch{width:48px;height:48px}.opt.fo small{font-size:var(--fsx)}
 </style>
 </head>
 <body>
@@ -655,20 +657,23 @@ function fxText(c){const f=c.fx,o=[];
 /* ---------- 每台设备自己的界面状态（不会被联机同步覆盖） ---------- */
 const U={sel:null,showGoal:false,home:false,seen:-1,pick:null,tr:{to:null,give:{},ask:{}}};
 const ONLINE=()=>NET.mode!=='local';
-const ME=()=>ONLINE()?NET.seat:S.cur;
-const myTurn=()=>!ONLINE()||S.cur===NET.seat;
+const SOLO=()=>!ONLINE()&&S&&S.human!=null;
+const ME=()=>ONLINE()?NET.seat:SOLO()?S.human:S.cur;
+const myTurn=()=>ONLINE()?S.cur===NET.seat:SOLO()?S.cur===S.human:true;
 const SPEAKER=()=>(S.first+S.ci)%S.n;
 const pname=q=>q.name||FAC[q.fac].n;
 /* ---------- 流程 ---------- */
-let S=null;const SET={n:3,mode:'scen'};
+let S=null;const SET={n:3,mode:'scen',me:'owl'};
 const SNAME=i=>(i>=4?'第二年 ':'')+SEASON[i%4].n;
 function newGame(){
   if(ONLINE())SET.n=NET.lobby.length;const facs=['owl','squirrel','badger','turtle'].slice(0,SET.n);
+  const solo=!ONLINE()&&(UIST.tab||'solo')==='solo';if(solo&&!facs.includes(SET.me))facs[facs.length-1]=SET.me;
   const deck=[];(SET.mode==='scen'?CARDS.concat(SCEN_CARDS):CARDS).forEach(d=>{for(let i=0;i<d[6];i++)deck.push({name:d[0],type:d[1],kind:d[2],cost:d[3],vp:d[4],fx:d[5]})});
   S={n:SET.n,mode:SET.mode,deck:shuffle(deck),market:[],season:-1,first:0,cur:0,resil:8,minResil:8,search:0,occ:{},tok:{},log:[],stat:{k:0,f:0,sick:0},lost:0,phase:'play',ov:null,winner:null,
     qdeck:shuffle(QUESTS.map((q,i)=>i)),quests:[],trade:null,
     P:facs.map((f,i)=>({fac:f,name:ONLINE()?NET.lobby[i].name:'',res:{...FAC[f].start},R:FAC[f].R.map(g=>({g,at:null,sick:false,learned:false})),tab:[],vp:0,vs:{card:0,rule:0,fac:0},
-      passed:false,ug:false,everUg:false,prom:[],done:[],rel:{},kept:0,broke:0}))};
+      passed:false,ug:false,everUg:false,prom:[],done:[],rel:{},kept:0,broke:0,bot:solo&&f!==SET.me}))};
+  S.human=solo?facs.indexOf(SET.me):null;
   RULE_LOCS.forEach(l=>S.tok[l]=[]);
   startSeason();
 }
@@ -787,6 +792,37 @@ function tradeAns(ok){const t=S.trade;if(!t)return;const a=S.P[t.from],b=S.P[t.t
   if(ok&&afford(b,t.ask)&&afford(a,t.give)){pay(a,t.give);add(b,t.give);pay(b,t.ask);add(a,t.ask);note(`${pname(a)}和${pname(b)}做成了一笔交易`);FXQ.push(()=>sfx('coin'))}
   else{note(`${pname(b)}拒绝了${pname(a)}的交易`);FXQ.push(()=>sfx('bad'))}
   S.trade=null;S.ov=null;next()}
+/* ---------- 电脑玩家 ---------- */
+const VAL=o=>Object.values(o||{}).reduce((a,b)=>a+(b|0),0);
+function botTurn(pi){const p=S.P[pi],opts=[],lead=Math.max(...S.P.map(q=>q.vp)),rnd=()=>Math.random();
+  tokSpots(pi).forEach(l=>opts.push({v:3+rnd()*2,f:()=>placeTok(l)}));
+  if(p.fac==='turtle'){
+    S.quests.forEach((x,qi)=>{const q=QUESTS[x];if(afford(p,q.cost)&&p.R.some(r=>r.at===q.loc))opts.push({v:q.vp+1+rnd(),f:()=>quest(qi)})});
+    S.P.forEach((q,j)=>{if(j===pi||relOf(p,j)<0||!canAid(pi,j))return;const k=['f','w','k','t'].find(k=>p.res[k]>1);if(k)opts.push({v:(relOf(p,j)<3?2:1)+rnd()-(q.vp>=lead&&lead>15?1.5:0),f:()=>aid(j,k)})});
+    RULE_LOCS.forEach(l=>{if(!p.R.some(r=>r.at===l))return;exposable(pi,l).forEach(t=>opts.push({v:(relOf(p,t.p)<0?1.8:.6)+S.P[t.p].vp/12+rnd(),f:()=>strike(t)}))})}
+  S.market.forEach((c,i)=>{const cc=costOf(p,c);if(afford(p,cc))opts.push({v:c.vp+.8+rnd()*1.5,f:()=>build(i)})});
+  p.R.forEach((r,ri)=>{if(!avail(r))return;
+    LOCS.forEach(L=>{if(L.id==='fire'||L.id==='craft')return;if(L.home&&!(L.id==='ug'&&S.mode==='scen'))return;if(!canPlace(r,L))return;let v=1+rnd()*1.5;
+      if(L.id==='ug')v=S.search>=4?.2:1.6;
+      if(p.fac==='badger'&&p.prom.some((l,i)=>l===L.id&&!p.done[i]))v+=4;
+      if(FAC[p.fac].tok&&RULE_LOCS.includes(L.id)&&!S.tok[L.id].some(t=>t.p===pi))v+=1.2;
+      if(RULE_LOCS.includes(L.id)&&p.fac!=='turtle'&&ruler(L.id)!==pi)v+=.6;
+      if(p.fac==='turtle'&&S.quests.some(x=>QUESTS[x].loc===L.id))v+=1;
+      if(p.fac==='turtle'&&(S.occ[L.id].length||(S.tok[L.id]||[]).length))v+=1;
+      if(isFull(L)&&p.fac!=='turtle')v-=1;
+      opts.push({v,f:()=>place(L.id,ri)})});
+    if(p.res.t>=3&&canPlace(r,LOC.fire)){let best=null;RULE_LOCS.forEach(l=>exposable(pi,l).forEach(t=>{if(t.kind==='tok'){const sc=S.P[t.p].vp;if(!best||sc>best.sc)best={t,sc}}}));
+      if(best&&best.sc>=12)opts.push({v:1+best.sc/8+rnd(),f:()=>fireAct({ri,mode:'expose',tg:best.t})})}});
+  if(!opts.length){p.passed=true;note(`${pname(p)}这一季休息了`);return next()}
+  opts.sort((a,b)=>b.v-a.v);opts[0].f()}
+function botPromise(){const b=S.P[BADGER()];const c=RULE_LOCS.filter(l=>!b.prom.includes(l)&&!isFull(LOC[l]));return pick(c.length?c:RULE_LOCS)}
+function botTradeOk(){const t=S.trade,b=S.P[t.to];return afford(b,t.ask)&&VAL(t.give)>=VAL(t.ask)&&Math.random()<.85}
+let BOTT=null;
+function botTick(){if(BOTT||!SOLO()||S.phase!=='play')return;let job=null;
+  if(S.ov==='promise'&&S.P[BADGER()].bot)job=()=>{if(S.ov==='promise')addPromise(botPromise())};
+  else if(S.ov==='trade'&&S.trade&&S.P[S.trade.to].bot)job=()=>{if(S.ov==='trade')tradeAns(botTradeOk())};
+  else if(!S.ov&&S.P[S.cur].bot&&!S.P[S.cur].passed){const c=S.cur;job=()=>{if(!S.ov&&S.cur===c&&S.phase==='play')botTurn(c)}}
+  if(job)BOTT=setTimeout(()=>{BOTT=null;job()},S.ov?1200:900)}
 /* ---------- 季末 ---------- */
 function evening(){
   const lines=[];
@@ -1110,15 +1146,18 @@ function onlinePanel(){
 function setLook(){const s=SEASON[Math.max(0,S?S.season:0)%4];document.documentElement.style.setProperty('--sky',s.sky);FX.mode=s.fx}
 function meter(v,max,red){let h='';for(let i=0;i<max;i++)h+=`<i class="${i<v?'on':''}"></i>`;return `<span class="meter ${red?'red':''}">${h}</span>`}
 function renderSetup(){
-  const vine=SCENE_T.vine,tab=ONLINE()?'online':(UIST.tab||(qs.get('room')?'online':'local'));
+  const vine=SCENE_T.vine,tab=ONLINE()?'online':(UIST.tab||(qs.get('room')?'online':'solo'));
   return `<div class="tscr">
-    <h1 class="logo">心声 Our Voice</h1><p class="sub">一片森林，四个小社群，四个季节。</p>
+    <h1 class="logo">心声 Our Voice</h1><p class="sub">一片森林，四个小社群，谁先拿到 30 分？</p>
     <div class="tcard pan">
       <div class="sit">${['owl','squirrel','badger','turtle'].map(f=>chImg(f)).join('')}</div>
       ${['tl','tr','bl','br'].map(k=>`<img class="vine px ${k}" src="${vine}" alt="">`).join('')}
-      <div class="ttabs"><button class="ttab ${tab==='local'?'on':''}" data-a="tab" data-v="local" ${ONLINE()?'disabled':''}>同一台设备</button><button class="ttab ${tab==='online'?'on':''}" data-a="tab" data-v="online">线上联机</button></div>
-      ${tab==='online'?onlinePanel():`<div class="lbl2">几个人玩？（同一台设备轮流）</div>
-      <div class="opts">${[3,4].map(n=>`<button class="opt ${SET.n===n?'on':''}" data-a="n" data-v="${n}">${n} 人</button>`).join('')}</div>
+      <div class="ttabs"><button class="ttab ${tab==='solo'?'on':''}" data-a="tab" data-v="solo" ${ONLINE()?'disabled':''}>单人</button><button class="ttab ${tab==='local'?'on':''}" data-a="tab" data-v="local" ${ONLINE()?'disabled':''}>同一台设备</button><button class="ttab ${tab==='online'?'on':''}" data-a="tab" data-v="online">线上联机</button></div>
+      ${tab==='online'?onlinePanel():`${tab==='solo'?`<div class="lbl2">你想当谁？</div>
+      <div class="opts">${['owl','squirrel','badger','turtle'].map(f=>`<button class="opt fo ${SET.me===f?'on':''}" data-a="me" data-v="${f}">${chImg(f)}<small>${FAC[f].n}·${FAC[f].role}</small></button>`).join('')}</div>
+      <div class="lbl2">几个电脑对手？</div>
+      <div class="opts">${[2,3].map(n=>`<button class="opt ${SET.n===n+1?'on':''}" data-a="n" data-v="${n+1}">${n} 个</button>`).join('')}</div>`:`<div class="lbl2">几个人玩？（同一台设备轮流）</div>
+      <div class="opts">${[3,4].map(n=>`<button class="opt ${SET.n===n?'on':''}" data-a="n" data-v="${n}">${n} 人</button>`).join('')}</div>`}
       <div class="lbl2">玩什么？</div>
       <div class="opts"><button class="opt ${SET.mode==='base'?'on':''}" data-a="mode" data-v="base">自由模式</button><button class="opt wide ${SET.mode==='scen'?'on':''}" data-a="mode" data-v="scen">副本：谁想去学校？</button></div>
       <p class="s">${SET.mode==='scen'?'这个副本取材自一件仍在发生的真实事件。玩完才会揭晓。':'只有森林和天气，适合先熟悉规则。'}</p>`}
@@ -1186,7 +1225,7 @@ function renderGame(){
   const pi=ME(),p=S.P[pi],F=FAC[p.fac],s=SEASON[S.season%4],mt=myTurn()&&S.phase==='play'&&!S.ov,sc=scoreOf(p),cq=S.P[S.cur];
   const resident=(r,i)=>`<button class="r ${U.sel===i&&mt?'on':''} ${r.sick?'sick':''}" data-a="sel" data-v="${i}" ${avail(r)&&mt?'':'disabled'} aria-label="居民 ${i+1}">${chImg(p.fac)}${r.g==='F'&&S.mode==='scen'?'<i class="dot"></i>':''}<small>${r.shaken||r.sick?'受惊':r.esc?'陪同中':r.at?LOC[r.at].n:'空闲'}</small></button>`;
   const ph=PH();let tab=UIST.side||(ph?'me':'cards');if(!ph&&tab==='me')tab='cards';
-  const hint=S.ov==='result'?'季末结算':!mt?`等 ${pname(cq)} 行动`:U.sel==null?(ph?'点居民或用阵营行动':'点一位居民，或用阵营行动、建卡'):'点地图上发亮的地方';
+  const hint=S.ov==='result'?'季末结算':!mt&&cq.bot?'电脑在想……':!mt?`等 ${pname(cq)} 行动`:U.sel==null?(ph?'点居民或用阵营行动':'点一位居民，或用阵营行动、建卡'):'点地图上发亮的地方';
   const panel=tab==='cards'?`<div class="mk">${S.market.map((c,i)=>cardHtml(c,i,p,mt)).join('')}</div>`
     :tab==='mine'?`<div class="chips">${p.tab.map((c,i)=>`<span id="tc${i}" class="chip ${c.name===S.newCard&&i===p.tab.length-1?'newchip':''}" style="--c:${TYPE[c.type].c}">${c.name}</span>`).join('')||'<small>还没有建造。建好的卡也会出现在地图上你家旁边。</small>'}</div>`
     :tab==='rules'?scoreBoard(p,pi)
@@ -1208,8 +1247,8 @@ function renderGame(){
   </header>
   <main class="stage">
     <div class="mapwrap" id="mw"></div>
-    <div class="players">${S.P.map((q,i)=>`<span id="pl${i}" class="op ${i===S.cur&&S.phase==='play'?'now':''} ${ONLINE()&&NET.lobby[i]&&!NET.lobby[i].on?'off':''}" style="--fc:${FCOL[q.fac]}">${chImg(q.fac)}<small><span>${pname(q)}${q.passed?' · 休息':''}</span><b class="scn" data-n="${q.vp}">${q.vp}</b><span class="vpb" title="${q.vp}/${WIN} 分"><i style="width:${Math.min(100,q.vp/WIN*100)}%"></i></span></small></span>`).join('')}</div>
-    <div class="turnbar ${mt?'mine':''}">${chImg(cq.fac)}<span>${mt?'轮到你':pname(cq)}<small>${hint}</small></span></div>
+    <div class="players">${S.P.map((q,i)=>`<span id="pl${i}" class="op ${i===S.cur&&S.phase==='play'?'now':''} ${ONLINE()&&NET.lobby[i]&&!NET.lobby[i].on?'off':''}" style="--fc:${FCOL[q.fac]}">${chImg(q.fac)}<small><span>${pname(q)}${q.bot?'<em class="botb">电脑</em>':''}${q.passed?' · 休息':''}</span><b class="scn" data-n="${q.vp}">${q.vp}</b><span class="vpb" title="${q.vp}/${WIN} 分"><i style="width:${Math.min(100,q.vp/WIN*100)}%"></i></span></small></span>`).join('')}</div>
+    <div class="turnbar ${mt?'mine':''}">${chImg(cq.fac)}<span>${mt?'轮到你':pname(cq)+(cq.bot?'（电脑）':'')}<small>${hint}</small></span></div>
     <button class="zoomb" data-a="zoom" aria-label="${UIST.zoom?'缩小地图':'放大地图'}">${UIST.zoom?'缩小':'放大'}</button>
   </main>
   <aside class="side">
@@ -1235,10 +1274,10 @@ function overlay(){
     <div class="lead">${S.P.slice().sort((a,b)=>b.vp-a.vp).map(q=>`<span style="--c:${FCOL[q.fac]}">${chImg(q.fac)}${q.vp}</span>`).join('')}</div>
     <button class="btn" data-a="go">开始这一季</button></div></div>`}
   if(S.ov==='promise'){const bi=BADGER(),b=S.P[bi];
-    if(ONLINE()&&NET.seat!==bi)return `<div class="ov sheet" id="ov-pw${S.season}"><div class="ovc pan"><div>${pname(b)}（獾）正在公开承诺……</div><small>承诺的地点会写在地图上。</small></div></div>`;
+    if((ONLINE()&&NET.seat!==bi)||b.bot)return `<div class="ov sheet" id="ov-pw${S.season}"><div class="ovc pan"><div>${pname(b)}（獾）正在公开承诺……</div><small>承诺的地点会写在地图上。</small></div></div>`;
     return `<div class="ov" id="ov-pr${S.season}"><div class="ovc pan"><div>${ONLINE()?'':pname(b)+'，'}这季要公开承诺去哪里？</div><small>清单上现在有：${b.prom.map(l=>LOC[l].n).join('、')||'没有'}。全部做到，季末 +${b.prom.length+2} 分。</small>
     <div class="picks">${RULE_LOCS.map(l=>`<button class="btn ghost" data-a="promise" data-v="${l}">${LOC[l].n}</button>`).join('')}</div></div></div>`}
-  if(S.ov==='trade'&&S.trade){const t=S.trade,a=S.P[t.from],b=S.P[t.to],me=ONLINE()?NET.seat:t.to,line=o=>Object.keys(o).filter(k=>o[k]>0).map(k=>`${o[k]} ${RN[k]}`).join('、')||'什么都不';
+  if(S.ov==='trade'&&S.trade){const t=S.trade,a=S.P[t.from],b=S.P[t.to],me=ONLINE()?NET.seat:SOLO()?S.human:t.to,line=o=>Object.keys(o).filter(k=>o[k]>0).map(k=>`${o[k]} ${RN[k]}`).join('、')||'什么都不';
     if(me!==t.to)return `<div class="ov sheet" id="ov-tw"><div class="ovc pan"><div>等 ${pname(b)} 决定要不要交易</div><small>${pname(a)}给 ${line(t.give)}，换 ${line(t.ask)}</small></div></div>`;
     return `<div class="ov" id="ov-trade"><div class="ovc pan"><div class="parade">${chImg(a.fac)}${chImg(b.fac,'sw')}</div><div>${ONLINE()?'':pname(b)+'，'}${pname(a)}想和你交易</div>
     <p>对方给你：<b>${line(t.give)}</b><br>你要给对方：<b>${line(t.ask)}</b></p>
@@ -1273,7 +1312,7 @@ function renderEnd(){
   const ranks=S.P.slice().sort((a,b)=>b.vp-a.vp),w=S.P.find(p=>p.win);
   return `<div class="endscr"><div class="pan endc"><div class="title">${w?`${pname(w)}赢了`:'结束了'}</div>
     <p><small>${S.winner!=null?`第 ${S.season+1} 季，${pname(S.P[S.winner])}先拿到了 ${WIN} 分。`:`${S.season+1} 季过去了，分数最高的人赢。`}</small></p>
-    ${ranks.map(p=>`<div class="rank ${p.win?'win':''}" style="--c:${FCOL[p.fac]}">${chImg(p.fac)}<div><div>${pname(p)} · ${FAC[p.fac].role} · ${p.vp} 分${p.win?' · 赢了':''}</div>
+    ${ranks.map(p=>`<div class="rank ${p.win?'win':''}" style="--c:${FCOL[p.fac]}">${chImg(p.fac)}<div><div>${pname(p)}${S.human!=null?(S.P.indexOf(p)===S.human?'（你）':'（电脑）'):''} · ${FAC[p.fac].role} · ${p.vp} 分${p.win?' · 赢了':''}</div>
       <span class="endbar">${[['fac',FCOL[p.fac],FAC[p.fac].role],['rule','#c9961d','主导'],['card','#3f6fc0','建卡']].map(([k,c,n])=>p.vs[k]>0?`<i style="flex:${p.vs[k]};background:${c}" title="${n} ${p.vs[k]}"></i>`:'').join('')}</span>
       <small>${FAC[p.fac].role} ${p.vs.fac||0} · 主导 ${p.vs.rule||0} · 建卡 ${p.vs.card||0}</small></div></div>`).join('')}
     ${S.mode==='scen'?`<p>这片森林里，女孩们一共有 <b>${S.lost}</b> 次没能学习。</p><button class="btn" data-a="reveal">然后呢？</button>`:'<button class="btn" data-a="again">再玩一局</button>'}</div></div>`}
@@ -1417,7 +1456,7 @@ function render(){
   setTheme(musicFor());runFX();S&&(S.jp=null,S.newCard=null);
   const ov=$('.ov:not(.leave)'),oid=ov?ov.id:'';if(oid&&oid!==LASTOV){const fb=ov.querySelector('.btn:not(.ghost):not(:disabled)');if(fb)setTimeout(()=>fb.focus({preventScroll:true}),60)}LASTOV=oid;
   if(BTIP&&$('.ov:not(.leave)'))BTIP.classList.remove('on');
-  broadcastState();requestAnimationFrame(()=>requestAnimationFrame(coachPaint));
+  broadcastState();botTick();requestAnimationFrame(()=>requestAnimationFrame(coachPaint));
 }
 const PH=()=>matchMedia('(max-width:900px)').matches;let LASTPH=PH();
 addEventListener('resize',()=>{coachPaint();if(UIST.tut!=null){render();return}const p=PH();if(p!==LASTPH){LASTPH=p;if(S)render();return}fitMap()});
@@ -1447,7 +1486,7 @@ function doIntent(seat,i){if(!S)return;
 const ACT={
   side:v=>{if(UIST.side!==v)sfx('swish');UIST.side=v;render()},zoom:()=>{UIST.zoom=!UIST.zoom;render()},rvn:()=>{U.rv=(U.rv||0)+1;render()},rvp:()=>{U.rv=Math.max(0,(U.rv||0)-1);render()},howto:()=>{UIST.tut=0;render()},tutn:()=>{if(UIST.tut<TUTN-1){UIST.tut++;sfx('tick');render()}else tutEnd()},tutp:()=>{UIST.tut=Math.max(0,UIST.tut-1);render()},tutx:()=>tutEnd(),coachx:()=>coachDone(),retut:()=>{UIST.set=false;UIST.tut=0;LS.set('ov_coach','');COACH.on=false;COACH.placed=COACH.built=COACH.council=false;render()},
   set:()=>{UIST.set=!UIST.set;render()},
-  n:v=>{SET.n=+v;render()},mode:v=>{SET.mode=v;if(NET.mode==='host')broadcastLobby();render()},
+  n:v=>{SET.n=+v;render()},me:v=>{SET.me=v;sfx('sel');render()},mode:v=>{SET.mode=v;if(NET.mode==='host')broadcastLobby();render()},
   start:()=>{if(NET.mode==='client')return toast('等房主开始');if(NET.mode==='host'){if(NET.lobby.length<2)return toast('至少要 2 个人');SET.n=NET.lobby.length}newGame()},
   tab:v=>{UIST.tab=v;render()},host:()=>hostRoom(),join:()=>{const c=($('#rc')||{}).value||'';if(c.trim().length<4)return toast('输入 4 位房间码');joinRoom(c.trim())},
   copy:()=>{const u=location.origin+location.pathname+'?room='+NET.code;try{navigator.clipboard.writeText(u);toast('邀请链接已复制')}catch(e){toast(u)}},
