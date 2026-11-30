@@ -2428,7 +2428,7 @@ function authLog(kind,scen,mode,detail){if(!AUTH.on||!AUTH.user||AUTH.guest||!AU
 function authActivity(){const m=x=>x==='scen'?'副本 01':'普通';
   if(CLS.role==='teacher')return '教室·老师';if(!S)return NET.mode!=='local'?'联机大厅':'主菜单';
   return (ONLINE()?'联机':'单人')+'·'+m(S.mode)+(S.phase==='end'?'·结束':'·第'+(S.season+1)+'季')}
-function authBeat(){clearInterval(AUTH.hb);if(!AUTH.on||!AUTH.user||!AUTH.sb)return;const f=()=>{if(document.visibilityState!=='hidden')AUTH.sb.rpc('heartbeat',{p_activity:authActivity()}).then(()=>{},()=>{})};f();AUTH.hb=setInterval(f,60000)}
+function authBeat(){clearInterval(AUTH.hb);if(!AUTH.on||!AUTH.user||!AUTH.sb)return;const f=()=>{if(document.visibilityState!=='hidden')AUTH.sb.rpc('heartbeat',{p_activity:authActivity()}).then(()=>{},()=>{})};f();AUTH.hb=setInterval(f,120000)}
 function authStart(mode){if(!AUTH.on||AUTH.guest)return;AUTH.game=true;authLog('start',SET.mode,mode,{players:SET.n||0})}
 function authEndCheck(){if(!AUTH.game||!S||S.phase!=='end')return;AUTH.game=false;const me=S.P[ONLINE()?NET.seat:ME()]||{};authLog('end',S.mode,ONLINE()?'online':'solo',{score:me.vp|0,win:!!me.win,seasons:(S.season|0)+1})}
 function authHtml(){if(!AUTH.on||AUTH.guest)return '';

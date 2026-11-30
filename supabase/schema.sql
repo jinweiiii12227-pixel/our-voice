@@ -127,17 +127,17 @@ begin
                            left join public.scenario_access a on a.scenario_id = s.id and a.user_id = me.id), '{}'::jsonb));
 end $$;
 
--- 在线心跳（每分钟一次；15 秒内重复的直接忽略）
+-- 在线心跳（游戏每 2 分钟一次；60 秒内重复的直接忽略）
 create or replace function public.heartbeat(p_activity text) returns void
 language plpgsql security definer set search_path = '' as $$
 begin
   if auth.uid() is null then raise exception '请先登录' using errcode = '42501'; end if;
   update public.profiles
      set last_seen = now(), activity = left(regexp_replace(coalesce(p_activity,''), '[<>"''`&\\]', '', 'g'), 40)
-   where id = auth.uid() and (last_seen is null or last_seen < now() - interval '15 seconds');
+   where id = auth.uid() and (last_seen is null or last_seen < now() - interval '60 seconds');
 end $$;
 
--- 记录一局开始 / 结束（每人每分钟最多 20 条；开局时检查副本权限）
+-- 记录一局开始 / 结束（每人每分钟最多 20 条；开局时检查副本权限；90 天前的记录会自动清掉）
 create or replace function public.log_event(p_kind text, p_scenario text, p_mode text, p_detail jsonb default '{}'::jsonb)
 returns void language plpgsql security definer set search_path = '' as $$
 declare acc jsonb; recent int;
@@ -152,6 +152,10 @@ begin
   if not (acc->>'ok')::boolean then raise exception '账号还没开通' using errcode = '42501'; end if;
   if p_kind = 'start' and p_scenario is not null and not coalesce((acc->'scenarios'->>p_scenario)::boolean, false) then
     raise exception '这个副本没有对你开放' using errcode = '42501';
+  end if;
+  -- 自动清理：大约每 50 次写入顺手删一次 90 天前的记录，资料库不会一直变大
+  if random() < 0.02 then
+    delete from public.play_events where created_at < now() - interval '90 days';
   end if;
   insert into public.play_events (user_id, kind, scenario_id, mode, detail)
   values (auth.uid(), p_kind,
@@ -169,7 +173,7 @@ begin
   perform public.require_admin();
   return query
   select p.id, p.email, p.display_name, p.role, p.status, p.note, p.created_at, p.last_seen, p.activity,
-         coalesce(p.last_seen > now() - interval '2 minutes', false),
+         coalesce(p.last_seen > now() - interval '5 minutes', false),
          (select count(*)::int from public.play_events e where e.user_id = p.id and e.kind = 'start'),
          (select count(*)::int from public.play_events e where e.user_id = p.id and e.kind = 'end'),
          (select max(e.created_at) from public.play_events e where e.user_id = p.id and e.kind = 'start'),

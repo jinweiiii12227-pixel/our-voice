@@ -10,7 +10,7 @@ const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag)
   return e; };
 const toast = (m, bad) => { const t = el('div', { class: 'toast' + (bad ? ' err' : ''), text: m, role: 'status' }); document.body.append(t); setTimeout(() => t.remove(), 2400); };
 const fmt = d => d ? new Date(d).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
-const ago = d => { if (!d) return '从未上线'; const s = (Date.now() - new Date(d)) / 1000; if (s < 120) return '在线'; if (s < 3600) return Math.round(s / 60) + ' 分钟前'; if (s < 86400) return Math.round(s / 3600) + ' 小时前'; return Math.round(s / 86400) + ' 天前'; };
+const ago = d => { if (!d) return '从未上线'; const s = (Date.now() - new Date(d)) / 1000; if (s < 300) return '在线'; if (s < 3600) return Math.round(s / 60) + ' 分钟前'; if (s < 86400) return Math.round(s / 3600) + ' 小时前'; return Math.round(s / 86400) + ' 天前'; };
 const KIND = { login: '登录', start: '开局', end: '完成一局', classroom: '开教室' }, MODE = { solo: '单人', online: '联机', classroom: '教室' };
 
 if (!CFG || !window.supabase) { main.replaceChildren(el('p', { class: 'err', text: '还没有配置登录后台（auth.config.json）。' })); return; }
@@ -47,7 +47,7 @@ function render() {
   const kids = [];
   kids.push(el('div', { class: 'cards' },
     el('div', { class: 'card' }, el('div', { class: 'n', text: players.length }), el('div', { class: 'muted', text: '注册玩家' })),
-    el('div', { class: 'card' }, el('div', { class: 'n', text: online }), el('div', { class: 'muted', text: '现在在线（2 分钟内）' })),
+    el('div', { class: 'card' }, el('div', { class: 'n', text: online }), el('div', { class: 'muted', text: '现在在线（5 分钟内）' })),
     el('div', { class: 'card' }, el('div', { class: 'n', text: today }), el('div', { class: 'muted', text: '今天开局（最近 60 条内）' })),
     el('div', { class: 'card' }, el('div', { class: 'n', text: (ov.allowlist || []).length }), el('div', { class: 'muted', text: '试玩名单人数' }))));
 
