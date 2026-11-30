@@ -1323,7 +1323,8 @@ function roundTree(x,X,Y,r,R){
   disc(x,Math.round(X-r*.35),Math.round(cy-r*.55),r*.32,PAL.l);
   x.fillStyle=PAL.h;for(let i=0;i<3;i++)x.fillRect(Math.round(X-r*.5+R()*r*.5),Math.round(cy-r*.75+R()*r*.4),1,1);
 }
-function poplar(x,X,Y,h,R){const pi=IMGS.poplar_af;if(pi&&pi.width){const s=Math.max(.35,Math.min(1,h/26)),w=Math.round(pi.width*s*.8),hh=Math.round(pi.height*s*.8);x.drawImage(pi,X-(w>>1),Y-hh,w,hh);return}h=Math.round(h*1.25);const w=Math.max(2,Math.round(h*.16));
+function spriteTree(x,pi,X,Y,s){const w=Math.round(pi.width*s),hh=Math.round(pi.height*s);x.drawImage(pi,X-(w>>1),Y-hh,w,hh)}
+function poplar(x,X,Y,h,R){const pi=(R()<.35&&IMGS.poplar2_af&&IMGS.poplar2_af.width)?IMGS.poplar2_af:IMGS.poplar_af;if(pi&&pi.width){const s=Math.max(.35,Math.min(1,h/26)),w=Math.round(pi.width*s*.8),hh=Math.round(pi.height*s*.8);x.drawImage(pi,X-(w>>1),Y-hh,w,hh);return}h=Math.round(h*1.25);const w=Math.max(2,Math.round(h*.16));
   x.fillStyle=PAL.tr;x.fillRect(X,Y-3,1,3);
   for(let i=0;i<h;i++){const t=i/h,ww=Math.max(1,Math.round(w*Math.sin(Math.PI*Math.min(1,t*1.15))));const yy=Y-3-h+i;
     x.fillStyle=PAL.o;x.fillRect(X-ww-1,yy,ww*2+3,1);x.fillStyle=PAL.pd;x.fillRect(X-ww,yy,ww*2+1,1);x.fillStyle=PAL.pm;x.fillRect(X-ww,yy,ww,1);if(i%3===0){x.fillStyle=PAL.pl;x.fillRect(X-ww+1,yy,1,1)}}}
@@ -1374,7 +1375,7 @@ function buildScene(af){
     addT(X,Y)}
   for(let i=0;i<160*C.dens;i++)addT(R()*W,hz+R()*(H-hz));
   for(let i=0;i<90;i++){const X=Math.floor(R()*W);trees.push({X,Y:hz+2+Math.floor(R()*7),front:false,pine:true,h:8+Math.floor(R()*6)})}
-  trees.sort((a,c)=>a.Y-c.Y).forEach(t=>{const x=t.front?f:b;if(t.pine)(af?poplar:pine)(x,t.X,t.Y,t.h,R);else roundTree(x,t.X,t.Y,af?Math.max(4,Math.round(t.r*.75)):t.r,R)});
+  trees.sort((a,c)=>a.Y-c.Y).forEach(t=>{const x=t.front?f:b;if(t.pine)(af?poplar:pine)(x,t.X,t.Y,t.h,R);else if(af&&IMGS.apricot_af&&IMGS.apricot_af.width)spriteTree(x,IMGS.apricot_af,t.X,t.Y,Math.max(.45,Math.min(.9,t.r/12)));else roundTree(x,t.X,t.Y,af?Math.max(4,Math.round(t.r*.75)):t.r,R)});
   SCENE={bc,fc};
   const deco=(fn)=>{const c=document.createElement('canvas');c.width=12;c.height=10;fn(c.getContext('2d'),6,9);return c};
   SCENE.bush=deco(bush);SCENE.rock=deco(rock);
