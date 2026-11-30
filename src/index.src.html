@@ -811,6 +811,12 @@ html.booting .tscr2,html.booting .tscr2 *{animation-play-state:paused!important}
 .btn.sm{padding:4px 8px;font-size:var(--fsx);min-height:0}.btn.sm img{width:16px;height:16px;vertical-align:middle}
 .evpop{margin:10px 0;padding:8px 12px;background:#fff6dc;border-radius:4px;box-shadow:inset 0 0 0 2px #e0c06a;display:flex;flex-direction:column;align-items:center;gap:2px}
 .evpop .stamp{position:static;transform:none;animation:none;margin-bottom:2px}.evpop b{font-weight:400;font-size:var(--fs)}.evpop small{font-size:var(--fsx);opacity:.8;text-align:center}
+
+/* 深色背景上的次要按钮 */
+.rvnav .btn.ghost,.endscr .btn.ghost{background:rgba(243,227,191,.08)!important;color:#f3e3bf!important;box-shadow:0 0 0 2px #c9a86a,0 4px 0 #000!important;text-shadow:none}
+.rvnav .btn.ghost:hover,.endscr .btn.ghost:hover{background:rgba(243,227,191,.18)!important}
+/* 图片不能被拖走 */
+img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -1790,6 +1796,7 @@ function playStory(done){if(document.getElementById('story'))return;const el=doc
   STO={key:e=>{if(e.key==='Escape')fin();else if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();el.click()}}};
   step()}
 document.addEventListener('keydown',e=>{if(STO)STO.key(e)});
+document.addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()},true);
 if(qs.has('rvtest'))setTimeout(()=>{SET.mode='scen';newGame();S.lost=37;S.phase='reveal';U.rv=+qs.get('rvtest')||0;FX.mode='fly';render()},3000);
 
 /* ---------- 新手教程：① 动画短片 ② 第一局的高亮提示 ---------- */
