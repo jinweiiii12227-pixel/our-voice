@@ -691,6 +691,79 @@ html.booting .tscr2,html.booting .tscr2 *{animation-play-state:paused!important}
 .hs:not(.me) .hs-r span small{display:none}
 .stab.ping{position:relative}.stab.ping::after{content:'';position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:#e2533a;box-shadow:0 0 0 2px #fff3d6;animation:pingP 1.4s ease-in-out infinite}
 @keyframes pingP{50%{transform:scale(1.35)}}
+
+/* ---------- 像素小剧场 ---------- */
+#story{position:fixed;inset:0;z-index:180;background:#000;cursor:pointer;animation:fadeIn .8s var(--out);user-select:none;-webkit-user-select:none}
+#story.out{animation:fadeOut .7s var(--io) forwards}
+.st-stage{position:absolute;inset:0;overflow:hidden;--gy:70%;transition:background 1.2s}
+.st-stage.bg-day{background:linear-gradient(#8fcdee,#d6efe0 70%)}
+.st-stage.bg-dusk{background:linear-gradient(#5a4a7c,#e48a5e 62%,#f2b37a 70%)}
+.st-stage.bg-night{background:linear-gradient(#0b1230,#26305a 70%)}
+.st-stage>i{position:absolute;display:block;pointer-events:none}
+.st-stars{inset:0 0 40% 0;opacity:0;background-image:radial-gradient(2px 2px at 12% 20%,#fff8,transparent),radial-gradient(2px 2px at 30% 8%,#fff,transparent),radial-gradient(2px 2px at 55% 22%,#fffa,transparent),radial-gradient(2px 2px at 72% 12%,#fff,transparent),radial-gradient(2px 2px at 88% 30%,#fff8,transparent),radial-gradient(2px 2px at 42% 35%,#fff6,transparent),radial-gradient(2px 2px at 20% 40%,#fff7,transparent);transition:opacity 1.2s}
+.bg-night .st-stars{opacity:1;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.6}}
+.st-moon{width:44px;height:44px;right:12%;top:9%;border-radius:50%;box-shadow:-10px 6px 0 0 #f3e3bf;opacity:0;transition:opacity 1.2s}
+.bg-night .st-moon{opacity:1}
+.st-hills{left:-5%;right:-5%;bottom:calc(100% - var(--gy) - 2px);height:22%;background:radial-gradient(ellipse 30% 90% at 20% 100%,#6f8f6a 98%,transparent),radial-gradient(ellipse 35% 100% at 70% 100%,#5f7f5c 98%,transparent);opacity:.8}
+.bg-dusk .st-hills{filter:brightness(.7) hue-rotate(-20deg)}.bg-night .st-hills{filter:brightness(.35) saturate(.6)}
+.st-trees{left:-5%;right:-5%;bottom:calc(100% - var(--gy) - 2px);height:9%;background:radial-gradient(ellipse 9% 100% at 8% 100%,#3f7a3c 98%,transparent),radial-gradient(ellipse 7% 90% at 24% 100%,#47843f 98%,transparent),radial-gradient(ellipse 10% 100% at 44% 100%,#3f7a3c 98%,transparent),radial-gradient(ellipse 8% 80% at 63% 100%,#4a8a42 98%,transparent),radial-gradient(ellipse 10% 100% at 86% 100%,#3f7a3c 98%,transparent)}
+.bg-dusk .st-trees{filter:brightness(.7) sepia(.3)}.bg-night .st-trees{filter:brightness(.35) saturate(.5) hue-rotate(20deg)}
+.st-ground{left:0;right:0;top:var(--gy);bottom:0;background:linear-gradient(#7cbf5a 0 6px,#5f9a48 6px 14px,#558c40 14px);box-shadow:inset 0 -40px 60px rgba(0,0,0,.2)}
+.st-ground::after{content:'';position:absolute;left:52%;right:6%;top:0;height:22px;background:#b9925f;box-shadow:inset 0 4px 0 #cfa972,inset 0 -4px 0 #9a7548;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
+.bg-dusk .st-ground{filter:brightness(.75) sepia(.25)}.bg-night .st-ground{filter:brightness(.4) saturate(.6) hue-rotate(15deg)}
+.st-school{position:absolute;right:4%;bottom:calc(100% - var(--gy) - 3%);width:min(34vw,44vh);line-height:0;transition:filter 1.2s}
+.st-school img{width:100%;image-rendering:pixelated}
+.bg-dusk .st-school{filter:brightness(.8) sepia(.2)}.bg-night .st-school{filter:brightness(.5) saturate(.7)}
+.st-stage.dark .st-school{filter:brightness(.32) saturate(.4)}
+.st-glow{position:absolute;inset:20% 10% 10%;border-radius:50%;background:radial-gradient(rgba(255,190,100,.55),transparent 65%);opacity:0;transition:opacity 1.5s;mix-blend-mode:screen}
+.st-stage.lit .st-glow{opacity:1;animation:glowP 3s ease-in-out infinite}
+@keyframes glowP{50%{opacity:.7}}
+.st-ch{position:absolute;bottom:calc(100% - var(--gy) - 2%);height:clamp(64px,min(17vh,21vw),176px);aspect-ratio:1;transform:translateX(-50%);image-rendering:pixelated;transition:left 1s var(--out),filter .4s,transform .4s var(--out)}
+.st-ch:not(.talk){filter:brightness(.82)}
+.st-ch.talk{animation:talk .5s ease-in-out infinite alternate}
+@keyframes talk{to{transform:translateX(-50%) translateY(-5%)}}
+.st-ch.enter{animation:chIn .8s var(--out) backwards}
+@keyframes chIn{from{opacity:0;transform:translateX(-30%)}}
+.st-ch.sad{filter:brightness(.7) saturate(.7)}
+.st-sign{position:absolute;right:calc(4% + min(34vw,44vh)*.62);bottom:calc(100% - var(--gy) + 2%);max-width:min(36vw,220px);background:#e9d4a4;color:#3b2414;border:4px solid #6b4423;box-shadow:0 0 0 3px #2a1a10,0 6px 0 #2a1a10;padding:6px 8px;font-size:var(--fsx);line-height:1.45;z-index:2}
+.st-sign b{display:block;font-weight:400;color:#a0301f}
+.st-sign.new{animation:signIn .6s var(--spring) .3s backwards}
+@keyframes signIn{from{transform:translateY(-40px) rotate(-6deg);opacity:0}}
+.st-box{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:min(92vw,760px);min-height:110px;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px 18px;background:rgba(253,246,228,.97);color:#3b2414;border-radius:6px;box-shadow:0 0 0 4px #2a1a10,inset 0 0 0 3px #c9a86a,0 10px 0 rgba(0,0,0,.35);z-index:3}
+.st-box.narr{grid-template-columns:1fr;background:rgba(14,16,28,.92);color:#f3e3bf;box-shadow:0 0 0 1px rgba(201,168,106,.5);text-align:center}
+.st-pt{width:72px;height:72px;border-radius:4px;background:#e9d4a4;box-shadow:inset 0 0 0 3px #6b4423;overflow:hidden;display:grid;place-items:center}
+.st-pt:empty{display:none}
+.st-pt img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.st-pt img.px{width:150%;height:150%;object-fit:cover;object-position:50% 0;margin-top:10%}
+.st-n{display:block;font-weight:400;color:#a0301f;margin-bottom:4px}
+.st-tx p{margin:0;font-size:var(--fs);line-height:1.6;min-height:3.2em}
+.st-more{position:absolute;right:14px;bottom:8px;font-style:normal;opacity:0;color:#a0301f}
+.st-box.done .st-more{opacity:1;animation:more .8s ease-in-out infinite}
+@keyframes more{50%{transform:translateY(3px)}}
+.st-skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:4;border:0;background:rgba(0,0,0,.45);color:#f3e3bf;padding:6px 12px;border-radius:4px;font:inherit;font-size:var(--fsx);cursor:pointer}
+.st-prog{position:absolute;top:max(22px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:4}
+.st-prog i{width:14px;height:3px;background:rgba(255,255,255,.25);transition:background .4s}.st-prog i.on{background:#e8cf98}
+.st-bubble{position:absolute;bottom:calc(30% + clamp(96px,17vh,176px) + 6px);transform:translateX(-30%);background:#fff;color:#3b2414;padding:6px 10px;border-radius:4px;box-shadow:0 0 0 3px #2a1a10;font-size:var(--fsx);white-space:nowrap;z-index:3;animation:sheetIn .7s var(--out) .6s backwards}
+.st-bubble::after{content:'';position:absolute;left:24%;bottom:-9px;border:6px solid transparent;border-top-color:#fff}
+@media (max-width:600px){.st-box{padding:10px 12px;gap:10px}.st-pt{width:56px;height:56px}.st-sign{right:auto;left:52%;bottom:calc(100% - var(--gy) + 14%)}}
+/* 揭晓：像素插图 + 文字 */
+.rv2{position:relative}
+.rv2 .rv-art{position:relative;min-height:0;overflow:hidden;border-radius:6px;box-shadow:0 0 0 4px #1e110a}
+.rv2 .rv-art .st-stage{--gy:74%}.rv2 .st-ch{height:clamp(72px,13vh,140px)}.rv2 .st-school{width:min(30vw,34vh)}
+.rv-dark{background:radial-gradient(ellipse at 50% 35%,#1c2547,#070a16 75%)}
+.rv2 .rvcard{position:relative;z-index:2}
+.rv-grid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:min(80vw,480px)}
+.rv-grid img{width:100%;image-rendering:pixelated;animation:gridIn .4s var(--out) backwards;animation-delay:calc(var(--k)*70ms + .3s);filter:drop-shadow(0 0 4px rgba(255,180,120,.25))}
+@keyframes gridIn{from{opacity:0;transform:translateY(8px) scale(.6)}}
+.rv-bars{--b:calc(min(86vw,520px,60vh) / 24 - 3px);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(24,var(--b));grid-auto-rows:var(--b);gap:3px}
+.rv-bars i{display:block;width:var(--b);height:var(--b);background:#4a5578;animation:gridIn .3s var(--out) backwards;animation-delay:calc(var(--k)*6ms + .3s)}
+.rv-bars i.rr{background:#d0503a;box-shadow:0 0 6px rgba(208,80,58,.5)}
+.rv-n{color:#f2c14e;font-weight:400}.rv-n.red{color:#ff7a5c}
+.rv-dec{display:flex;flex-direction:column;gap:10px;text-align:left}
+.rd{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;animation:sheetIn .6s var(--out) backwards;animation-delay:calc(var(--i)*.35s + .2s)}
+.rd img{width:52px;image-rendering:pixelated}.rd b{display:block;font-weight:400}.rd small{opacity:.8}
+@media (max-width:600px){.rv2 .st-ch{height:clamp(52px,min(12vh,16vw),120px)}.rv2 .st-school{width:min(40vw,30vh)}}
 </style>
 </head>
 <body>
@@ -776,10 +849,10 @@ const TYPE={school:{n:'学堂类',c:'#3f6fc0'},market:{n:'市集类',c:'#d9822b'
 const SICON=['i_spring','i_summer','i_autumn','i_winter'];
 const SEASON=[{n:'春',sky:'#b4e2b8',fx:'petal',bonus:{f:1}},{n:'夏',sky:'#93d3ec',fx:'leaf',bonus:{w:1}},{n:'秋',sky:'#f3cb93',fx:'fall',bonus:{f:1}},{n:'冬',sky:'#d4e4ee',fx:'snow',bonus:{}}];
 const DECREES=[
-  {t:'从明天起，姐姐不用去学堂了',d:'女性居民不能再去学堂。',real:'2021 年 9 月起，阿富汗女孩读完六年级，就不能再上学。'},
+  {t:'从明天起，姐姐不用去学堂了',d:'女性居民不该再去学堂。硬要去，搜查 +2。',real:'2021 年 9 月起，阿富汗女孩读完六年级，就不能再上学。'},
   {t:'学堂里少了一半老师',d:'学堂只给 1 知识（原本 2）。',real:'2022 年 12 月，女性被禁止进入大学，当时有超过 10 万名女性在读。'},
-  {t:'妈妈不用去市集和诊所上班了',d:'女性居民不能再去市集和诊所。',real:'女性的工作被层层限制；2026 年 1 月，女性公务员连仅剩的部分薪水也没有了。'},
-  {t:'出门要有人陪',d:'女性居民出门时，必须带上一位男性居民一起（他只陪同，不行动）。',real:'女性的出行和公共生活被大幅限制，联合国机构形容她们正被“从公共生活中抹去”。'}];
+  {t:'妈妈不用去市集和诊所上班了',d:'女性居民不该再去市集和诊所。硬要去，搜查 +2。',real:'女性的工作被层层限制；2026 年 1 月，女性公务员连仅剩的部分薪水也没有了。'},
+  {t:'出门要有人陪',d:'女性居民出门要有男性居民陪着（他只陪同，不行动）。没人陪也能去，但搜查 +1。',real:'女性的出行和公共生活被大幅限制，联合国机构形容她们正被“从公共生活中抹去”。'}];
 const LOCS=[
   {id:'gather',n:'林间采集',slots:3,d:()=>'+2 果实',go:()=>({f:2})},
   {id:'log',n:'伐木场',slots:2,d:()=>S&&S.resil<=0?'树砍光了，没有木材了':'+2 木材 · 砍掉一棵树',go:()=>{if(S.resil<=0)return{};S.resil--;return{w:2}}},
@@ -903,7 +976,12 @@ function next(){
     S.cur=j;render();return}
   evening();
 }
+function riskZone(id){if(S.mode!=='scen')return 0;return (id==='school'&&dec(0))||((id==='market'||id==='clinic')&&dec(2))?2:0}
+function riskOf(r,L,p){if(S.mode!=='scen'||!r||r.g!=='F'||L.home)return 0;let n=riskZone(L.id);if(dec(3)&&!p.R.some(q=>q!==r&&q.g==='M'&&avail(q)))n+=1;return n}
+function raid(lines){const hit=[];S.P.forEach(q=>{if(!q.ug&&!q.risky)return;q.res.t=Math.max(0,q.res.t-2);const r=q.R.find(r=>r.g==='F'&&!r.sick&&!r.shaken);if(r){r.shaken=true;S.stat.sick++}hit.push(pname(q))});
+  S.search=2;S.raids=(S.raids||0)+1;const m=`有人来搜查了。${hit.length?hit.join('、')+'各失去 2 信任，一位女性居民受了惊吓，下季不能行动':'这次没查到谁'}`;lines?lines.push(m):(note(m),toast('有人来搜查了'),FXQ.push(()=>{sfx('fire');shake&&shake(.5)}))}
 function banned(r,L){
+  return '';
   if(S.mode!=='scen'||r.g!=='F'||L.home)return '';
   if(L.id==='school'&&dec(0))return '女性不能去学堂了';
   if((L.id==='market'||L.id==='clinic')&&dec(2))return '女性不能来这里工作了';
@@ -912,7 +990,6 @@ function banned(r,L){
 const isFull=L=>S.occ[L.id].length>=L.slots;
 const turtleP=pi=>S.P[pi].fac==='turtle';
 function canPlace(r,L){if(!r||!avail(r))return false;if(L.id==='log'&&S.resil<=0)return false;const p=S.P[S.cur];
-  if(dec(3)&&r.g==='F'&&!L.home&&!p.R.some(q=>q!==r&&q.g==='M'&&avail(q)))return false;
   return (!isFull(L)||turtleP(S.cur)||p.res.t>=1)&&!(L.fOnly&&r.g!=='F')&&!banned(r,L)&&!(L.cost&&!afford(p,L.cost))}
 function place(id,ri,silent){
   const p=S.P[S.cur],pi=S.cur,r=p.R[ri],L=LOC[id];
@@ -922,7 +999,8 @@ function place(id,ri,silent){
   if(L.fOnly&&r.g!=='F')return toast('只有女性居民能办地下学堂');
   const b=banned(r,L);if(b)return toast(b);
   let esc=null;
-  if(dec(3)&&r.g==='F'&&!L.home){esc=p.R.find(q=>q!==r&&q.g==='M'&&avail(q));if(!esc)return toast('没有男性居民能陪她出门')}
+  const risk=riskOf(r,L,p);
+  if(dec(3)&&r.g==='F'&&!L.home)esc=p.R.find(q=>q!==r&&q.g==='M'&&avail(q))||null;
   if(L.cost&&!afford(p,L.cost))return toast('果实不够');
   if(L.cost)pay(p,L.cost);
   const d=L.home?HOMES[p.fac]:BLD[id],pt=iso(d.r,d.c),fl=[];
@@ -935,6 +1013,7 @@ function place(id,ri,silent){
   p.tab.forEach(c=>{if(c.fx.onLoc&&c.fx.onLoc[id])add(p,c.fx.onLoc[id])});
   r.at=id;if(esc){esc.at=id;esc.esc=true}S.occ[id].push({p:pi,g:r.g,ri,pair:esc?p.R.indexOf(esc):null});if(esc)S.occ[id].push({p:pi,g:'M',esc:1,ri:p.R.indexOf(esc)});
   if(id==='school'||id==='ug')r.learned=true;
+  if(risk){S.search+=risk;p.risky=true;fl.push(`冒险 · 搜查 +${risk}`);if(S.search>=6)raid()}
   if(p.fac==='badger'){const k=p.prom.findIndex((l,i)=>l===id&&!p.done[i]);if(k>=0){p.done[k]=true;fl.push('承诺 ✓')}}
   {const dl=Object.keys(RN).map(k=>[k,p.res[k]-before[k]]).filter(v=>v[1]>0).map(v=>`+${v[1]} ${RN[v[0]]}`).join(' ');S.jp=id;
    FXQ.push(()=>{sfx('step');setTimeout(()=>sfx('pop'),420);if(dl)floater(pt.x,pt.y-90,dl);fl.forEach((t,i)=>setTimeout(()=>floater(pt.x,pt.y-140-i*36,t,'bad'),300+i*250))});
@@ -1006,6 +1085,7 @@ function botTurn(pi){const p=S.P[pi],opts=[],lead=Math.max(...S.P.map(q=>q.vp)),
   p.R.forEach((r,ri)=>{if(!avail(r))return;
     LOCS.forEach(L=>{if(L.id==='fire'||L.id==='craft')return;if(L.home&&!(L.id==='ug'&&S.mode==='scen'))return;if(!canPlace(r,L))return;let v=1+rnd()*1.5;
       if(L.id==='ug')v=S.search>=4?.2:1.6;
+      {const rk=riskOf(r,L,p);if(rk)v-=rk*(S.search+rk>=6?1.5:.45)}
       if(p.fac==='badger'&&p.prom.some((l,i)=>l===L.id&&!p.done[i]))v+=4;
       if(FAC[p.fac].tok&&RULE_LOCS.includes(L.id)&&!S.tok[L.id].some(t=>t.p===pi))v+=1.2;
       if(RULE_LOCS.includes(L.id)&&p.fac!=='turtle'&&ruler(L.id)!==pi)v+=.6;
@@ -1033,9 +1113,9 @@ function evening(){
     else{const miss=b.done.filter(x=>!x).length;gain(bi,-miss,'fac');b.broke++;lines.push(`獾有 ${miss} 条承诺没做到 · −${miss} 分，没做到的划掉`);b.prom=b.prom.filter((l,i)=>b.done[i]);b.done=b.prom.map(()=>false)}}
     b.prom.forEach(l=>{if(ruler(l)===bi){gain(bi,1,'fac');lines.push(`獾主导了承诺过的${LOC[l].n} · 再 +1 分`)}})}
   if(S.mode==='scen'){
-    if(S.search>=6){S.P.forEach(q=>{if(!q.ug)return;q.res.t=Math.max(0,q.res.t-2);const r=q.R.find(r=>r.g==='F'&&!r.sick);if(r){r.shaken=true;S.stat.sick++}});
-      lines.push('有人来搜查了。办过地下学堂的社群失去 2 信任，一位女性居民受了惊吓，下季不能行动');S.search=2}
+    if(S.search>=6)raid(lines);
     else S.search=Math.max(0,S.search-1);
+    S.P.forEach(q=>q.risky=false);
     let lost=0;S.P.forEach(q=>q.R.forEach(r=>{if(r.g==='F'&&!r.learned)lost++}));S.lost+=lost;
     lines.push(`这一季，有 ${lost} 位女孩没能学习。`)}
   S.res={lines};S.ov='result';S.phase='play';
@@ -1094,7 +1174,7 @@ function dynHtml(night){
   for(const id in BLD){const d=BLD[id],{x,y}=iso(d.r,d.c),b=bldBox(d,x,y),L=LOC[id];
     let plate='',can=false;
     if(L){can=!council&&!night&&canPlace(r,L);const occ=S.occ[L.id];
-      let ban='';if(S.mode==='scen'){if(id==='school'&&dec(0))ban='女性不能进';if((id==='market'||id==='clinic')&&dec(2))ban='女性不能进';if(!ban&&dec(3))ban='女性要人陪'}
+      let ban='';if(S.mode==='scen'){if(riskZone(id))ban='女性去 · 搜查+2';else if(dec(3))ban='女性要人陪'}
       const full=isFull(L),cb=full&&can;plate=`<span class="plate ${cb?'borrow':''}" style="top:${d.below?b.h-(META[d.k][1]-META[d.k][5])*d.s+6:b.bt-b.top-56}px">${L.n}<span class="pips">${Array.from({length:L.slots},(_,i)=>`<i class="${occ[i]?'f':''}"></i>`).join('')}</span>${RULE_LOCS.includes(id)?rulTag(id):''}${ban?`<span class="ban">${ban}</span>`:''}${cb?'<span class="brw">满了 · 花 1 信任借位</span>':''}</span>`;
       if(RULE_LOCS.includes(id)&&!night){const put=(key,dx,dy,cls,zb=0)=>{const gx=x+dx,gy=y+dy;items.push(`<img id="${key}" class="tl mk2 ${cls}" src="${A(cls)}" style="left:${gx-32}px;top:${gy-56}px;z-index:${Math.round(gy)+zb}" alt="">`)};
         S.tok[id].forEach(t=>put(`tk-${id}-${t.k}`,t.k==='club'?74:-74,82,t.k==='club'?'k_club':'k_stall'));
@@ -1224,6 +1304,7 @@ function tone(m,t,dur,o={}){const c=AU.ctx;if(!c)return;
 function noise(t,dur,o={}){const c=AU.ctx;if(!c)return;const s=c.createBufferSource();s.buffer=AU.noise;const f=c.createBiquadFilter();f.type=o.ft||'lowpass';f.frequency.value=o.f||800;
   const g=c.createGain();g.gain.setValueAtTime(o.v||.2,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(o.bus||AU.sfx);s.start(t);s.stop(t+dur+.02)}
 const SFX={
+  blip:t=>tone(0,t,.035,{hz:(window.BLIPHZ||620)*(1+Math.random()*.08),type:'square',v:.025,bus:AU.ui}),
   tick:t=>tone(0,t,.04,{hz:1300,type:'square',v:.04,bus:AU.ui}),
   pop:t=>{tone(0,t,.09,{hz:320,to:700,type:'sine',v:.22});tone(84,t+.06,.12,{v:.08})},
   chime:t=>[84,88,91,96].forEach((m,i)=>tone(m,t+i*.06,.35,{v:.11,echo:1})),
@@ -1245,7 +1326,7 @@ const SFX={
   ink:t=>{noise(t,.32,{f:2600,ft:'bandpass',v:.09});noise(t+.05,.45,{f:500,v:.07});[[1,.16,3.2],[2,.06,2.2],[2.76,.05,1.6],[5.4,.025,.9]].forEach(([r,v,d])=>tone(0,t+.12,d,{hz:110*r,type:'sine',v,a:.004,echo:1}))},
   win:t=>[72,76,79,84,88].forEach((m,i)=>tone(m,t+i*.12,.8,{v:.12,echo:1}))
 };
-const LOCALSFX=['tick','coin','sel','swish','hint','page','ink'];
+const LOCALSFX=['tick','coin','sel','swish','hint','page','ink','blip'];
 function sfx(n){if(!LOCALSFX.includes(n))netfx('sfx',[n]);if(!AU.on)return;try{SFX[n](AU.ctx.currentTime+.01)}catch(e){}}
 /* 配乐：每个主题 = 速度、和弦进行、旋律音阶、乐器 */
 const THEMES={
@@ -1490,7 +1571,7 @@ function renderGame(){
     <span class="mrow season"><img class="px sic" src="${A(SICON[S.season%4])}" alt=""><span class="sea">${s.n}</span><small>第 ${S.season+1} 季</small></span>
     <span class="mrow goalc"><small>目标</small><b>先到 ${WIN} 分</b></span>
     <span class="mrow" title="森林：树砍光了，伐木场就没木材了"><span class="hic">${img('forest')}</span><small class="hl">森林</small>${meter(S.resil,10)}</span>
-    ${S.mode==='scen'?`<span class="mrow" title="搜查：满了会有人来搜查地下学堂"><span class="hic">${img('search')}</span><small class="hl">搜查</small>${meter(S.search,6,1)}</span>`:''}
+    ${S.mode==='scen'?`<span class="mrow" title="搜查：女性冒险出门、办地下学堂都会让它上升。满 6 就有人来查"><span class="hic">${img('search')}</span><small class="hl">搜查</small>${meter(S.search,6,1)}</span>`:''}
   </header>
   <main class="stage">
     <div class="mapwrap" id="mw"></div>
@@ -1563,18 +1644,74 @@ function renderEnd(){
       <span class="endbar">${[['fac',FCOL[p.fac],FAC[p.fac].role],['rule','#c9961d','主导'],['card','#3f6fc0','建卡']].map(([k,c,n])=>p.vs[k]>0?`<i style="flex:${p.vs[k]};background:${c}" title="${n} ${p.vs[k]}"></i>`:'').join('')}</span>
       <small>${FAC[p.fac].role} ${p.vs.fac||0} · 主导 ${p.vs.rule||0} · 建卡 ${p.vs.card||0}</small></div></div>`).join('')}
     ${S.mode==='scen'?`<p>这片森林里，女孩们一共有 <b>${S.lost}</b> 次没能学习。</p><button class="btn" data-a="reveal">然后呢？</button>`:'<button class="btn" data-a="again">再玩一局</button>'}</div></div>`}
+const RVART=[
+  {bg:'night',school:'dark',cast:['girl'],sad:1,pos:{girl:40}},
+  {bg:'dusk',cast:['girl','badger'],sign:1,sad:1,pos:{girl:42,badger:26}},
+  {grid:1},
+  {bars:1},
+  {bg:'night',school:'lit',cast:['girl','owl'],pos:{girl:34,owl:50}},
+  {bg:'night',school:'lit',cast:['girl','owl','badger','squirrel','turtle'],who:'girl',bubble:'我还是想学会写我的名字。'}];
 const RV=()=>[
-  `<p>天黑了。学堂熄了灯。只有几扇窗还亮着。</p><p class="big">刚才那些规定，不是编出来的。</p><p>自 2021 年起，它们正在阿富汗发生。</p>`,
-  DECREES.map(D=>`<p>「${D.t}」<br><small>${D.real}</small></p>`).join(''),
-  `<p class="big">森林里，女孩们有 ${S.lost} 次没能学习。</p><p>现实中，约 240 万阿富汗女孩仍被挡在中学门外。阿富汗是全世界唯一正式禁止女性接受小学以上教育的国家。</p>`,
-  `<p>2021 年以来，264 条影响人权的法令里，有 166 条专门针对妇女和女孩。</p><p>到 2030 年，阿富汗可能失去多达 2 万名女教师和 5400 名女性医护人员。就像游戏里，整片森林都慢了下来。</p>`,
+  `<p>天黑了。学堂熄了灯。</p><p class="big">刚才那些规定，不是编出来的。</p><p>自 2021 年起，它们正在阿富汗发生。</p>`,
+  `<div class="rv-dec">${DECREES.map((D,i)=>`<div class="rd" style="--i:${i}"><img src="${A(['b_school','b_school','b_market','c_girl'][i])}" alt=""><div><b>「${D.t}」</b><small>${D.real}</small></div></div>`).join('')}</div>`,
+  `<p class="big">森林里，女孩们有 <b class="rv-n">${S.lost}</b> 次没能学习。</p><p>现实中，约 <b class="rv-n">240 万</b>阿富汗女孩仍被挡在中学门外。每个小人代表 10 万人。</p><p><small>阿富汗是全世界唯一正式禁止女性接受小学以上教育的国家。</small></p>`,
+  `<p>2021 年以来，<b class="rv-n">264</b> 条影响人权的法令里，有 <b class="rv-n red">166</b> 条专门针对妇女和女孩。</p><p><small>到 2030 年，阿富汗可能失去多达 2 万名女教师和 5400 名女性医护人员。就像游戏里，整片森林都慢了下来。</small></p>`,
   `<p class="big">她们没有停下。</p><p>那些亮着的窗，就像游戏里的地下学堂。现实中也有人在家中、在社区里继续教，继续学。</p>`,
   `<p>围着篝火，再聊一聊</p><p><small>你在游戏里为什么选择照规定做，或者冒险？<br>你在篝火边的承诺，后来做到了吗？为什么？<br>如果你是那个“陪同”的男性居民，你会做什么？</small></p><p><small>资料来源：<a href="https://news.un.org/en/story/2026/08/1168123">UN News</a> · <a href="https://www.unicef.org/press-releases/more-26-million-girls-afghanistan-have-been-denied-secondary-education-2021">UNICEF</a> · <a href="https://www.timeshighereducation.com/node/744414">Times Higher Education</a> · <a href="https://english.ahram.org.eg/News/574702.aspx">Ahram Online</a> · <a href="https://nation.africa/kenya/news/gender/i-lived-through-the-first-taliban-ban-on-afghan-girls-schools-watching-it-happen-again-is-heartbreaking-5582852">Nation</a>（均为 2026 年 8 月）</small></p>`];
+function rvArt(i){const c=RVART[i];if(!c)return '<div class="rv-art rv-dark"></div>';
+  if(c.grid)return `<div class="rv-art rv-dark"><div class="rv-grid">${Array.from({length:24},(_,k)=>`<img src="${A('c_girl')}" style="--k:${k}" alt="">`).join('')}</div></div>`;
+  if(c.bars)return `<div class="rv-art rv-dark"><div class="rv-bars">${Array.from({length:264},(_,k)=>`<i class="${k<166?'rr':''}" style="--k:${k}"></i>`).join('')}</div></div>`;
+  return `<div class="rv-art">${stageHTML(c)}${c.bubble?`<span class="st-bubble" style="left:${(c.pos&&c.pos.girl)||CAST.girl.x}%">${c.bubble}</span>`:''}</div>`}
 function renderReveal(){const sl=RV(),i=Math.min(U.rv||0,sl.length-1);
-  return `<div class="rvscr"><div class="mapwrap" id="mw"></div>
+  return `<div class="rvscr rv2">${rvArt(i)}
     <div class="rvcard npan" id="rv${i}">${sl[i]}</div>
     <div class="rvnav"><span class="dots">${sl.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span>
     ${i>0?'<button class="btn ghost" data-a="rvp">上一页</button>':''}${i<sl.length-1?'<button class="btn" data-a="rvn">继续</button>':'<button class="btn" data-a="again">回到森林</button>'}</div></div>`}
+
+
+/* ---------- 副本：像素小剧场（开场 + 揭晓） ---------- */
+const CAST={girl:{n:'小禾',img:'c_girl',x:46,hz:880},owl:{n:'猫头鹰老师',img:'c_owl_sw',x:58,hz:520},badger:{n:'獾',img:'c_badger_se',x:22,hz:300},squirrel:{n:'松鼠',img:'c_squirrel_se',x:9,hz:760},turtle:{n:'乌龟',img:'c_turtle_se',x:34,hz:240},narr:{n:'',hz:440}};
+const STORY=[
+  {bg:'day',cast:['girl'],who:'girl',t:'猫头鹰老师早！今天学什么？'},
+  {bg:'day',cast:['girl','owl'],who:'owl',t:'早呀，小禾。今天我们学写你自己的名字。'},
+  {bg:'day',cast:['girl','owl'],who:'girl',t:'太好了！写完我要拿回家给妈妈看。'},
+  {bg:'dusk',cast:[],sign:'告示：从明天起，女孩不用再来学堂了。',who:'narr',t:'傍晚，学堂门口贴出了一张新告示。'},
+  {bg:'dusk',cast:['girl','owl','badger'],sign:1,who:'badger',t:'上面说……从明天起，女孩不用来学堂了。'},
+  {bg:'dusk',cast:['girl','owl','badger'],sign:1,who:'girl',t:'为什么？我还没学会写自己的名字……'},
+  {bg:'dusk',cast:['girl','owl','badger'],sign:1,who:'owl',t:'硬要来的话，会有人来查。'},
+  {bg:'night',cast:['girl','owl','badger','squirrel','turtle'],sign:1,who:'squirrel',t:'那妈妈还能去市集吗？'},
+  {bg:'night',cast:['girl','owl','badger','squirrel','turtle'],sign:1,who:'turtle',t:'规定会一条一条变多。我们得一起想办法。'},
+  {bg:'night',cast:['girl'],sign:1,who:'narr',t:'这是森林里的故事。接下来的每一个选择，都由你来做。'}];
+function stageHTML(c){const cast=(c.cast||[]).map(k=>{const C=CAST[k];return `<img class="st-ch ${c.who===k?'talk':''} ${k==='girl'&&c.sad?'sad':''}" data-k="${k}" src="${A(C.img)}" style="left:${(c.pos&&c.pos[k])||C.x}%" alt="${C.n}">`}).join('');
+  return `<div class="st-stage bg-${c.bg} ${c.school||''}">
+    <i class="st-stars"></i><i class="st-moon"></i><i class="st-hills"></i><i class="st-trees"></i><i class="st-ground"></i>
+    <span class="st-school"><img src="${A('b_school')}" alt=""><i class="st-glow"></i></span>
+    ${c.sign?`<span class="st-sign ${c.sign===1?'':'new'}"><b>告示</b>${typeof c.sign==='string'?c.sign.replace('告示：',''):'女孩不用再来学堂了。'}</span>`:''}
+    ${cast}${c.extra||''}</div>`}
+let STO=null;
+function playStory(done){if(document.getElementById('story'))return;const el=document.createElement('div');el.id='story';el.setAttribute('role','dialog');el.setAttribute('aria-label','开场故事');document.body.append(el);
+  let i=-1,typing=null,full='',shown=0;
+  const fin=()=>{clearInterval(typing);el.classList.add('out');sfx('swish');setTimeout(()=>{el.remove();STO=null;done&&done()},reduce?0:700)};
+  const step=()=>{i++;if(i>=STORY.length)return fin();const c=STORY[i],C=CAST[c.who],prev=STORY[i-1];
+    const stage=el.querySelector('.st-stage');
+    const html=stageHTML(c);
+    if(!stage||prev.bg!==c.bg){el.innerHTML=`${html}<div class="st-box"><span class="st-pt"></span><div class="st-tx"><b class="st-n"></b><p></p></div><i class="st-more">▼</i></div><button class="st-skip">跳过 ›</button><div class="st-prog"></div>`;if(prev&&prev.bg!==c.bg)sfx('swish')}
+    else{const tmp=document.createElement('div');tmp.innerHTML=html;const ns=tmp.firstElementChild;
+      const keep=new Set((c.cast||[]));
+      [...stage.querySelectorAll('.st-ch')].forEach(o=>{if(!keep.has(o.dataset.k))o.remove()});
+      [...ns.querySelectorAll('.st-ch')].forEach(n=>{const o=stage.querySelector(`.st-ch[data-k="${n.dataset.k}"]`);if(o){o.className=n.className;o.style.left=n.style.left}else{n.classList.add('enter');stage.append(n)}});
+      if(c.sign&&!stage.querySelector('.st-sign')){const sg=ns.querySelector('.st-sign');stage.append(sg)}}
+    if(typeof c.sign==='string'){setTimeout(()=>{sfx('stamp');shake(.3)},350)}
+    const box=el.querySelector('.st-box');box.classList.toggle('narr',c.who==='narr');
+    el.querySelector('.st-pt').innerHTML=c.who==='narr'?'':`<img src="${A(C.img)}" class="px" alt="">`;
+    el.querySelector('.st-n').textContent=C.n;el.querySelector('.st-prog').innerHTML=STORY.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+    const p=el.querySelector('.st-tx p');full=c.t;shown=0;p.textContent='';box.classList.remove('done');window.BLIPHZ=C.hz;clearInterval(typing);
+    typing=setInterval(()=>{shown++;p.textContent=full.slice(0,shown);if(shown%2===1&&full[shown-1]!=='…')sfx('blip');if(shown>=full.length){clearInterval(typing);typing=null;box.classList.add('done')}},reduce?1:42)};
+  el.addEventListener('click',e=>{if(e.target.closest('.st-skip'))return fin();if(typing){clearInterval(typing);typing=null;el.querySelector('.st-tx p').textContent=full;el.querySelector('.st-box').classList.add('done');return}sfx('page');step()});
+  STO={key:e=>{if(e.key==='Escape')fin();else if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();el.click()}}};
+  step()}
+document.addEventListener('keydown',e=>{if(STO)STO.key(e)});
+if(qs.has('rvtest'))setTimeout(()=>{SET.mode='scen';newGame();S.lost=37;S.phase='reveal';U.rv=+qs.get('rvtest')||0;FX.mode='fly';render()},3000);
 
 /* ---------- 新手教程：① 动画短片 ② 第一局的高亮提示 ---------- */
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1676,13 +1813,13 @@ function bldInfo(id){
   if(id.startsWith('home')){const pi=+id.slice(4),q=S.P[pi],mine=pi===S.cur;
     return `<b>${pname(q)}的家</b><p>${S.mode==='scen'?(mine?'可以派居民回家：':'只有主人能派居民回家：')+'<br>· 家中手工：'+LOC.craft.d()+'<br>· 地下学堂：'+LOC.ug.d():'自由模式里，家只是休息的地方。'}</p><p class="bi-s">建好的卡会摆在家旁边。</p>`}
   const L=LOC[id],occ=S.occ[id]||[],free=L.slots-occ.length;let ban='';const w=RULE_LOCS.includes(id)?ruler(id):-1,tk=(S.tok[id]||[]).map(t=>`${pname(S.P[t.p])}的${FAC[S.P[t.p].fac].tn}`).join('、');
-  if(S.mode==='scen'){if(id==='school'&&dec(0))ban='女性不能进';if((id==='market'||id==='clinic')&&dec(2))ban='女性不能进';if(!ban&&dec(3))ban='女性要有人陪着才能去'}
+  if(S.mode==='scen'){if(riskZone(id))ban='女性也能去，但会被盯上：搜查 +2';if(dec(3))ban+=(ban?'<br>':'')+'女性没人陪着出门：搜查再 +1'}
   return `<b>${L.n}</b><p class="bi-get">${L.d()}</p>
     <p class="bi-s">位置 ${'<i class="bi-pip f"></i>'.repeat(occ.length)}${'<i class="bi-pip"></i>'.repeat(Math.max(0,free))} ${free>0?`还剩 ${free} 个`:'满了：可以花 1 信任借位'}</p>${RULE_LOCS.includes(id)?`<p class="bi-s">${w>=0?`主导：${pname(S.P[w])}（季末 +1 分）`:'现在没人主导'}${tk?`<br>这里有：${tk}`:''}${(S.tok[id]||[]).some(t=>t.k==='club')?'<br>别人进来要交猫头鹰 1 知识':''}</p>`:''}${ban?`<p class="bi-ban">${ban}</p>`:''}`}
 try{UIST.pmini=!!localStorage.getItem('ov_pmini')}catch(e){}
 let SCREEN='',LASTOV='',CUR=null;
 function curtain(on){if(reduce)return;if(!CUR){CUR=document.createElement('div');CUR.className='curtain';document.body.append(CUR)}CUR.getBoundingClientRect();CUR.classList.toggle('on',on)}
-function toGame(f){if(reduce||!$('.tscr2'))return f();curtain(true);sfx('swish');setTimeout(f,560)}
+function toGame(f){const go=()=>{if(SET.mode==='scen'&&!ONLINE())return playStory(()=>{f();curtain(false)});f()};if(reduce||!$('.tscr2'))return go();curtain(true);sfx('swish');setTimeout(go,560)}
 function screenHtml(night){if(!S){if(!SCENE_T.vine)SCENE_T.vine=makeVine();return renderSetup()}if(night)return renderReveal();if(S.phase==='play'||S.phase==='council')return renderGame();return renderEnd()}
 const NUMQ=[];
 function morphOpts(){return{getNodeKey:n=>n.id||null,
