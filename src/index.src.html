@@ -959,6 +959,31 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 .dl-team.hurt{filter:none;animation:dlHurt2 .5s steps(2) 1}
 @keyframes dlHurt2{0%,50%{filter:brightness(2.2) saturate(0);transform:translateX(-6px)}51%,100%{filter:none;transform:none}}
 #duel.solo .dl-mid{display:none}
+
+.lens{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:560px;margin:0 auto}
+.lenc{border:0;cursor:pointer;background:#fffaf0;border-radius:var(--r);padding:8px 6px;box-shadow:0 0 0 2px #3b2414,0 4px 0 #3b2414;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:#3b2414;transition:transform .2s var(--spring),background-color .2s}
+.lenc:hover{transform:translateY(-2px)}.lenc.on{background:#f2c14e;box-shadow:0 0 0 3px #3b2414,0 4px 0 #3b2414,0 0 0 7px rgba(242,193,78,.35)}
+.lenc b{font-weight:400;font-size:var(--fsl);line-height:1}.lenc span{font-size:var(--fsx)}.lenc small{font-size:10px;opacity:.75;line-height:1.35;text-align:center}
+.tch .lenc{color:#3b2414}
+
+.tmeter2.ev b{font-weight:400;color:#f3e3bf;font-size:var(--fsx)}.tevbar{display:block;width:90px;height:8px;background:#3b2414;border-radius:2px;overflow:hidden}.tevbar i{display:block;height:100%;width:0;background:#f2c14e;animation:tEv 4s var(--io) infinite;animation-delay:1.4s}
+@keyframes tEv{0%{width:0}30%{width:33%}45%{width:66%}60%,90%{width:100%}100%{width:0}}
+.tduel{position:absolute;inset:0;pointer-events:none}
+.tdu-t{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#4e4270;color:#fff1d6;padding:2px 10px;border-radius:3px;font-size:var(--fsx);animation:popIn .5s var(--spring) .6s both}
+.tdu-hp{position:absolute;top:38px;width:34%;height:8px;background:#2a1d14;box-shadow:0 0 0 2px #000;border-radius:2px;overflow:hidden}.tdu-hp.a{left:6%}.tdu-hp.b{right:6%}
+.tdu-hp i{display:block;height:100%;width:100%;background:#5ac04f}.tdu-hp.b i{background:#d0503a;margin-left:auto;animation:tHp 4.5s var(--io) infinite}
+@keyframes tHp{0%,50%{width:100%}60%{width:40%}75%,100%{width:0}}
+.tdu-d{position:absolute;top:66px;animation:tDie 4.5s steps(6) infinite}.tdu-d.a{left:calc(50% - 64px)}.tdu-d.b{left:calc(50% + 30px)}.tdu-d .die{width:28px;height:28px}
+@keyframes tDie{0%,20%{opacity:0}25%{opacity:1;transform:rotate(0)}35%{transform:rotate(180deg)}40%,100%{opacity:1;transform:none}}
+.tdu-vs{position:absolute;top:66px;left:50%;transform:translateX(-50%);font-family:Quest,serif;color:#f2c14e;text-shadow:0 2px 0 #000;font-size:var(--fs)}
+.tdu-st{position:absolute;top:104px;left:50%;transform:translateX(-50%) rotate(-6deg);color:#5ac04f;border:3px solid currentColor;padding:0 10px;font-size:var(--fs);opacity:0;animation:tSt 4.5s var(--io) infinite;background:rgba(0,0,0,.4)}
+@keyframes tSt{0%,72%{opacity:0;transform:translateX(-50%) rotate(-6deg) scale(1.8)}78%,96%{opacity:1;transform:translateX(-50%) rotate(-6deg) scale(1)}100%{opacity:0}}
+.tduA{animation:tLunge 4.5s var(--io) infinite}.tduB{animation:tHurt 4.5s steps(2) infinite}
+@keyframes tLunge{0%,52%{translate:0}56%{translate:40px}62%,100%{translate:0}}
+@keyframes tHurt{0%,56%{filter:none}58%{filter:brightness(2.2)}62%{filter:none}66%{filter:brightness(2.2)}70%,100%{filter:grayscale(.8) brightness(.7)}}
+.tdu-t{left:12px!important;transform:none!important}.lennote{margin:6px auto 0;max-width:560px;text-align:center}
+.fi-t{margin-bottom:0!important}.lenc{padding:10px 6px!important}
+.fi-top{flex-wrap:nowrap!important}.fi-top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.fi-lv,.fi-tag{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -990,7 +1015,12 @@ const ICON={f:'i_berry',w:'i_wood',k:'i_book',t:'i_trust',forest:'i_forest',sear
 const img=k=>`<img class="px" src="${ICON[k]?A(ICON[k]):spr(k)}" alt="">`;
 
 /* ---------- 规则 ---------- */
-const WIN=30,MAXSEASON=8;
+const LENS={light:{n:'轻',t:'10–15 分钟',win:18,max:3,ev:false,expose:false,s:'先到 18 分<br>简化玩法',d:'先到 18 分 · 最多 3 季 · 没有公共大事和揭发，最好上手'},
+  mid:{n:'中',t:'15–20 分钟',win:24,max:5,ev:true,expose:false,s:'先到 24 分<br>加公共大事',d:'先到 24 分 · 最多 5 季 · 加入公共大事'},
+  heavy:{n:'重',t:'20–45 分钟',win:30,max:8,ev:true,expose:true,s:'先到 30 分<br>全部玩法',d:'先到 30 分 · 最多 8 季 · 全部玩法，包括揭发'}};
+let WIN=30,MAXSEASON=8;
+function useLen(k){const L=LENS[k]||LENS.heavy;WIN=L.win;MAXSEASON=L.max}
+const LEN=()=>LENS[(S&&S.len)||'heavy'];
 const FAC={
   owl:{n:'猫头鹰',role:'教育者',home:'school',start:{f:2,w:1,k:2,t:0},R:['M','M','F','F'],tok:'club',tn:'读书会',
     how:'在有你居民的地点开读书会，开得越多分越高。别人走进有读书会的地点，要交你 1 知识（没有就交 1 果实）。'},
@@ -1044,7 +1074,7 @@ const EVENTS=[
 function evNeed(){const e=S.ev;return e?Object.keys(e.need).reduce((a,k)=>a+e.need[k],0):0}
 function evHave(){const e=S.ev;return e?Object.keys(e.need).reduce((a,k)=>a+Math.min(e.need[k],e.got[k]||0),0):0}
 function evLeft(k){const e=S.ev;return e?Math.max(0,(e.need[k]||0)-(e.got[k]||0)):0}
-function newEvent(){if(!S.edeck||!S.edeck.length)S.edeck=shuffle(EVENTS.map((e,i)=>i));const E=EVENTS[S.edeck.pop()],m=S.n<=2?.5:S.n===3?.75:1,need={};
+function newEvent(){if(!LEN().ev){S.ev=null;return}if(!S.edeck||!S.edeck.length)S.edeck=shuffle(EVENTS.map((e,i)=>i));const E=EVENTS[S.edeck.pop()],m=S.n<=2?.5:S.n===3?.75:1,need={};
   Object.keys(E.need).forEach(k=>need[k]=Math.max(1,Math.round(E.need[k]*m)));S.ev={...E,need,got:{},by:S.P.map(()=>0),done:false}}
 function canGive(p){return S.ev&&!S.ev.done&&Object.keys(S.ev.need).some(k=>evLeft(k)>0&&p.res[k]>0)}
 function give(k,n){const pi=S.cur,p=S.P[pi],e=S.ev;if(!e||e.done)return;n=Math.min(n,evLeft(k),p.res[k]);if(n<=0)return toast('这个已经够了，或你没有');
@@ -1159,7 +1189,7 @@ const fx=(p,k)=>p.tab.reduce((a,c)=>a+(c.fx[k]||0),0);
 const afford=(p,c)=>Object.keys(c).every(k=>p.res[k]>=c[k]);
 function costOf(p,c){const o={...c.cost};let n=p.tab.filter(t=>t.fx.disc===c.type).length+(S&&S.P&&c.type===FAC[p.fac].home?1:0);while(n-->0){const k=Object.keys(o).filter(k=>o[k]>0).sort((a,b)=>o[b]-o[a])[0];if(!k)break;o[k]--;if(!o[k])delete o[k]}return o}
 function scoreOf(p){return{...p.vs,total:p.vp}}
-const tokCost=(p)=>{const k=FAC[p.fac].tok,n=tokN(p);return n>=6?null:{[TOKR[k]]:TOKC[k][n]}};
+const tokCost=(p)=>{const k=FAC[p.fac].tok,n=tokN(p);if(n>=6)return null;return {[TOKR[k]]:TOKC[k][n]}};
 const tokN=p=>RULE_LOCS.reduce((a,l)=>a+(S.tok[l]||[]).filter(t=>t.p===S.P.indexOf(p)).length,0);
 function pres(l,pi){if(S.P[pi].fac==='turtle')return 0;return S.occ[l].filter(o=>o.p===pi).length+(S.tok[l]||[]).filter(t=>t.p===pi).length}
 function ruler(l){let best=0,who=-1,tie=false;S.P.forEach((q,i)=>{const v=pres(l,i);if(v>best){best=v;who=i;tie=false}else if(v&&v===best)tie=true});return tie?-1:who}
@@ -1206,6 +1236,8 @@ function newGame(){
     qdeck:shuffle(QUESTS.map((q,i)=>i)),quests:[],trade:null,law:[],duel:null,pdeck:shuffle(POLS.map((q,i)=>i)),pols:[],
     P:facs.map((f,i)=>({fac:f,name:ONLINE()?NET.lobby[i].name:'',res:{...FAC[f].start},R:FAC[f].R.map(g=>({g,at:null,sick:false,learned:false})),tab:[],vp:0,vs:{card:0,rule:0,fac:0},
       passed:false,ug:false,everUg:false,prom:[],done:[],rel:{},kept:0,broke:0,bot:solo&&f!==SET.me}))};
+  S.len=SET.len||'mid';useLen(S.len);
+  S.law=(LENS[S.len].law||[]).slice();if(S.len==='light'){S.P.forEach(p=>{if(p.fac==='owl')p.res.k+=1;if(p.fac==='badger')p.res.t+=1});const b=S.P.find(p=>p.fac==='badger');if(b){b.prom=[RULE_LOCS[Math.floor(Math.random()*RULE_LOCS.length)]];b.done=[false]}}
   S.human=solo?facs.indexOf(SET.me):null;
   RULE_LOCS.forEach(l=>S.tok[l]=[]);
   startSeason();
@@ -1306,7 +1338,7 @@ function aid(to,k){const pi=S.cur,p=S.P[pi];to=+to;if(p.fac!=='turtle'||to===pi|
   p.res[k]--;S.P[to].res[k]++;if(pol('aidTrust')){p.res.t++;S.P[to].res.t++}const r0=relOf(p,to),r1=Math.min(3,r0+1);p.rel[to]=r1;const v=r0>=3?1:[0,1,2,3][r1];gain(pi,v,'fac');
   FXQ.push(()=>sfx('coin'));note(`${pname(p)}送了${pname(S.P[to])} 1 ${RN[k]}（+${v} 分）`);next()}
 /* 揭发目标：某地点的某人的东西（读书会/摊位）或居民 */
-function exposable(pi,l){const out=[];S.tok[l]&&S.tok[l].forEach((t,i)=>{if(t.p!==pi&&!fx(S.P[t.p],'guard')&&!(t.k==='club'&&pol('clubShield')))out.push({l,p:t.p,kind:'tok',i,k:t.k})});
+function exposable(pi,l){const out=[];if(!LEN().expose)return out;S.tok[l]&&S.tok[l].forEach((t,i)=>{if(t.p!==pi&&!fx(S.P[t.p],'guard')&&!(t.k==='club'&&pol('clubShield')))out.push({l,p:t.p,kind:'tok',i,k:t.k})});
   S.occ[l].forEach((o,i)=>{if(o.p!==pi&&!o.esc&&!fx(S.P[o.p],'guard'))out.push({l,p:o.p,kind:'res',ri:o.ri})});return out}
 function doExpose(pi,tg){const q=S.P[tg.p];
   if(tg.kind==='tok'){const i=S.tok[tg.l].findIndex(t=>t.p===tg.p&&t.k===tg.k);if(i<0)return false;S.tok[tg.l].splice(i,1)}
@@ -1684,7 +1716,7 @@ function onClientData(d){
   else if(d.t==='lobby'){NET.lobby=d.lobby;SET.mode=d.mode;if(!S)render()}
   else if(d.t==='full'){toast(d.why);leaveRoom()}
   else if(d.t==='toast')toast(d.m);
-  else if(d.t==='state'){const prevSeason=S?S.season:-9;S=d.S;if(S.season!==prevSeason&&S.phase==='play')setLook();if(S.phase==='reveal')FX.mode='fly';render()}
+  else if(d.t==='state'){const prevSeason=S?S.season:-9;S=d.S;useLen(S.len);if(S.season!==prevSeason&&S.phase==='play')setLook();if(S.phase==='reveal')FX.mode='fly';render()}
   else if(d.t==='fx')d.l.forEach(([n,a])=>{try{FXF[n](...a)}catch(e){}})}
 function leaveRoom(){try{NET.peer&&NET.peer.destroy()}catch(e){}Object.assign(NET,{mode:'local',seat:0,peer:null,conns:[],host:null,code:'',lobby:[]});}
 function onlinePanel(){
@@ -1696,7 +1728,7 @@ function onlinePanel(){
     <p class="s">每个人用自己的手机或电脑打开同一个网址。秘密目标和偷偷交出的资源都只有自己看得到。</p>`}
   const list=NET.lobby.map((p,i)=>`<div class="lp">${chImg(['owl','squirrel','badger','turtle'][i])}<span>${p.name.replace(/[<>"&']/g,'')}${i===0?' · 房主':''}${i===NET.seat?' · 你':''}${p.on?'':' · 离线'}</span></div>`).join('');
   return `<div class="lbl2">房间码</div><div class="rcode">${NET.code}</div>
-    ${NET.mode==='host'?'<div class="opts"><button class="opt" data-a="copy">复制邀请链接</button></div>':''}
+    ${NET.mode==='host'?'<div class="opts"><button class="opt" data-a="copy">复制邀请链接</button></div>'+lenPick():''}
     <div class="lobby">${list}</div>
     ${NET.mode==='host'?`<p class="s">${NET.lobby.length} 人已加入。人到齐了就点下面的“开始游戏”。</p>`:`<p class="s">等房主开始。玩的是：${SET.mode==='scen'?'谁想去学校？':'普通'}</p>`}
     <div class="opts"><button class="opt" data-a="leave">离开房间</button></div>`}
@@ -1714,8 +1746,8 @@ let TBL=null;
 function tblConns(T){return T.names.map(n=>{const st=CLS.students.find(x=>x.name===n);return st&&st.on?st.conn:null})}
 function tblSend(T,c){if(!T.S)return;const m={t:'state',S:JSON.parse(JSON.stringify(T.S))};(c?[c]:tblConns(T)).forEach(x=>clsSend(x,m))}
 function withTable(T,fn){const sv={S,lobby:NET.lobby,conns:NET.conns,mode:NET.mode,seat:NET.seat,n:SET.n,md:SET.mode};
-  TBL=T;S=T.S;NET.lobby=T.names.map(n=>{const st=CLS.students.find(x=>x.name===n);return{name:n,on:!!(st&&st.on)}});NET.conns=tblConns(T).filter(Boolean);NET.mode='host';NET.seat=-1;
-  try{fn()}catch(e){console.error(e)}finally{T.S=S;TBL=null;tblSend(T);S=sv.S;NET.lobby=sv.lobby;NET.conns=sv.conns;NET.mode=sv.mode;NET.seat=sv.seat;SET.n=sv.n;SET.mode=sv.md;FXQ.length=0}
+  TBL=T;S=T.S;if(S)useLen(S.len);NET.lobby=T.names.map(n=>{const st=CLS.students.find(x=>x.name===n);return{name:n,on:!!(st&&st.on)}});NET.conns=tblConns(T).filter(Boolean);NET.mode='host';NET.seat=-1;
+  try{fn()}catch(e){console.error(e)}finally{T.S=S;TBL=null;tblSend(T);S=sv.S;NET.lobby=sv.lobby;NET.conns=sv.conns;NET.mode=sv.mode;NET.seat=sv.seat;SET.n=sv.n;SET.mode=sv.md;FXQ.length=0;useLen(SET.len)}
   if(CLS.role==='teacher')render()}
 function onTeachData(c,d){
   if(d.t==='cjoin'){const nm=String(d.name||'').slice(0,10)||'学生';let st=CLS.students.find(x=>x.name===nm);
@@ -1729,9 +1761,9 @@ function clsAssign(){const on=CLS.students.filter(x=>x.on);if(on.length<2)return
   const n=on.length,k=Math.max(1,Math.ceil(n/CLS.size));const sh=on.slice();for(let i=sh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sh[i],sh[j]]=[sh[j],sh[i]]}
   const groups=Array.from({length:k},()=>[]);sh.forEach((st,i)=>groups[i%k].push(st));
   if(groups.length>1&&groups[groups.length-1].length<2){const last=groups.pop();last.forEach((st,i)=>groups[i%groups.length].push(st))}
-  CLS.mode=SET.mode;CLS.tables=groups.map((g,i)=>({id:i,names:g.map(x=>x.name),S:null}));
+  CLS.mode=SET.mode;CLS.len=SET.len;CLS.tables=groups.map((g,i)=>({id:i,names:g.map(x=>x.name),S:null}));
   CLS.tables.forEach(T=>{T.names.forEach((nm,j)=>{const st=CLS.students.find(x=>x.name===nm);st.tid=T.id;clsSend(st.conn,{t:'assign',tid:T.id,seat:j,names:T.names,mode:CLS.mode})});
-    withTable(T,()=>{SET.n=T.names.length;SET.mode=CLS.mode;newGame()})});
+    withTable(T,()=>{SET.n=T.names.length;SET.mode=CLS.mode;SET.len=CLS.len||SET.len;newGame()})});
   CLS.phase='play';CLS.paused=false;sfx('season');render()}
 function clsHosts(m){CLS.tables.forEach(T=>{const st=CLS.students.find(x=>x.name===T.names[0]);if(st)clsSend(st.conn,m)})}
 function clsPause(){CLS.paused=!CLS.paused;CLS.tables.forEach(T=>T.S&&withTable(T,()=>{S.paused=CLS.paused}));sfx(CLS.paused?'stamp':'sel');render()}
@@ -1761,7 +1793,7 @@ function renderTeacher(){const on=CLS.students.filter(x=>x.on),link=location.ori
   if(CLS.phase==='lobby'){const m=MODES.find(x=>x.id===SET.mode)||MODES[0];
     body=`<div class="tch-lobby"><div class="tch-box"><b>学生名单</b><div class="tch-st">${CLS.students.map(x=>`<span class="${x.on?'':'off'}">${esc(x.name)}</span>`).join('')||'<small>还没有学生加入。把教室码 '+CLS.code+' 写在黑板上，或分享链接。</small>'}</div></div>
       <div class="tch-box"><b>玩什么</b><div class="opts">${MODES.filter(x=>!x.lock).map(x=>`<button class="opt ${SET.mode===x.id?'on':''}" data-a="mode" data-v="${x.id}">${x.zh}</button>`).join('')}</div>
-      <b>每桌几人</b><div class="opts">${[3,4].map(n=>`<button class="opt ${CLS.size===n?'on':''}" data-a="tsize" data-v="${n}">${n} 人</button>`).join('')}</div>
+      ${lenPick()}<b>每桌几人</b><div class="opts">${[3,4].map(n=>`<button class="opt ${CLS.size===n?'on':''}" data-a="tsize" data-v="${n}">${n} 人</button>`).join('')}</div>
       <p class="s">${on.length>=2?`会分成 ${Math.max(1,Math.ceil(on.length/CLS.size))} 桌。`:'至少要 2 位学生。'}</p>
       <button class="start" data-a="tgo" ${on.length>=2?'':'disabled'}><span>分桌并开始</span></button></div></div>`}
   else if(CLS.phase==='disc')body=discHtml();
@@ -1813,6 +1845,7 @@ function renderSetup(){if(UPD&&!$('#fix'))setTimeout(playFix,300);
       ${tab==='class'?classPanel():tab==='online'?onlinePanel():`${tab==='solo'?`<div class="lbl2">你想当谁？</div>
       <div class="opts facs">${['owl','squirrel','badger','turtle'].map(f=>`<button class="opt fo ${SET.me===f?'on':''}" data-a="me" data-v="${f}">${chImg(f)}<b>${FAC[f].n}</b><small>${FAC[f].role}</small></button>`).join('')}</div>
       ${facIntro(SET.me)}
+      ${lenPick()}
       <div class="lbl2">几个电脑对手？</div>
       <div class="opts">${[2,3].map(n=>`<button class="opt ${SET.n===n+1?'on':''}" data-a="n" data-v="${n+1}">${n} 个</button>`).join('')}</div>`:`<div class="lbl2">几个人玩？（同一台设备轮流）</div>
       <div class="opts">${[3,4].map(n=>`<button class="opt ${SET.n===n?'on':''}" data-a="n" data-v="${n}">${n} 人</button>`).join('')}</div>`}
@@ -1855,7 +1888,9 @@ const INTRO={
   turtle:{lv:3,lvn:'较难',tag:'靠人缘',t:'不抢地盘，靠帮别人、做任务拿分。',s:[['','去有人的地方'],['','送他资源帮忙'],['vp','越帮分越多']]}};
 function facIntro(f){const I=INTRO[f];if(!I)return '';const ic=k=>!k?'':k==='club'?`<img class="px" src="${A('k_club')}" alt="">`:k==='stall'?`<img class="px" src="${A('k_stall')}" alt="">`:k==='promise'?`<img class="px" src="${A('k_promise')}" alt="">`:k==='vp'?'<b class="fi-vp">分</b>':img(k);
   return `<div class="fintro" style="--c:${FCOL[f]}" id="fi-${f}"><div class="fi-top"><b>${FAC[f].n} · ${FAC[f].role}</b><span class="fi-lv" title="难度">${[1,2,3].map(n=>`<i class="${n<=I.lv?'on':''}"></i>`).join('')}<small>${I.lvn}</small></span><span class="fi-tag">${I.tag}</span></div>
-    <p class="fi-t">${I.t}</p><div class="fi-s">${I.s.map(([k,t],i)=>`${i?'<em>›</em>':''}<span>${ic(k)}${t}</span>`).join('')}</div></div>`}
+    <p class="fi-t">${I.t}</p></div>`}
+function lenPick(){const cur=SET.len||'mid';return `<div class="lbl2">玩多久？</div><div class="lens" title="">${Object.entries(LENS).map(([k,L])=>`<button class="lenc ${cur===k?'on':''}" data-a="len" data-v="${k}"><b>${L.n}</b><span>${L.t}</span></button>`).join('')}</div>`}
+const lenNote=()=>`<p class="s lennote">${(LENS[SET.len||'mid']||LENS.mid).d}</p>`;
 const SCENE_T={};
 function drawTitleScene(){
   let c=$('#tscene');if(!c){c=document.createElement('canvas');c.id='tscene';c.className='px';document.body.prepend(c)}c.style.display='';
@@ -1886,7 +1921,7 @@ function cardHtml(c,i,p,mt=true){const t=TYPE[c.type],cc=costOf(p,c),ok=afford(p
   return `<button class="card k-${c.kind}" style="--c:${t.c}" data-a="build" data-v="${i}" ${ok&&mt?'':'disabled'}><span class="bar"><span>${t.n.replace('类','')}·${KIND[c.kind].n}</span><span>${c.vp?c.vp+' 分':''}</span></span><span class="bd"><span>${c.name}</span><span class="costl">${costHtml(cc)}${aff?'<em class="disc">地盘 便宜1</em>':''}</span><small>${fxText(c)}</small></span></button>`}
 function scoreBoard(p,pi){const F=FAC[p.fac],rk=S.P.map((q,i)=>[q,i]).sort((a,b)=>b[0].vp-a[0].vp);
   return `<div class="sb">
-  <div class="sb-goal"><b>目标</b><p>谁先拿到 <em>${WIN} 分</em>，谁立刻赢。<br><small>第 ${MAXSEASON} 季结束还没人到，就比分数。</small></p></div>
+  <div class="sb-goal"><b>目标 · ${LEN().n}局</b><p>谁先拿到 <em>${WIN} 分</em>，谁立刻赢。<br><small>第 ${MAXSEASON} 季结束还没人到，就比分数。</small></p></div>
   <div class="hscore"><b class="hs-h">怎么拿分</b>${[pi,...S.P.map((q,i)=>i).filter(i=>i!==pi)].filter((i,k,a)=>a.findIndex(j=>S.P[j].fac===S.P[i].fac)===k).map(i=>{const q=S.P[i];return `<div class="hs ${i===pi?'me':''}" style="--c:${FCOL[q.fac]}"><div class="hs-who">${chImg(q.fac)}<b>${i===pi?'你 · ':''}${FAC[q.fac].n}</b>${i===pi?'':`<small>${pname(q)}</small>`}</div>${[...SCORE[q.fac],SCORE_EV].map(([a,v,d])=>`<div class="hs-r"><em>${v}</em><span><b>${a}</b><small>${d}</small></span></div>`).join('')}</div>`}).join('')}</div>
   <div class="howme" style="--c:${FCOL[p.fac]}"><div class="hm-h">${chImg(p.fac)}<div><b>一步步来 · ${F.n}</b><small>${STEPS[p.fac].t}</small></div></div>
     <ol>${STEPS[p.fac].s.map(([a,b])=>`<li><b>${a}</b><span>${rx(b)}</span></li>`).join('')}</ol>
@@ -2162,7 +2197,7 @@ function playDuel(D){DUELPLAY=D.id;const P=POLS[D.pol];const el=document.createE
 
 /* ---------- 新手教程：① 动画短片 ② 第一局的高亮提示 ---------- */
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const TUTN=5;
+const TUTN=6;
 /* 教程用的迷你地图：把真实地图（地面 + 建筑 + 四个家）合成一张图，镜头在上面移动 */
 let TUTMAP='',TUTMAPP=null;
 function tutMap(){
@@ -2179,7 +2214,7 @@ function tutMap(){
   return TUTMAP}
 const TP=(r,c)=>iso(r,c);
 function tutCam(i,W,H){const fit=W/(MW-180);
-  const f=[[MW/2,560,fit],[700,330,.62],[1030,400,.66],[686,505,.85],[MW/2,560,fit]][i];return f}
+  const f=[[MW/2,560,fit],[700,330,.62],[1030,400,.66],[686,505,.85],[686,505,.85],[MW/2,560,fit]][i];return f}
 function tutStage(i){
   const W=Math.min(520,innerWidth-32)-40,H=200,[fx,fy,z]=tutCam(i,W,H),src=tutMap();
   const ic=k=>img(k),ch=(f,x,y,cls='',sc=1,d='se',ex='')=>`<span class="ta ${cls}" style="left:${x}px;top:${y}px;--s:${sc};${ex}">${chImg(f,d)}</span>`;
@@ -2191,8 +2226,10 @@ function tutStage(i){
       <span class="ta tcard2" style="left:780px;top:260px"><b>读书会</b><small>猫头鹰的玩法</small><small>开一个 +1 分</small></span>
       <img class="ta tstr" src="${A('i_book')}" style="left:${h.x-70}px;top:${h.y-40}px" alt=""><span class="ta tpop2 late" style="left:${h.x-40}px;top:${h.y-150}px">+1 分</span>`}
   if(i===3){const f=iso(4,4);act=[['owl',f.x-150,f.y-30,'se',f.x-150],['squirrel',f.x+90,f.y-30,'sw',f.x+90],['badger',f.x-30,f.y-110,'se',f.x-30]].map(([fc,x,y,d],k)=>ch(fc,x,y,'',1,d)+`<span class="ta tgive2" style="left:${x+16}px;top:${y-10}px;--dx:${f.x-x-32}px;--dy:${f.y-y-10}px;--k:${k}">${ic(['f','w','k'][k])}</span>`).join('')+`<span class="ta tflare" style="left:${f.x-60}px;top:${f.y-80}px"></span>`;
-    hud=`<span class="tmeter2">${img('forest')}<span class="tmeter"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>`}
-  if(i===4)hud=`<div class="s4 tbars">${[['阵营',4,'#8a5bb5'],['主导',2,'#c9961d'],['建卡',2,'#3f6fc0'],['30 分',5,'#8a3a22']].map(([n,v,c],k)=>`<span class="tbar" style="--k:${k};--v:${v};--c:${c}"><i></i><small>${n}</small></span>`).join('')}</div>`;
+    hud=`<span class="tmeter2 ev"><b>公共大事</b><span class="tevbar"><i></i></span></span>`}
+  if(i===4){const f=iso(4,4);act=[['owl',f.x-190,f.y-40,'se'],['squirrel',f.x-140,f.y+10,'se'],['badger',f.x+120,f.y-40,'sw']].map(([fc,x,y,d],k)=>ch(fc,x,y,k<2?'tduA':'tduB',1,d)).join('');
+    hud=`<div class="tduel"><span class="tdu-t">⚔ 政策对决</span><span class="tdu-hp a"><i></i></span><span class="tdu-hp b"><i></i></span><span class="tdu-d a">${dieHtml(5)}</span><span class="tdu-vs">VS</span><span class="tdu-d b">${dieHtml(2)}</span><span class="tdu-st">通过！</span></div>`}
+  if(i===5)hud=`<div class="s4 tbars">${[['阵营',4,'#8a5bb5'],['主导',2,'#c9961d'],['建卡',2,'#3f6fc0'],['对决',2,'#4e4270'],[WIN+' 分',5,'#8a3a22']].map(([n,v,c],k)=>`<span class="tbar" style="--k:${k};--v:${v};--c:${c}"><i></i><small>${n}</small></span>`).join('')}</div>`;
   return `<div class="tcam" style="transform:translate(${W/2}px,${H/2}px) scale(${z}) translate(${-fx}px,${-fy}px)">${src?`<img class="tmapimg" src="${src}" alt="">`:'<div class="tmapload"></div>'}<div class="tacts" id="tact${i}">${act}</div></div><div class="thud" id="thud${i}">${hud}</div>`}
 /* 每一页的音效，和动画对上时间 */
 let TUTSND=[];
@@ -2202,14 +2239,16 @@ function tutSound(i){TUTSND.forEach(clearTimeout);TUTSND=[];const at=(ms,n)=>TUT
   if(i===1){at(1500,'sel');at(1900,'step');at(2900,'tick');at(3300,'coin')}
   if(i===2){at(1300,'coin');at(1600,'coin');at(2400,'card');at(3300,'chime')}
   if(i===3){at(900,'fire');at(1500,'coin');at(2000,'coin');at(2500,'coin');at(3300,'good')}
-  if(i===4){[0,1,2,3].forEach(k=>at(1000+k*250,'tick'));at(2200,'win')}}
+  if(i===4){at(900,'stamp');[0,1,2,3,4].forEach(k=>at(1500+k*90,'tick'));at(2200,'swish');at(2500,'stamp');at(3300,'win')}
+  if(i===5){[0,1,2,3,4].forEach(k=>at(1000+k*250,'tick'));at(2400,'win')}}
 const TUTTXT=[
-  ['欢迎来到森林','你和朋友各带一个小社群，住在同一片森林里。每个社群的赢法都不一样，谁先拿到 30 分谁就赢。'],
-  ['派居民去干活','轮到你时，先点一位居民，再点地图上发亮的地方。居民会走过去，帮你拿回资源。'],
-  ['你自己的玩法','猫头鹰开读书会，松鼠盖摊位，獾完成公开承诺，乌龟到处帮忙和揭发。看「我的」面板，就知道你怎么得分。'],
-  ['抢地盘','每季结束，在一个地点人最多的人「主导」它，+1 分。也可以去篝火广场和人交易，或花信任揭发对手。'],
-  ['怎么赢','先到 30 分立刻赢。分数来自三个地方：你的阵营玩法、主导地点、建卡。盯紧领先的人！']];
-function tutHtml(){const i=UIST.tut;if(i==null)return '';const [h,p]=TUTTXT[i];
+  ['欢迎来到森林','你和朋友各带一个小社群，住在同一片森林里。每个社群的赢法都不一样，先拿到目标分数的人就赢。'],
+  ['派居民去干活','轮到你时，先点一位居民，再点地图上发亮的地方。居民会走过去，帮你拿回资源。每位居民一季只能出门一次。'],
+  ['你自己的玩法','猫头鹰开读书会，松鼠盖摊位，獾完成公开承诺，乌龟到处帮忙。看「我的」面板，就知道你怎么得分。'],
+  ['抢地盘 · 公共大事','每季结束，一个地点人最多的人「主导」它，+1 分。中、重局每季还有一件公共大事，大家一起出资源，出最多的人 +2 分。'],
+  ['政策对决','轮到你时可以提出一项政策。大家偷偷选支持或反对，有人反对就掷骰子对决。通过了：你 +2 分，规则跟着改变。'],
+  ['怎么赢','分数来自：阵营玩法、主导地点、建卡、政策对决，还有公共大事。盯紧领先的人，用政策拉他下马！']];
+function tutHtml(){const i=UIST.tut;if(i==null)return '';let [h,p]=TUTTXT[i];if(i===0)p=p.replace('目标分数',`${WIN} 分`);
   if(UIST.tutSnd!==i){UIST.tutSnd=i;setTimeout(()=>tutSound(i),0)}
   return `<div class="ov tut" id="ov-tut"><div class="ovc pan tutc" id="tutc">${i<TUTN-1?'<button class="tskip" data-a="tutx">跳过教程</button>':''}
     <div class="tutstage">${tutStage(i)}</div>
@@ -2263,7 +2302,7 @@ function bldInfo(id){
   if(S.mode==='scen'){if(riskZone(id))ban='女性也能去，但会被盯上：搜查 +2';if(dec(3))ban+=(ban?'<br>':'')+'女性没人陪着出门：搜查再 +1'}
   return `<b>${L.n}</b><p class="bi-get">${L.d()}</p>
     <p class="bi-s">位置 ${'<i class="bi-pip f"></i>'.repeat(occ.length)}${'<i class="bi-pip"></i>'.repeat(Math.max(0,free))} ${free>0?`还剩 ${free} 个`:'满了：可以花 1 信任借位'}</p>${RULE_LOCS.includes(id)?`<p class="bi-s">${w>=0?`主导：${pname(S.P[w])}（季末 +1 分）`:'现在没人主导'}${tk?`<br>这里有：${tk}`:''}${(S.tok[id]||[]).some(t=>t.k==='club')?'<br>别人进来要交猫头鹰 1 知识':''}</p>`:''}${ban?`<p class="bi-ban">${ban}</p>`:''}`}
-try{UIST.pmini=!!localStorage.getItem('ov_pmini')}catch(e){}
+try{UIST.pmini=!!localStorage.getItem('ov_pmini');SET.len=localStorage.getItem('ov_len')||'mid'}catch(e){}
 let SCREEN='',LASTOV='',CUR=null;
 function curtain(on){if(reduce)return;if(!CUR){CUR=document.createElement('div');CUR.className='curtain';document.body.append(CUR)}CUR.getBoundingClientRect();CUR.classList.toggle('on',on)}
 function toGame(f){const go=()=>{if(SET.mode==='scen'&&!ONLINE())return playStory(()=>{f();curtain(false)});f()};if(reduce||!$('.tscr2'))return go();curtain(true);sfx('swish');setTimeout(go,560)}
@@ -2322,6 +2361,7 @@ function doIntent(seat,i){if(!S)return;if(S.paused)return toast('老师暂停了
   else if(i.a==='reveal'){S.phase='reveal';U.rv=0;FX.mode='fly';render()}
 }
 const ACT={
+  len:v=>{SET.len=v;try{localStorage.setItem('ov_len',v)}catch(e){}sfx('sel');render()},
   topen:()=>teachOpen(),sjoin:()=>studentJoin(),tgo:()=>clsAssign(),tpause:()=>clsPause(),tend:()=>clsEnd(),
   tbig:()=>{CLS.big=!CLS.big;render()},tdisc:()=>{CLS.phase=CLS.phase==='disc'?'play':'disc';render()},tsize:v=>{CLS.size=+v;render()},
   tcopy:()=>{const l=location.origin+location.pathname+'?class='+CLS.code;try{navigator.clipboard.writeText(l);toast('学生加入链接已复制')}catch(e){toast(l)}},
