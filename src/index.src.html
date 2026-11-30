@@ -986,6 +986,38 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 .fi-top{flex-wrap:nowrap!important}.fi-top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.fi-lv,.fi-tag{flex:none;white-space:nowrap}
 .polc.big{padding-top:10px!important}.polc.big .stamp{position:static!important;display:inline-block;align-self:flex-start;transform:rotate(-2deg)!important;margin:0 0 4px;font-size:var(--fsx);padding:2px 10px;animation:none!important;width:auto!important}
 .polc.big>b{font-size:var(--fsl)!important;line-height:1.2}
+
+/* 胜利典礼 */
+.cer{position:relative;width:min(96vw,760px);height:min(92%,640px);border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--wc) 55%,#1a1226),#0c0914 72%);box-shadow:0 0 0 4px #1e110a,0 0 0 7px #c9a86a,0 24px 70px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 16px 18px;box-sizing:border-box;color:#fff3dc;animation:cerIn .7s var(--spring) both}
+@keyframes cerIn{from{transform:scale(.6);opacity:0}}
+.cer-rays{position:absolute;left:50%;top:38%;width:160%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(255,230,160,.13) 0 10deg,transparent 10deg 20deg);animation:rays 18s linear infinite;pointer-events:none;mask:radial-gradient(circle,#000 20%,transparent 60%)}
+@keyframes rays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cer-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cer-conf i{position:absolute;top:-12px;left:var(--x);width:7px;height:11px;background:var(--c);animation:conf var(--d) linear var(--s) 2 both;transform:rotate(var(--r))}
+.cer.done .cer-conf i{animation-iteration-count:infinite;animation-duration:calc(var(--d)*1.8)}
+@keyframes conf{0%{transform:translate(0,0) rotate(var(--r))}100%{transform:translate(30px,720px) rotate(calc(var(--r) + 720deg))}}
+.cer-top{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2}
+.cer-k{font-size:var(--fss);letter-spacing:.3em;color:#f2c14e;animation:fadeUp .6s var(--out) .3s both}
+.cer-name{font-weight:400;font-size:calc(var(--fsl)*1.6);line-height:1.1;text-shadow:0 4px 0 #000,0 0 30px var(--wc);animation:stampIn .6s var(--spring) .5s both}
+.cer-title{font-family:Brush,serif;font-size:calc(var(--fsl)*1.1);color:#ffe6a8;text-shadow:0 3px 0 #000;animation:fadeUp .6s var(--out) 1s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
+.cer-pod{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,18px);width:100%}
+.pod{display:flex;flex-direction:column;align-items:center;width:clamp(70px,20vw,140px);animation:podUp .7s var(--spring) both;animation-delay:calc(1.2s + var(--k)*.25s)}
+@keyframes podUp{from{opacity:0;transform:translateY(60px)}}
+.pod-ch{line-height:0}.pod-ch .ch{width:clamp(54px,12vw,88px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 5px 0 rgba(0,0,0,.4))}
+.pod.r0 .pod-ch .ch{width:clamp(80px,17vw,128px);animation:dlJump .55s ease-in-out infinite alternate 2s}
+.crown{font-size:clamp(26px,5vw,40px);margin-bottom:-8px;animation:crownIn .7s var(--spring) 2.1s both;filter:drop-shadow(0 3px 0 #000)}
+@keyframes crownIn{from{opacity:0;transform:translateY(-80px) rotate(-20deg) scale(1.6)}}
+.pod-b{width:100%;overflow:hidden;height:var(--h);background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 60%,#000));box-shadow:inset 0 4px 0 rgba(255,255,255,.25),0 0 0 3px #1e110a;border-radius:4px 4px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:4px;box-sizing:border-box}
+.pod.r0 .pod-b{height:calc(var(--h) + 20px)}
+.pod-b em{font-style:normal;font-family:Quest,serif;font-size:var(--fsx);opacity:.8}.pod-b b{font-weight:400;font-size:var(--fsl);line-height:1;text-shadow:0 2px 0 #000}
+.pod-b small{font-size:10px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:94%}
+.cer-aw{position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;animation:fadeUp .6s var(--out) 2.6s both}
+.aw{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,230,160,.4);padding:3px 10px 3px 4px;border-radius:999px;font-size:var(--fsx)}
+.aw .ch{width:22px;height:22px}.aw b{font-weight:400;color:#f2c14e}.aw small{opacity:.8}
+.cer-btns{position:relative;z-index:2;display:flex;gap:10px;animation:fadeUp .6s var(--out) 3s both}
+.cer .btn.ghost{background:rgba(243,227,191,.08)!important;color:#f3e3bf!important;box-shadow:0 0 0 2px #c9a86a,0 4px 0 #000!important}
+@media (prefers-reduced-motion:reduce){.cer *,.cer{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1125,7 +1157,7 @@ function duelCheck(){const D=S.duel;if(!D||D.phase!=='pick'||D.commit.some(c=>c=
   D.rounds=rounds;D.win=hp[0]>0&&hp[1]<=0?1:hp[1]>0&&hp[0]<=0?-1:(hp[0]>=hp[1]?1:-1);D.phase='fight'}
 function duelEnd(){const D=S.duel;if(!D||D.phase!=='fight')return;const P=POLS[D.pol],win=D.win===1?D.A:D.B;
   if(D.win===1){S.law=(S.law||[]).concat(P.id);note(`政策「${P.n}」通过了`)}else note(`政策「${P.n}」被否决了`);
-  if(D.win===1)gain(D.by,2,'card');else D.B.forEach(i=>gain(i,1,'card'));
+  S.dw=S.dw||S.P.map(()=>0);if(D.win===1){gain(D.by,2,'card');S.dw[D.by]++}else D.B.forEach(i=>{gain(i,1,'card');S.dw[i]++});
   S.stat.duels=(S.stat.duels||0)+1;S.duel=null;S.ov=null;
   if(S.pdeck&&S.pdeck.length)S.pols.push(S.pdeck.pop());next()}
 const QUESTS=[
@@ -2061,7 +2093,24 @@ function pickHtml(){const k=U.pick;if(!k||!S||S.phase!=='play'||!myTurn()||S.ov)
     <div class="fbox"><b>揭发</b><small>花 2 信任（你有 ${p.res.t}）：拿掉对方一个读书会/摊位，或把一位居民请回家。</small>
       ${ts.length?`<div class="picks col">${ts.map((t,i)=>`<button class="btn ghost" data-a="fexp" data-v="${i}" ${p.res.t>=2?'':'disabled'}>${LOC[t.l].n}：${who(t)}</button>`).join('')}</div>`:'<small>现在没有能揭发的。</small>'}</div></div>`}
   return `<div class="ov" id="ov-pick-${k}"><div class="ovc pan pickc">${body}<div class="pact">${close}</div></div></div>`}
+const TITLES={owl:'森林大学者',squirrel:'森林首富',badger:'一言九鼎',turtle:'森林万人迷'};
+function ceremony(){const ranks=S.P.map((p,i)=>({p,i})).sort((a,b)=>b.p.vp-a.p.vp),w=ranks[0],W=w.p,me=S.human;
+  const order=[ranks[1],ranks[0],ranks[2],ranks[3]].filter(Boolean),hts={0:110,1:80,2:64,3:50};
+  const best=(f,n)=>{let bi=-1,bv=0;S.P.forEach((p,i)=>{const v=f(p,i);if(v>bv){bv=v;bi=i}});return bi>=0?`<span class="aw" style="--c:${FCOL[S.P[bi].fac]}">${chImg(S.P[bi].fac)}<b>${n}</b><small>${pname(S.P[bi])}</small></span>`:''};
+  const aw=[best(p=>p.vs.rule||0,'地盘王'),best((p,i)=>(S.dw||[])[i]||0,'对决王'),best(p=>p.vs.fac||0,'本色演出')].join('');
+  const mm=ONLINE()?NET.seat:me,youWin=mm!=null&&mm>=0&&w.i===mm,youLose=mm!=null&&mm>=0&&w.i!==mm;
+  const conf=Array.from({length:42},(_,k)=>`<i style="--x:${(k*37)%100}%;--d:${2.4+(k%5)*.35}s;--s:${(k%9)*.12}s;--r:${(k*53)%360}deg;--c:${['#f2c14e','#e2533a','#5ac04f','#3f6fc0','#c46bd6','#fff1d6'][k%6]}"></i>`).join('');
+  return `<div class="cer ${U.cerDone?'done':''}" style="--wc:${FCOL[W.fac]}">
+    <div class="cer-rays"></div><div class="cer-conf">${conf}</div>
+    <div class="cer-top"><span class="cer-k">${youWin?'你赢了！':youLose?`${pname(W)} 赢了`:'冠军'}</span>
+      <b class="cer-name">${pname(W)}</b><span class="cer-title">「${TITLES[W.fac]}」</span></div>
+    <div class="cer-pod">${order.map(({p,i})=>{const r=ranks.findIndex(x=>x.i===i);return `<div class="pod r${r}" style="--c:${FCOL[p.fac]};--h:${hts[r]}px;--k:${[1,0,2,3][r]}">
+      ${r===0?'<span class="crown">👑</span>':''}<span class="pod-ch">${chImg(p.fac)}</span>
+      <span class="pod-b"><em>${r+1}</em><b class="pod-v" data-n="${p.vp}">${p.vp}</b><small>${pname(p)}</small></span></div>`}).join('')}</div>
+    <div class="cer-aw">${aw}</div>
+    <div class="cer-btns"><button class="btn" data-a="cerok">看分数</button><button class="btn ghost" data-a="again">再玩一局</button></div></div>`}
 function renderEnd(){
+  if(S.mode!=='scen'&&!U.cerSeen)return `<div class="endscr">${ceremony()}</div>`;
   const ranks=S.P.slice().sort((a,b)=>b.vp-a.vp),w=S.P.find(p=>p.win);
   return `<div class="endscr"><div class="pan endc"><div class="title">${w?`${pname(w)}赢了`:'结束了'}</div>
     <p><small>${S.winner!=null?`第 ${S.season+1} 季，${pname(S.P[S.winner])}先拿到了 ${WIN} 分。`:`${S.season+1} 季过去了，分数最高的人赢。`}</small></p>
@@ -2319,6 +2368,8 @@ function tweenNums(){const q=NUMQ.splice(0);q.forEach(([el,a,b])=>{if(reduce){el
   const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 function render(){
   if(TBL)return;
+  if(S&&S.phase==='end'&&S.mode!=='scen'&&!U.cerSeen&&!U.cerPlayed){U.cerPlayed=true;[0,180,360,620].forEach((t,k)=>setTimeout(()=>sfx(k<3?'pop':'win'),900+t));setTimeout(()=>{U.cerDone=true},4200)}
+  if(!S||S.phase!=='end')U.cerPlayed=false;
   const a=$('#app'),night=S&&S.phase==='reveal';
   const scr=!S?'title':night?'reveal':(S.phase==='play'||S.phase==='council')?'game':'end';
   const apply=()=>{
@@ -2409,7 +2460,8 @@ const ACT={
   promise:v=>dispatch({a:'promise',loc:v}),tradeans:v=>dispatch({a:'tradeans',ok:v==='1'}),
   after:()=>dispatch({a:'after'}),
   reveal:()=>dispatch({a:'reveal'}),
-  again:()=>{if(ONLINE())leaveRoom();S=null;U.rv=0;FX.mode='fly';document.documentElement.style.removeProperty('--sky');render()}
+  cerok:()=>{U.cerSeen=true;sfx('page');render()},
+  again:()=>{U.cerSeen=false;U.cerDone=false;if(ONLINE())leaveRoom();S=null;U.rv=0;FX.mode='fly';document.documentElement.style.removeProperty('--sky');render()}
 };
 function auWake(){auInit();if(AU.ctx&&AU.ctx.state!=='running')AU.ctx.resume().then(()=>{document.documentElement.classList.add('sndon')}).catch(()=>{});else document.documentElement.classList.add('sndon')}
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,auWake,{capture:true,passive:true}));
