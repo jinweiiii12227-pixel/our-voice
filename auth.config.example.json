@@ -1,0 +1,4 @@
+{
+  "url": "https://你的项目代码.supabase.co",
+  "anon_key": "在 Supabase → Project Settings → API Keys 里复制 anon（或 publishable）key；千万不要用 service_role / secret key"
+}

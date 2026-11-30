@@ -130,6 +130,17 @@ body.night{color:#e9dfcf}
 .npan{background:#1f1726;box-shadow:0 0 0 4px #3a2c47;padding:14px;margin:14px 4px}
 .rv a{color:#f7c948}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;z-index:9}
+/* 登录门 */
+.authov{z-index:30;background:rgba(10,8,16,.72);backdrop-filter:blur(2px)}
+.authpan{max-width:420px;padding:22px 22px 18px}
+.au-t{font-family:Brush,serif;font-size:72px;line-height:1;color:var(--ink)}
+.au-e{font-family:Quest,serif;letter-spacing:6px;margin:2px 0 12px;color:#8a5a2b}
+.au-g{display:inline-flex;align-items:center;gap:10px;font-size:1.05em}
+.au-gl{display:inline-grid;place-items:center;width:26px;height:26px;background:#fff;color:#4285f4;font-weight:800;box-shadow:0 0 0 2px var(--ink)}
+.au-small{opacity:.75;font-size:var(--fsx)}
+.au-stu{margin-top:10px}
+.au-acc{margin:8px 0 2px;word-break:break-all}
+
 
 /* 登入界面 */
 #tscene{position:fixed;inset:0;width:100vw;height:100%;z-index:0;image-rendering:pixelated}
@@ -1753,7 +1764,7 @@ function onClientData(d){
   else if(d.t==='lobby'){NET.lobby=d.lobby;SET.mode=d.mode;if(!S)render()}
   else if(d.t==='full'){toast(d.why);leaveRoom()}
   else if(d.t==='toast')toast(d.m);
-  else if(d.t==='state'){const prevSeason=S?S.season:-9;S=d.S;useLen(S.len);if(S.season!==prevSeason&&S.phase==='play')setLook();if(S.phase==='reveal')FX.mode='fly';render()}
+  else if(d.t==='state'){if(AUTH.on&&!AUTH.guest&&d.S&&!authCan(d.S.mode)){toast('房主选的玩法还没对你开放');leaveRoom();S=null;render();return}const prevSeason=S?S.season:-9;if(!S&&d.S&&!AUTH.game&&CLS.role!=='student')authStart('online');S=d.S;useLen(S.len);if(S.season!==prevSeason&&S.phase==='play')setLook();if(S.phase==='reveal')FX.mode='fly';render()}
   else if(d.t==='fx')d.l.forEach(([n,a])=>{try{FXF[n](...a)}catch(e){}})}
 function leaveRoom(){try{NET.peer&&NET.peer.destroy()}catch(e){}Object.assign(NET,{mode:'local',seat:0,peer:null,conns:[],host:null,code:'',lobby:[]});}
 function onlinePanel(){
@@ -2378,7 +2389,7 @@ function render(){
   const apply=()=>{
     document.body.classList.toggle('night',!!night);document.documentElement.classList.toggle('nighth',!!night);document.documentElement.classList.toggle('titleh',!S);
     if(S&&S.phase==='play'&&UIST.tut==null&&!UIST.tutAsked&&!LS.get('ov_tut')){UIST.tutAsked=true;UIST.tut=0}
-    morphdom(a,rx(`<div id="app" class="scr-${scr}">${screenHtml(night)}${settingsHtml()}${tutHtml()}</div>`),morphOpts());
+    morphdom(a,rx(`<div id="app" class="scr-${scr}">${screenHtml(night)}${settingsHtml()}${tutHtml()}${authHtml()}</div>`),morphOpts());
     {const tc=$('#tscene');if(tc)tc.style.display='none'}
     if(S)mountMap(night);
     fitMap();tweenNums()};
@@ -2387,15 +2398,53 @@ function render(){
   setTheme(musicFor());runFX();S&&(S.jp=null,S.newCard=null);
   const ov=$('.ov:not(.leave)'),oid=ov?ov.id:'';if(oid&&oid!==LASTOV){const fb=ov.querySelector('.btn:not(.ghost):not(:disabled)');if(fb)setTimeout(()=>fb.focus({preventScroll:true}),60)}LASTOV=oid;
   if(BTIP&&$('.ov:not(.leave)'))BTIP.classList.remove('on');
-  broadcastState();botTick();duelWatch();requestAnimationFrame(()=>requestAnimationFrame(coachPaint));
+  authEndCheck();broadcastState();botTick();duelWatch();requestAnimationFrame(()=>requestAnimationFrame(coachPaint));
 }
 const PH=()=>matchMedia('(max-width:900px)').matches;let LASTPH=PH();
 addEventListener('resize',()=>{coachPaint();if(UIST.tut!=null){render();return}const p=PH();if(p!==LASTPH){LASTPH=p;if(S)render();return}fitMap()});
 const UIST={set:false,tab:null,side:null,zoom:false,howto:false};
+/* ---------- 登录与权限（Supabase · Google 登录）----------
+   没有配置时（AUTHCFG 为 null）整个模块关闭，游戏照旧。
+   规则：一定要登录才能玩；教室模式的学生用老师给的教室码免登录（只能进教室）。
+   副本权限由后台决定：前端锁住选不到，开局时后台也会再检查一次并记录。 */
+const AUTHCFG=/*AUTHCFG*/null;
+const AUTH={on:!!(AUTHCFG&&window.supabase&&AUTHCFG.url&&AUTHCFG.key),ready:false,user:null,acc:null,err:'',guest:false,sb:null,hb:0,game:false};
+function authCan(m){if(!AUTH.on||AUTH.guest)return true;return !!(AUTH.acc&&AUTH.acc.ok&&AUTH.acc.scenarios&&AUTH.acc.scenarios[m])}
+async function authInit(){if(!AUTH.on){AUTH.ready=true;return}
+  try{AUTH.sb=window.supabase.createClient(AUTHCFG.url,AUTHCFG.key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    if(qs.get('class'))AUTH.guest=true;
+    const {data}=await AUTH.sb.auth.getSession();await authLoad(data&&data.session);
+    AUTH.sb.auth.onAuthStateChange((ev,ss)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')setTimeout(()=>authLoad(ss),0)});
+    // 登录回来后把网址里的一次性参数清掉
+    if(qs.get('code')){const u=new URL(location.href);u.searchParams.delete('code');u.searchParams.delete('state');history.replaceState(null,'',u.pathname+(u.search||''))}
+  }catch(e){AUTH.err='登录服务暂时连不上，请稍后再试';AUTH.ready=true;render()}}
+async function authLoad(ss){const u=ss?ss.user:null;if(AUTH.user&&u&&AUTH.user.id===u.id&&AUTH.acc){AUTH.ready=true;return}
+  AUTH.user=u;AUTH.acc=null;AUTH.err='';
+  if(u){try{const {data,error}=await AUTH.sb.rpc('my_access');if(error)throw error;AUTH.acc=SAFE(data);if(AUTH.acc.ok)authLog('login')}catch(e){AUTH.err='连不上后台，请稍后再试'}}
+  AUTH.ready=true;authBeat();render()}
+function authLogin(){if(!AUTH.sb)return;sfx('swish');AUTH.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}})}
+async function authOut(){if(!AUTH.sb)return;try{await AUTH.sb.auth.signOut()}catch(e){}AUTH.user=null;AUTH.acc=null;clearInterval(AUTH.hb);UIST.set=false;render()}
+function authLog(kind,scen,mode,detail){if(!AUTH.on||!AUTH.user||AUTH.guest||!AUTH.sb)return;AUTH.sb.rpc('log_event',{p_kind:kind,p_scenario:scen||null,p_mode:mode||null,p_detail:detail||{}}).then(()=>{},()=>{})}
+function authActivity(){const m=x=>x==='scen'?'副本 01':'普通';
+  if(CLS.role==='teacher')return '教室·老师';if(!S)return NET.mode!=='local'?'联机大厅':'主菜单';
+  return (ONLINE()?'联机':'单人')+'·'+m(S.mode)+(S.phase==='end'?'·结束':'·第'+(S.season+1)+'季')}
+function authBeat(){clearInterval(AUTH.hb);if(!AUTH.on||!AUTH.user||!AUTH.sb)return;const f=()=>{if(document.visibilityState!=='hidden')AUTH.sb.rpc('heartbeat',{p_activity:authActivity()}).then(()=>{},()=>{})};f();AUTH.hb=setInterval(f,60000)}
+function authStart(mode){if(!AUTH.on||AUTH.guest)return;AUTH.game=true;authLog('start',SET.mode,mode,{players:SET.n||0})}
+function authEndCheck(){if(!AUTH.game||!S||S.phase!=='end')return;AUTH.game=false;const me=S.P[ONLINE()?NET.seat:ME()]||{};authLog('end',S.mode,ONLINE()?'online':'solo',{score:me.vp|0,win:!!me.win,seasons:(S.season|0)+1})}
+function authHtml(){if(!AUTH.on||AUTH.guest)return '';
+  const box=(inner)=>`<div class="ov authov" id="ov-auth"><div class="ovc pan authpan"><div class="au-t">心声</div><div class="au-e">OUR VOICE</div>${inner}</div></div>`;
+  if(!AUTH.ready)return box('<p class="s">正在确认登录…</p>');
+  if(AUTH.err)return box(`<p>${esc(AUTH.err)}</p><button class="btn" data-a="aretry">再试一次</button>`);
+  if(!AUTH.user)return box(`<p>用 Google 账号登录，就能开始玩。</p><button class="btn au-g" data-a="alogin"><span class="au-gl" aria-hidden="true">G</span> 用 Google 登录</button>
+    <p class="s au-small">我们只会用到你的名字和 Email，用来记录试玩进度。</p><button class="btn ghost au-stu" data-a="aguest">我是学生，用老师给的教室码加入</button>`);
+  const a=AUTH.acc||{};if(!a.ok)return box(`<p>${a.reason==='banned'?'这个账号暂时不能玩。':'你的账号还没开通试玩。'}</p><p class="s">目前登录：${esc(a.email||AUTH.user.email||'')}</p>
+    <p class="s au-small">${a.reason==='banned'?'如果有疑问，请联络我们。':'如果你已经报名，请确认用的是报名时填写的 Google 账号。'}</p><button class="btn ghost" data-a="aout">换一个账号</button>`);
+  return ''}
+
 function settingsHtml(){return `<button class="gear" data-a="set" aria-label="设置">${UIST.set?'关闭':'设置'}</button>${UIST.set?`<div class="setpop pan">
   <label>音乐 <input type="range" min="0" max="1" step="0.05" value="${PREF.music}" data-in="music"></label>
   <label>音效 <input type="range" min="0" max="1" step="0.05" value="${PREF.sfx}" data-in="sfx"></label>
-  <label class="chk"><input type="checkbox" ${PREF.calm?'checked':''} data-in="calm"> 减少画面晃动和闪光</label><button class="btn ghost wide" data-a="retut">重看新手教程</button></div>`:''}`}
+  <label class="chk"><input type="checkbox" ${PREF.calm?'checked':''} data-in="calm"> 减少画面晃动和闪光</label><button class="btn ghost wide" data-a="retut">重看新手教程</button>${AUTH.on&&AUTH.user?`<p class="s au-acc">已登录：${esc((AUTH.acc&&AUTH.acc.email)||AUTH.user.email||'')}</p><button class="btn ghost wide" data-a="aout">退出登录</button>`:''}</div>`:''}`}
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;PREF[k]=k==='calm'?e.target.checked:+e.target.value;applyVol();savePref()});
 
 /* ---------- 交互 ---------- */
@@ -2417,8 +2466,10 @@ function doIntent(seat,i){if(!S)return;if(S.paused)return toast('老师暂停了
   else if(i.a==='reveal'){S.phase='reveal';U.rv=0;FX.mode='fly';render()}
 }
 const ACT={
+  alogin:()=>authLogin(),aout:()=>authOut(),aretry:()=>{AUTH.ready=false;AUTH.err='';render();authInit()},
+  aguest:()=>{AUTH.guest=true;UIST.tab='class';UIST.setup='cfg';sfx('swish');render()},
   len:v=>{SET.len=v;try{localStorage.setItem('ov_len',v)}catch(e){}sfx('sel');render()},
-  topen:()=>teachOpen(),sjoin:()=>studentJoin(),tgo:()=>clsAssign(),tpause:()=>clsPause(),tend:()=>clsEnd(),
+  topen:()=>{if(AUTH.on&&AUTH.guest)return toast('老师请先用 Google 登录（重新打开网页）');if(!authCan(SET.mode))return toast('这个玩法还没对你开放');authLog('classroom',SET.mode,'classroom');teachOpen()},sjoin:()=>studentJoin(),tgo:()=>clsAssign(),tpause:()=>clsPause(),tend:()=>clsEnd(),
   tbig:()=>{CLS.big=!CLS.big;render()},tdisc:()=>{CLS.phase=CLS.phase==='disc'?'play':'disc';render()},tsize:v=>{CLS.size=+v;render()},
   tcopy:()=>{const l=location.origin+location.pathname+'?class='+CLS.code;try{navigator.clipboard.writeText(l);toast('学生加入链接已复制')}catch(e){toast(l)}},
   tquit:()=>{if(!confirm('关闭教室？所有桌的连线会断开。'))return;try{CLS.peer&&CLS.peer.destroy()}catch(e){}Object.assign(CLS,{role:null,students:[],tables:[],phase:'lobby'});render()},
@@ -2428,12 +2479,12 @@ const ACT={
   setup:()=>{UIST.setup=UIST.setup?false:(qs.get('room')||qs.get('class')||ONLINE()?'cfg':'mode');sfx('swish');render();if(UIST.setup==='mode')requestAnimationFrame(()=>mScrollTo(UIST.mi||0))},
   stage:v=>{UIST.setup=v;sfx('swish');render();if(v==='mode')requestAnimationFrame(()=>mScrollTo(Math.max(0,MODES.findIndex(x=>x.id===SET.mode))))},
   mnav:v=>mScrollTo((UIST.mi||0)+(+v)),
-  mpick:v=>{v=+v;if(v!==(UIST.mi||0))return mScrollTo(v);const m=MODES[v];if(m.lock){sfx('hint');return toast('新的副本还在准备中')}SET.mode=m.id;sfx('card');UIST.setup='cfg';render()},
+  mpick:v=>{v=+v;if(v!==(UIST.mi||0))return mScrollTo(v);const m=MODES[v];if(m.lock){sfx('hint');return toast('新的副本还在准备中')}if(!authCan(m.id)){sfx('hint');return toast('这个玩法还没对你开放')}SET.mode=m.id;sfx('card');UIST.setup='cfg';render()},
   side:v=>{if(UIST.side!==v)sfx('swish');UIST.side=v;if(v==='rules')UIST.rseen=true;render()},zoom:()=>{UIST.zoom=!UIST.zoom;render()},rvn:()=>{U.rv=(U.rv||0)+1;render()},rvp:()=>{U.rv=Math.max(0,(U.rv||0)-1);render()},howto:()=>{UIST.tut=0;render()},tutn:()=>{if(UIST.tut<TUTN-1){UIST.tut++;sfx('tick');render()}else tutEnd()},tutp:()=>{UIST.tut=Math.max(0,UIST.tut-1);render()},tutx:()=>tutEnd(),coachx:()=>coachDone(),retut:()=>{UIST.set=false;UIST.tut=0;LS.set('ov_coach','');COACH.on=false;COACH.placed=COACH.built=COACH.council=false;render()},
   set:()=>{UIST.set=!UIST.set;render()},
-  n:v=>{SET.n=+v;render()},me:v=>{SET.me=v;sfx('sel');render()},mode:v=>{SET.mode=v;if(NET.mode==='host')broadcastLobby();sfx('sel');render()},
-  start:()=>{if(NET.mode==='client')return toast('等房主开始');if(NET.mode==='host'){if(NET.lobby.length<2)return toast('至少要 2 个人');SET.n=NET.lobby.length}toGame(newGame)},
-  tab:v=>{UIST.tab=v;render()},host:()=>hostRoom(),join:()=>{const c=($('#rc')||{}).value||'';if(c.trim().length<4)return toast('输入 4 位房间码');joinRoom(c.trim())},
+  n:v=>{SET.n=+v;render()},me:v=>{SET.me=v;sfx('sel');render()},mode:v=>{if(!authCan(v))return toast('这个玩法还没对你开放');SET.mode=v;if(NET.mode==='host')broadcastLobby();sfx('sel');render()},
+  start:()=>{if(NET.mode==='client')return toast('等房主开始');if(AUTH.on&&AUTH.guest)return toast('学生请用老师给的教室码加入');if(!authCan(SET.mode))return toast('这个玩法还没对你开放');authStart(NET.mode==='host'?'online':'solo');if(NET.mode==='host'){if(NET.lobby.length<2)return toast('至少要 2 个人');SET.n=NET.lobby.length}toGame(newGame)},
+  tab:v=>{if(AUTH.on&&AUTH.guest&&v!=='class')return toast('学生只能用教室码加入');UIST.tab=v;render()},host:()=>hostRoom(),join:()=>{const c=($('#rc')||{}).value||'';if(c.trim().length<4)return toast('输入 4 位房间码');joinRoom(c.trim())},
   copy:()=>{const u=location.origin+location.pathname+'?room='+NET.code;try{navigator.clipboard.writeText(u);toast('邀请链接已复制')}catch(e){toast(u)}},
   leave:()=>leaveRoom(),
   go:()=>{U.seen=S.season;if(NET.mode!=='client')doIntent(NET.seat,{a:'go'});else if(CLS.role==='student')dispatch({a:'go'});else render()},
@@ -2472,6 +2523,7 @@ let T0=performance.now(),INKED=0;const ink=()=>{if(INKED||S)return;INKED=1;docum
 const BOOTING=()=>document.documentElement.classList.contains('booting');
 document.addEventListener('pointerdown',()=>setTimeout(()=>{if(!BOOTING()&&AU.on&&performance.now()-T0<6000)ink()},120),{capture:true});
 document.addEventListener('pointerdown',()=>{if(!S&&!BOOTING()&&!UIST.skipIntro&&performance.now()-T0<3600){UIST.skipIntro=true;const t=$('.tscr2');if(t)t.classList.add('skip')}},{capture:true});
+authInit();
 setTimeout(function boot(){const B=$('#boot'),bar=B&&B.querySelector('.bbar i');if(!B){document.documentElement.classList.remove('booting');return}
   const land=matchMedia('(min-aspect-ratio:5/4)').matches,jobs=[];let done=0,fin=false;
   const tick=()=>{done++;bar.style.setProperty('--p',Math.min(1,done/jobs.length))};
