@@ -855,6 +855,42 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 .fi-s span{display:inline-flex;align-items:center;gap:3px;background:#f3e6c6;padding:2px 6px;border-radius:3px}
 .fi-s img{width:16px;height:16px}.fi-s em{font-style:normal;opacity:.5}
 .fi-vp{font-weight:400;font-size:10px;background:#c9961d;color:#fff;border-radius:2px;padding:0 2px;line-height:14px}
+
+/* 教室 */
+.clsp{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.cls-col{background:#fffaf0;border-radius:var(--r);padding:10px 12px;box-shadow:0 0 0 2px #ecdcb4;display:flex;flex-direction:column;gap:4px}
+.cls-col.t{background:#f3ead2}.cls-col>b{font-weight:400;color:#8a5a14}
+@media (max-width:600px){.clsp{grid-template-columns:1fr}}
+.clsw{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;text-align:center}.cls-ic{font-size:34px}
+.cls-dots{display:flex;gap:6px}.cls-dots i{width:8px;height:8px;background:#c9961d;border-radius:50%;animation:dotp 1.2s infinite}.cls-dots i:nth-child(2){animation-delay:.2s}.cls-dots i:nth-child(3){animation-delay:.4s}
+@keyframes dotp{50%{opacity:.25;transform:scale(.7)}}
+.tch{position:fixed;inset:0;z-index:40;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#2a2238,#0d0b14 80%);color:#f3e3bf;padding:18px max(18px,3vw);box-sizing:border-box;display:flex;flex-direction:column;gap:14px;animation:fadeIn .5s var(--out)}
+.tch-h{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tch-h small{display:block;font-size:var(--fsx);opacity:.7}.tch-code{font-size:calc(var(--fsl)*1.4);letter-spacing:.2em;color:#f2c14e;text-shadow:0 3px 0 #000}
+.tch-meta{font-size:var(--fsx);opacity:.85;line-height:1.6}.tch-meta .linkb{color:#f3e3bf;padding:0}
+.tch-ctl{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tch .btn.ghost{background:rgba(243,227,191,.08)!important;color:#f3e3bf!important;box-shadow:0 0 0 2px #c9a86a!important}
+.tch-lobby{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media (max-width:800px){.tch-lobby{grid-template-columns:1fr}}
+.tch-box{background:rgba(255,255,255,.05);border-radius:8px;padding:14px;box-shadow:inset 0 0 0 1px rgba(201,168,106,.4);display:flex;flex-direction:column;gap:8px}
+.tch-box>b{font-weight:400;color:#e8cf98}
+.tch-st{display:flex;flex-wrap:wrap;gap:6px}.tch-st span{background:#f3e3bf;color:#3b2414;padding:3px 10px;border-radius:3px;animation:popIn .4s var(--out)}.tch-st span.off{opacity:.4}
+.tch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.tzc{background:#fdf6e4;color:#3b2414;border-radius:8px;padding:10px 12px;box-shadow:0 0 0 3px #1e110a,0 6px 0 #000;animation:popIn .5s var(--out)}
+.tzc.done{box-shadow:0 0 0 3px #c9961d,0 6px 0 #000}
+.tc-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.tc-h b{font-weight:400}.tc-h span{font-size:var(--fsx);opacity:.7}
+.tc-r{display:grid;grid-template-columns:16px 26px minmax(0,1fr) 70px 28px;gap:6px;align-items:center;font-size:var(--fsx);padding:2px 0}
+.tc-r em{font-style:normal;opacity:.5}.tc-r .ch{width:24px;height:24px}.tc-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-bar{height:6px;background:#ecdcb4;border-radius:3px;overflow:hidden}.tc-bar i{display:block;height:100%;background:var(--c);transition:width .8s var(--out)}
+.tc-r b{font-weight:400;text-align:right}.tc-r.win .tc-n::after{content:' 👑'}
+.tc-x{margin-top:6px;font-size:var(--fsx);opacity:.8;border-top:1px dashed #ecdcb4;padding-top:4px}
+.tch.big .tch-grid{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}.tch.big .tzc{padding:16px 20px}.tch.big .tc-r{font-size:var(--fs);grid-template-columns:24px 40px minmax(0,1fr) 120px 44px}.tch.big .tc-r .ch{width:36px;height:36px}.tch.big .tc-h b{font-size:var(--fsl)}
+.tzd{display:flex;flex-direction:column;gap:16px;align-items:center}
+.tzd-f{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}.tzd-f div{display:flex;flex-direction:column;align-items:center}.tzd-f b{font-size:calc(var(--fsl)*1.8);color:#f2c14e;font-weight:400}.tzd-f small{font-size:var(--fss);opacity:.85}
+.tzd-r{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:var(--fsx);opacity:.8}.tzd-r span{background:rgba(255,255,255,.06);padding:3px 10px;border-radius:3px}
+.tzd-q{max-width:900px;font-size:var(--fs);line-height:1.8;padding-left:1.4em}.tch.big .tzd-q{font-size:var(--fsl)}
+.tch .opt{background:#f3e3bf;color:#3b2414;opacity:1}.tch .opt.on{background:#f2c14e}
+.tch{font-size:var(--fss)}.tch .tc-r{font-size:var(--fss);grid-template-columns:18px 28px minmax(0,1fr) 80px 30px}.tch .tc-h b{font-size:var(--fs)}.tch .tc-h span,.tch .tc-x{font-size:var(--fsx)}
+.tch-meta{font-size:var(--fss)}.tch-box>b{font-size:var(--fs)}.tch-st span{font-size:var(--fss)}.tzd-q{font-size:var(--fs)!important}.tch.big .tzd-q{font-size:var(--fsl)!important}
 </style>
 </head>
 <body>
@@ -949,6 +985,7 @@ function give(k,n){const pi=S.cur,p=S.P[pi],e=S.ev;if(!e||e.done)return;n=Math.m
   if(evHave()>=evNeed()){e.done=true;note(`「${e.n}」完成了！`);FXQ.push(()=>setTimeout(()=>sfx('win'),300))}
   next()}
 function evResolve(lines){const e=S.ev;if(!e)return;
+  S.stat[evHave()>=evNeed()?'evOk':'evFail']=(S.stat[evHave()>=evNeed()?'evOk':'evFail']||0)+1;
   if(evHave()>=evNeed()){const top=Math.max(...e.by);S.P.forEach((q,i)=>{if(!e.by[i])return;const v=e.by[i]===top?2:1;gain(i,v,'card');lines.push(`「${e.n}」完成：${pname(q)}出了 ${e.by[i]} 份 · +${v} 分`)})}
   else{if(e.fail==='forest'){S.resil=Math.max(0,S.resil-1)}else S.P.forEach(q=>{q.res[e.fail]=Math.max(0,q.res[e.fail]-1)});lines.push(`「${e.n}」没完成。${e.ft}`)}
   S.ev=null}
@@ -1127,7 +1164,7 @@ function place(id,ri,silent){
   p.tab.forEach(c=>{if(c.fx.onLoc&&c.fx.onLoc[id])add(p,c.fx.onLoc[id])});
   r.at=id;if(esc){esc.at=id;esc.esc=true}S.occ[id].push({p:pi,g:r.g,ri,pair:esc?p.R.indexOf(esc):null});if(esc)S.occ[id].push({p:pi,g:'M',esc:1,ri:p.R.indexOf(esc)});
   if(id==='school'||id==='ug')r.learned=true;
-  if(risk){S.search+=risk;p.risky=true;fl.push(`冒险 · 搜查 +${risk}`);if(S.search>=6)raid()}
+  if(risk){S.stat.risky=(S.stat.risky||0)+1;S.search+=risk;p.risky=true;fl.push(`冒险 · 搜查 +${risk}`);if(S.search>=6)raid()}
   if(p.fac==='badger'){const k=p.prom.findIndex((l,i)=>l===id&&!p.done[i]);if(k>=0){p.done[k]=true;fl.push('承诺 ✓')}}
   {const dl=Object.keys(RN).map(k=>[k,p.res[k]-before[k]]).filter(v=>v[1]>0).map(v=>`+${v[1]} ${RN[v[0]]}`).join(' ');S.jp=id;
    FXQ.push(()=>{sfx('step');setTimeout(()=>sfx('pop'),420);if(dl)floater(pt.x,pt.y-90,dl);fl.forEach((t,i)=>setTimeout(()=>floater(pt.x,pt.y-140-i*36,t,'bad'),300+i*250))});
@@ -1239,10 +1276,10 @@ function evening(){
   render();
 }
 function afterResult(){const top=Math.max(...S.P.map(p=>p.vp));if(top>=WIN||S.season+1>=MAXSEASON)return endGame();startSeason()}
-function endGame(){
+function endGame(nr){
   const best=Math.max(...S.P.map(p=>p.vp));
   S.P.forEach((p,i)=>{p.sc=scoreOf(p);p.score=p.vp;p.win=S.winner!=null?i===S.winner:p.vp===best});
-  S.phase='end';S.ov=null;FXQ.push(()=>sfx('win'));render();
+  S.phase='end';S.ov=null;FXQ.push(()=>sfx('win'));if(!nr)render();
 }
 function lose(){endGame()}
 
@@ -1516,23 +1553,24 @@ function peerOpts(){const o={config:{iceServers:[{urls:'stun:stun.l.google.com:1
   if(qs.get('peerhost'))Object.assign(o,{host:qs.get('peerhost'),port:+(qs.get('peerport')||9000),path:qs.get('peerpath')||'/myapp',secure:false});return o}
 const myName=()=>{const v=(($('#pn')||{}).value||'').trim().slice(0,10);if(v)try{localStorage.setItem('ov_name',v)}catch(e){}return v};
 function newCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('')}
-function hostRoom(){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=myName();if(!nm)return toast('先写一个名字');
-  NET.code=newCode();const peer=NET.peer=new Peer('ourvoice-'+NET.code.toLowerCase(),peerOpts());
+function hostRoom(nm0,code0){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
+  NET.code=code0||newCode();const peer=NET.peer=new Peer('ourvoice-'+NET.code.toLowerCase(),peerOpts());
   peer.on('open',()=>{NET.mode='host';NET.seat=0;NET.lobby=[{name:nm,on:true}];render()});
-  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostRoom()}else toast('联机出错：'+e.type)});
+  peer.on('error',e=>{if(e.type==='unavailable-id'&&!code0){peer.destroy();hostRoom(nm0)}else toast('联机出错：'+e.type)});
   peer.on('connection',c=>{c.on('data',d=>{REPLY=c;try{onHostData(c,d)}finally{REPLY=null}});c.on('close',()=>{if(c.seat!=null&&NET.lobby[c.seat]&&NET.conns.indexOf(c)>=0){NET.lobby[c.seat].on=false;NET.conns=NET.conns.filter(x=>x!==c);toast(NET.lobby[c.seat].name+' 断线了');broadcastLobby();render()}})})}
 function onHostData(c,d){
   if(d.t==='join'){const nm=String(d.name||'').slice(0,10)||'玩家';let seat=NET.lobby.findIndex(p=>p.name===nm);
     if(seat<0){if(S){c.send({t:'full',why:'游戏已经开始了，等下一局'});return}if(NET.lobby.length>=4){c.send({t:'full',why:'房间满了（最多 4 人）'});return}NET.lobby.push({name:nm,on:true});seat=NET.lobby.length-1}
     if(seat===0){c.send({t:'full',why:'这个名字和房主一样，换一个'});return}
     NET.lobby[seat].on=true;c.seat=seat;NET.conns=NET.conns.filter(x=>x.seat!==seat).concat(c);
-    c.send({t:'welcome',seat});broadcastLobby();if(S)c.send({t:'state',S:JSON.parse(JSON.stringify(S))});render();return}
+    c.send({t:'welcome',seat});broadcastLobby();if(S)c.send({t:'state',S:JSON.parse(JSON.stringify(S))});render();
+    if(!S&&CLS.role==='student'&&CLS.expect&&NET.lobby.length>=CLS.expect)setTimeout(clsStartTable,600);return}
   if(d.t==='intent'&&c.seat!=null)doIntent(c.seat,d.i)}
-function joinRoom(code){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=myName();if(!nm)return toast('先写一个名字');
+function joinRoom(code,nm0,tries){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
   NET.code=code.toUpperCase();const peer=NET.peer=new Peer(undefined,peerOpts());
   peer.on('open',()=>{const c=peer.connect('ourvoice-'+NET.code.toLowerCase(),{reliable:true,serialization:'json'});NET.host=c;
     c.on('open',()=>c.send({t:'join',name:nm}));c.on('data',onClientData);c.on('close',()=>{if(NET.mode==='client'){toast('和房主断线了。重新加入同一个房间、用同一个名字就能回来');NET.mode='local';render()}})});
-  peer.on('error',e=>toast(e.type==='peer-unavailable'?'找不到这个房间，检查房间码':'联机出错：'+e.type))}
+  peer.on('error',e=>{if(e.type==='peer-unavailable'&&tries>0){try{peer.destroy()}catch(_){}setTimeout(()=>joinRoom(code,nm0,tries-1),900);return}toast(e.type==='peer-unavailable'?'找不到这个房间，检查房间码':'联机出错：'+e.type)})}
 function onClientData(d){
   if(d.t==='welcome'){NET.mode='client';NET.seat=d.seat;render()}
   else if(d.t==='lobby'){NET.lobby=d.lobby;SET.mode=d.mode;if(!S)render()}
@@ -1555,12 +1593,93 @@ function onlinePanel(){
     ${NET.mode==='host'?`<p class="s">${NET.lobby.length} 人已加入。人到齐了就点下面的“开始游戏”。</p>`:`<p class="s">等房主开始。玩的是：${SET.mode==='scen'?'谁想去学校？':'普通'}</p>`}
     <div class="opts"><button class="opt" data-a="leave">离开房间</button></div>`}
 
+
+/* ---------- 教室模式：老师开教室，学生自动分桌，老师看总览 ---------- */
+const CLS={role:null,code:'',peer:null,conns:[],students:[],tables:[],phase:'lobby',paused:false,big:false,size:4,conn:null,name:'',status:'',expect:0,tid:-1,tcode:'',mode:'base'};
+const esc=t=>String(t).replace(/[<>"&']/g,'');
+function clsSend(c,m){try{c&&c.open&&c.send(m)}catch(e){}}
+function teachOpen(){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');CLS.code=newCode();const peer=CLS.peer=new Peer('ourvoice-cls-'+CLS.code.toLowerCase(),peerOpts());
+  peer.on('open',()=>{CLS.role='teacher';CLS.phase='lobby';CLS.mode=SET.mode;sfx('card');render()});
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();teachOpen()}else toast('联机出错：'+e.type)});
+  peer.on('connection',c=>{c.on('data',d=>onTeachData(c,d));c.on('close',()=>{const st=CLS.students.find(x=>x.conn===c);if(st){st.on=false;render()}})})}
+function onTeachData(c,d){
+  if(d.t==='cjoin'){const nm=String(d.name||'').slice(0,10)||'学生';let st=CLS.students.find(x=>x.name===nm);
+    if(st){st.conn=c;st.on=true}else{if(CLS.phase!=='lobby'){clsSend(c,{t:'cfull',why:'老师已经开始分桌了，请举手告诉老师'});return}st={name:nm,on:true,conn:c};CLS.students.push(st)}
+    c.stName=nm;clsSend(c,{t:'cwelcome'});
+    if(st.tid!=null&&CLS.tables[st.tid]){const T=CLS.tables[st.tid];clsSend(c,{t:'assign',tid:T.id,tcode:T.code,host:T.names[0]===nm,names:T.names,mode:CLS.mode})}
+    sfx('pop');render();return}
+  if(d.t==='tsum'){const T=CLS.tables[d.tid];if(T){T.sum=d;T.at=Date.now();if(CLS.phase==='play'&&CLS.tables.every(t=>t.sum&&(t.sum.phase==='end'||t.sum.phase==='reveal'))){}render()}}}
+function clsAssign(){const on=CLS.students.filter(x=>x.on);if(on.length<2)return toast('至少要 2 个学生');
+  const n=on.length,k=Math.max(1,Math.ceil(n/CLS.size));const sh=on.slice();for(let i=sh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sh[i],sh[j]]=[sh[j],sh[i]]}
+  const groups=Array.from({length:k},()=>[]);sh.forEach((st,i)=>groups[i%k].push(st));
+  if(groups.length>1&&groups[groups.length-1].length<2){const last=groups.pop();last.forEach((st,i)=>groups[i%groups.length].push(st))}
+  CLS.mode=SET.mode;CLS.tables=groups.map((g,i)=>({id:i,code:CLS.code+(i+1),names:g.map(x=>x.name),sum:null}));
+  CLS.tables.forEach(T=>T.names.forEach((nm,j)=>{const st=CLS.students.find(x=>x.name===nm);st.tid=T.id;clsSend(st.conn,{t:'assign',tid:T.id,tcode:T.code,host:j===0,names:T.names,mode:CLS.mode})}));
+  CLS.phase='play';CLS.paused=false;sfx('season');render()}
+function clsHosts(m){CLS.tables.forEach(T=>{const st=CLS.students.find(x=>x.name===T.names[0]);if(st)clsSend(st.conn,m)})}
+function clsPause(){CLS.paused=!CLS.paused;clsHosts({t:'pause',on:CLS.paused});sfx(CLS.paused?'stamp':'sel');render()}
+function clsEnd(){clsHosts({t:'end'});CLS.paused=false;sfx('win');setTimeout(()=>{CLS.phase='disc';render()},1200);render()}
+function studentJoin(){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=myName();if(!nm)return toast('先写你的名字');const code=((($('#cc')||{}).value)||'').trim().toUpperCase();if(code.length<4)return toast('输入老师给的 4 位教室码');
+  CLS.name=nm;CLS.code=code;const peer=CLS.peer=new Peer(undefined,peerOpts());
+  peer.on('open',()=>{const c=peer.connect('ourvoice-cls-'+code.toLowerCase(),{reliable:true,serialization:'json'});CLS.conn=c;
+    c.on('open',()=>c.send({t:'cjoin',name:nm}));c.on('data',onStudentData);c.on('close',()=>{if(CLS.role==='student'){toast('和老师断线了');}})});
+  peer.on('error',e=>toast(e.type==='peer-unavailable'?'找不到这个教室，检查教室码':'联机出错：'+e.type))}
+function onStudentData(d){
+  if(d.t==='cwelcome'){CLS.role='student';CLS.status='wait';render()}
+  else if(d.t==='cfull'){toast(d.why)}
+  else if(d.t==='assign'){if(CLS.tid===d.tid&&ONLINE())return;CLS.tid=d.tid;CLS.tcode=d.tcode;CLS.expect=d.names.length;CLS.mode=d.mode;SET.mode=d.mode;CLS.status='table';
+    if(d.host){hostRoom(CLS.name,d.tcode)}else setTimeout(()=>joinRoom(d.tcode,CLS.name,8),1200);sfx('swish');render()}
+  else if(d.t==='pause'){if(S&&NET.mode==='host'){S.paused=!!d.on;render()}}
+  else if(d.t==='end'){if(S&&NET.mode==='host'&&S.phase!=='end'&&S.phase!=='reveal'){S.paused=false;S.ov=null;endGame(1);if(S.mode==='scen'){S.phase='reveal';U.rv=0;FX.mode='fly'}render()}}}
+function clsStartTable(){if(S||NET.mode!=='host')return;SET.n=NET.lobby.length;SET.mode=CLS.mode;newGame()}
+let tsumT=0,tsumLast='';
+function tsumTick(){if(CLS.role!=='student'||NET.mode!=='host'||!CLS.conn)return;const sm=S?{t:'tsum',tid:CLS.tid,names:NET.lobby.map(p=>p.name),phase:S.phase,season:S.season,paused:!!S.paused,mode:S.mode,
+    P:S.P.map((p,i)=>({n:(NET.lobby[i]||{}).name||'',fac:p.fac,vp:p.vp,win:!!p.win,on:(NET.lobby[i]||{}).on!==false})),search:S.search||0,lost:S.lost||0,raids:S.raids||0,risky:S.stat.risky||0,evOk:S.stat.evOk||0,evFail:S.stat.evFail||0,ev:S.ev?S.ev.n:''}
+    :{t:'tsum',tid:CLS.tid,names:NET.lobby.map(p=>p.name),phase:'lobby',P:[]};
+  const k=JSON.stringify(sm);if(k!==tsumLast){tsumLast=k;clsSend(CLS.conn,sm)}}
+setInterval(tsumTick,1200);
+function classPanel(){
+  if(CLS.role==='student'){const T=CLS.status==='table';
+    return `<div class="clsw"><div class="cls-ic">🏫</div><b>${T?'老师把你分到第 '+(CLS.tid+1)+' 桌':'已经进入教室'}</b><p class="s">${T?(NET.lobby.length?`这一桌：${NET.lobby.map(p=>esc(p.name)).join('、')}。人齐了就会自动开始。`:'正在和同桌连线……'):'等老师分桌，就会自动开始。'}</p><div class="cls-dots"><i></i><i></i><i></i></div></div>`}
+  let nm='';try{nm=localStorage.getItem('ov_name')||''}catch(e){}
+  return `<div class="clsp"><div class="cls-col"><b>我是学生</b>
+      <label class="lbl2" for="pn">你的名字</label><input id="pn" class="inp" maxlength="10" value="${esc(nm)}" placeholder="例如：小明">
+      <label class="lbl2" for="cc">老师给的教室码</label><div class="opts"><input id="cc" class="inp code" maxlength="4" value="${esc(qs.get('class')||'').replace(/[^A-Za-z0-9]/g,'')}" placeholder="ABCD"><button class="opt" data-a="sjoin">进入教室</button></div></div>
+    <div class="cls-col t"><b>我是老师</b><p class="s">开一个教室，学生用自己的手机或平板加入。系统自动分桌，你可以看到每一桌的分数和进度，也能暂停全班。</p><div class="opts"><button class="opt" data-a="topen">开教室</button></div></div></div>`}
+function renderTeacher(){const on=CLS.students.filter(x=>x.on),link=location.origin+location.pathname+'?class='+CLS.code;
+  const top=`<div class="tch-h"><div><small>教室码</small><b class="tch-code">${CLS.code}</b></div><div class="tch-meta">${CLS.students.length} 位学生 · ${on.length} 位在线<br><button class="linkb" data-a="tcopy">复制学生加入链接</button></div>
+    <div class="tch-ctl">${CLS.phase==='lobby'?'':`<button class="btn ${CLS.paused?'':'ghost'}" data-a="tpause">${CLS.paused?'▶ 继续':'⏸ 全班暂停'}</button><button class="btn ghost" data-a="tbig">${CLS.big?'退出大屏幕':'🖥 大屏幕'}</button>${CLS.phase==='play'?'<button class="btn red" data-a="tend">提前结束并揭晓</button>':''}<button class="btn ${CLS.phase==='disc'?'':'ghost'}" data-a="tdisc">💬 讨论</button>`}<button class="btn ghost" data-a="tquit">关闭教室</button></div></div>`;
+  let body='';
+  if(CLS.phase==='lobby'){const m=MODES.find(x=>x.id===SET.mode)||MODES[0];
+    body=`<div class="tch-lobby"><div class="tch-box"><b>学生名单</b><div class="tch-st">${CLS.students.map(x=>`<span class="${x.on?'':'off'}">${esc(x.name)}</span>`).join('')||'<small>还没有学生加入。把教室码 '+CLS.code+' 写在黑板上，或分享链接。</small>'}</div></div>
+      <div class="tch-box"><b>玩什么</b><div class="opts">${MODES.filter(x=>!x.lock).map(x=>`<button class="opt ${SET.mode===x.id?'on':''}" data-a="mode" data-v="${x.id}">${x.zh}</button>`).join('')}</div>
+      <b>每桌几人</b><div class="opts">${[3,4].map(n=>`<button class="opt ${CLS.size===n?'on':''}" data-a="tsize" data-v="${n}">${n} 人</button>`).join('')}</div>
+      <p class="s">${on.length>=2?`会分成 ${Math.max(1,Math.ceil(on.length/CLS.size))} 桌。`:'至少要 2 位学生。'}</p>
+      <button class="start" data-a="tgo" ${on.length>=2?'':'disabled'}><span>分桌并开始</span></button></div></div>`}
+  else if(CLS.phase==='disc')body=discHtml();
+  else body=`<div class="tch-grid">${CLS.tables.map(tableCard).join('')}</div>`;
+  return `<div class="tch ${CLS.big?'big':''}">${top}${body}</div>`}
+function tableCard(T){const s=T.sum||{P:[]};const P=(s.P||[]).slice().sort((a,b)=>b.vp-a.vp),max=Math.max(1,...P.map(p=>p.vp),20);
+  const st=!T.sum||s.phase==='lobby'?'连线中':s.phase==='end'?'已结束':s.phase==='reveal'?'看揭晓中':s.paused?'暂停中':`第 ${s.season+1} 季`;
+  return `<div class="tzc ${s.phase==='end'||s.phase==='reveal'?'done':''}"><div class="tc-h"><b>第 ${T.id+1} 桌</b><span>${st}</span></div>
+    ${P.length?P.map((p,i)=>`<div class="tc-r ${p.win?'win':''}" style="--c:${FCOL[p.fac]}"><em>${i+1}</em>${chImg(p.fac)}<span class="tc-n">${esc(p.n)}${p.on?'':' · 离线'}</span><span class="tc-bar"><i style="width:${Math.min(100,p.vp/WIN*100)}%"></i></span><b>${p.vp}</b></div>`).join('')
+      :T.names.map(n=>`<div class="tc-r"><span class="tc-n">${esc(n)}</span></div>`).join('')}
+    ${s.mode==='scen'&&s.P&&s.P.length?`<div class="tc-x">搜查 ${meter(Math.min(6,s.search||0),6,1)} · 冒险出门 ${s.risky||0} 次 · 没能学习 ${s.lost||0} 次</div>`:s.ev?`<div class="tc-x">公共大事：${esc(s.ev)}</div>`:''}</div>`}
+function discHtml(){const S2=CLS.tables.map(t=>t.sum).filter(Boolean),sum=k=>S2.reduce((a,s)=>a+(s[k]||0),0),scen=CLS.mode==='scen';
+  const facts=scen?[[sum('risky'),'次女孩冒险出门'],[sum('raids'),'次搜查'],[sum('lost'),'次女孩没能学习']]:[[sum('evOk'),'件公共大事完成'],[sum('evFail'),'件没完成'],[CLS.tables.length,'桌']];
+  const Q=scen?['你什么时候选择照规定做？什么时候选择冒险？为什么？','如果你是被要求「陪同」的人，你会怎么想？','游戏里的规定一条一条变多。现实中，这样的变化会怎样影响一个女孩的一生？','我们能为远方的女孩做些什么？']
+    :['你们这一桌，谁帮了谁？谁抢了谁的地盘？','公共大事完成的时候，你出得多还是少？为什么？','如果再玩一次，你会多合作，还是多竞争？','生活里，有哪些「公共大事」需要大家一起出力？'];
+  return `<div class="tzd"><div class="tzd-f">${facts.map(([n,t])=>`<div><b>${n}</b><small>${t}</small></div>`).join('')}</div>
+    <div class="tzd-r">${CLS.tables.map(T=>{const s=T.sum||{P:[]};const w=(s.P||[]).slice().sort((a,b)=>b.vp-a.vp)[0];return `<span>第 ${T.id+1} 桌：${w?esc(w.n)+' '+w.vp+' 分':'—'}</span>`}).join('')}</div>
+    <ol class="tzd-q">${Q.map(q=>`<li>${q}</li>`).join('')}</ol></div>`}
+
 /* ---------- 画面 ---------- */
 function setLook(){const s=SEASON[Math.max(0,S?S.season:0)%4];document.documentElement.style.setProperty('--sky',s.sky);FX.mode=s.fx}
 function meter(v,max,red){let h='';for(let i=0;i<max;i++)h+=`<i class="${i<v?'on':''}"></i>`;return `<span class="meter ${red?'red':''}">${h}</span>`}
 function renderSetup(){if(UPD&&!$('#fix'))setTimeout(playFix,300);
-  const vine=SCENE_T.vine,tab=ONLINE()?'online':(UIST.tab||(qs.get('room')?'online':'solo'));
-  if(UIST.setup==null)UIST.setup=(!!qs.get('room')||ONLINE())?'cfg':false;
+  if(CLS.role==='teacher')return renderTeacher();
+  const vine=SCENE_T.vine;let tab=CLS.role?'class':ONLINE()?'online':(UIST.tab||(qs.get('class')?'class':qs.get('room')?'online':'solo'));if(tab==='local')tab='solo';
+  if(UIST.setup==null)UIST.setup=(!!qs.get('room')||!!qs.get('class')||ONLINE())?'cfg':false;
   return `<div class="tscr2 ${UIST.skipIntro?'skip':''} ${UIST.setup?'setting':''}">
     <div class="cover" aria-hidden="true"></div>
     <div class="embers" aria-hidden="true"><i style="left:40%;--d:6.8s;--s:2.4s;--x:-34px"></i><i style="left:24%;--d:6.4s;--s:0.6s;--x:34px"></i><i style="left:23%;--d:6.7s;--s:1.3s;--x:-29px"></i><i style="left:47%;--d:5.0s;--s:1.4s;--x:30px"></i><i style="left:47%;--d:3.7s;--s:3.4s;--x:-12px"></i><i style="left:60%;--d:5.7s;--s:5.7s;--x:33px"></i><i style="left:57%;--d:4.9s;--s:5.9s;--x:-35px"></i><i style="left:55%;--d:6.5s;--s:1.7s;--x:-22px"></i><i style="left:54%;--d:3.9s;--s:1.9s;--x:-17px"></i><i style="left:26%;--d:5.5s;--s:3.8s;--x:7px"></i><i style="left:26%;--d:5.4s;--s:0.4s;--x:-33px"></i><i style="left:59%;--d:4.2s;--s:4.1s;--x:14px"></i><i style="left:69%;--d:4.6s;--s:3.5s;--x:18px"></i><i style="left:43%;--d:4.5s;--s:4.8s;--x:-9px"></i><i style="left:25%;--d:5.5s;--s:3.2s;--x:3px"></i><i style="left:66%;--d:5.1s;--s:3.7s;--x:-31px"></i></div>
@@ -1580,9 +1699,9 @@ function renderSetup(){if(UPD&&!$('#fix'))setTimeout(playFix,300);
     <div class="tcard pan">
       <div class="sit">${['owl','squirrel','badger','turtle'].map(f=>chImg(f)).join('')}</div>
       ${['tl','tr','bl','br'].map(k=>`<img class="vine px ${k}" src="${vine}" alt="">`).join('')}
-      ${NET.mode==='client'?'':(()=>{const m=MODES.find(x=>x.id===SET.mode)||MODES[0];return `<button class="mchosen" data-a="stage" data-v="mode"><span class="mc-img" style="background-image:url(${m.img})"></span><span class="mc-t"><small>${m.tag}</small><b>${m.zh}</b></span><span class="mc-ch">换一个 ›</span></button>`})()}
-      <div class="ttabs"><button class="ttab ${tab==='solo'?'on':''}" data-a="tab" data-v="solo" ${ONLINE()?'disabled':''}>单人</button><button class="ttab ${tab==='local'?'on':''}" data-a="tab" data-v="local" ${ONLINE()?'disabled':''}>同一台设备</button><button class="ttab ${tab==='online'?'on':''}" data-a="tab" data-v="online">线上联机</button></div>
-      ${tab==='online'?onlinePanel():`${tab==='solo'?`<div class="lbl2">你想当谁？</div>
+      ${NET.mode==='client'||tab==='class'?'':(()=>{const m=MODES.find(x=>x.id===SET.mode)||MODES[0];return `<button class="mchosen" data-a="stage" data-v="mode"><span class="mc-img" style="background-image:url(${m.img})"></span><span class="mc-t"><small>${m.tag}</small><b>${m.zh}</b></span><span class="mc-ch">换一个 ›</span></button>`})()}
+      <div class="ttabs"><button class="ttab ${tab==='solo'?'on':''}" data-a="tab" data-v="solo" ${ONLINE()?'disabled':''}>单人</button><button class="ttab ${tab==='online'?'on':''}" data-a="tab" data-v="online" ${CLS.role?'disabled':''}>线上联机</button><button class="ttab ${tab==='class'?'on':''}" data-a="tab" data-v="class" ${ONLINE()&&!CLS.role?'disabled':''}>教室</button></div>
+      ${tab==='class'?classPanel():tab==='online'?onlinePanel():`${tab==='solo'?`<div class="lbl2">你想当谁？</div>
       <div class="opts facs">${['owl','squirrel','badger','turtle'].map(f=>`<button class="opt fo ${SET.me===f?'on':''}" data-a="me" data-v="${f}">${chImg(f)}<b>${FAC[f].n}</b><small>${FAC[f].role}</small></button>`).join('')}</div>
       ${facIntro(SET.me)}
       <div class="lbl2">几个电脑对手？</div>
@@ -1590,7 +1709,7 @@ function renderSetup(){if(UPD&&!$('#fix'))setTimeout(playFix,300);
       <div class="opts">${[3,4].map(n=>`<button class="opt ${SET.n===n?'on':''}" data-a="n" data-v="${n}">${n} 人</button>`).join('')}</div>`}
 `}
     </div>
-    ${tab==='online'&&NET.mode!=='host'?'':'<button class="start" data-a="start"><span>出发！</span></button>'}
+    ${tab==='class'||(tab==='online'&&NET.mode!=='host')?'':'<button class="start" data-a="start"><span>出发！</span></button>'}
     ${ONLINE()?'':'<button class="linkb dark" data-a="stage" data-v="mode">换个玩法</button>'}
     </div></div>`:''}
   </div>`;
@@ -1735,6 +1854,7 @@ function binfoSheet(){const v=UIST.binfo;if(!v||!S||S.phase==='reveal')return ''
   return `<div class="ov sheet binfo" id="ov-bi-${v}"><div class="ovc pan"><div class="bi">${bldInfo(v)}</div>
     <div class="bi-act">${L?(ok?`<button class="btn" data-a="loc" data-v="${v}">派居民去这里</button>`:`<small>${!mt?'现在不是你的回合':!r?'先在「我的」里点一位居民':(banned(r,L)||'现在不能去这里')}</small>`):''}<button class="btn ghost" data-a="bclose">关闭</button></div></div></div>`}
 function overlay(){
+  if(S&&S.paused)return `<div class="ov" id="ov-pause"><div class="ovc pan"><div class="sea">⏸</div><div>老师暂停了一下</div><small>先听老师说，等一下就继续。</small></div></div>`;
   if(U.home&&S.phase==='play'&&myTurn()){const p=S.P[S.cur],r=p.R[U.sel];
     return `<div class="ov" id="ov-home"><div class="ovc pan"><div>在家里做什么？</div>
     <div class="step"><button class="btn" data-a="loc" data-v="craft">家中手工 · +1 果实</button><button class="btn" data-a="loc" data-v="ug" ${r&&r.g==='F'?'':'disabled'}>地下学堂 · +1 知识 · 搜查 +1</button></div>
@@ -2024,7 +2144,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;P
 /* 改变游戏的“意图”：本机直接执行，联机时客人送给房主执行 */
 function dispatch(i){if(NET.mode==='client'){if(NET.host&&NET.host.open)NET.host.send({t:'intent',i});else toast('还没连上房主');return}
   const seat=ONLINE()?NET.seat:i.a==='tradeans'&&S.trade?S.trade.to:i.a==='promise'?BADGER():S.cur;doIntent(seat,i)}
-function doIntent(seat,i){if(!S)return;
+function doIntent(seat,i){if(!S)return;if(S.paused)return toast('老师暂停了，等一下');
   if(i.a==='place'){if(S.phase!=='play'||S.ov||seat!==S.cur)return;if(i.loc==='fire')return;place(i.loc,i.ri)}
   else if(i.a==='build'){if(S.phase!=='play'||S.ov||seat!==S.cur)return;build(+i.v)}
   else if(i.a==='pass'){if(S.phase!=='play'||seat!==S.cur)return;S.P[S.cur].passed=true;note(`${pname(S.P[S.cur])}这一季休息了`);next()}
@@ -2037,16 +2157,20 @@ function doIntent(seat,i){if(!S)return;
   else if(i.a==='reveal'){S.phase='reveal';U.rv=0;FX.mode='fly';render()}
 }
 const ACT={
+  topen:()=>teachOpen(),sjoin:()=>studentJoin(),tgo:()=>clsAssign(),tpause:()=>clsPause(),tend:()=>clsEnd(),
+  tbig:()=>{CLS.big=!CLS.big;render()},tdisc:()=>{CLS.phase=CLS.phase==='disc'?'play':'disc';render()},tsize:v=>{CLS.size=+v;render()},
+  tcopy:()=>{const l=location.origin+location.pathname+'?class='+CLS.code;try{navigator.clipboard.writeText(l);toast('学生加入链接已复制')}catch(e){toast(l)}},
+  tquit:()=>{if(!confirm('关闭教室？所有桌的连线会断开。'))return;try{CLS.peer&&CLS.peer.destroy()}catch(e){}Object.assign(CLS,{role:null,students:[],tables:[],phase:'lobby'});render()},
   _upd:()=>{},
   give:v=>{if(!myTurn())return;dispatch({a:'give',k:v[0],n:+v.slice(1)})},
   pcol:()=>{UIST.pmini=!UIST.pmini;try{localStorage.setItem('ov_pmini',UIST.pmini?'1':'')}catch(e){}sfx('sel');render()},
-  setup:()=>{UIST.setup=UIST.setup?false:(qs.get('room')||ONLINE()?'cfg':'mode');sfx('swish');render();if(UIST.setup==='mode')requestAnimationFrame(()=>mScrollTo(UIST.mi||0))},
+  setup:()=>{UIST.setup=UIST.setup?false:(qs.get('room')||qs.get('class')||ONLINE()?'cfg':'mode');sfx('swish');render();if(UIST.setup==='mode')requestAnimationFrame(()=>mScrollTo(UIST.mi||0))},
   stage:v=>{UIST.setup=v;sfx('swish');render();if(v==='mode')requestAnimationFrame(()=>mScrollTo(Math.max(0,MODES.findIndex(x=>x.id===SET.mode))))},
   mnav:v=>mScrollTo((UIST.mi||0)+(+v)),
   mpick:v=>{v=+v;if(v!==(UIST.mi||0))return mScrollTo(v);const m=MODES[v];if(m.lock){sfx('hint');return toast('新的副本还在准备中')}SET.mode=m.id;sfx('card');UIST.setup='cfg';render()},
   side:v=>{if(UIST.side!==v)sfx('swish');UIST.side=v;if(v==='rules')UIST.rseen=true;render()},zoom:()=>{UIST.zoom=!UIST.zoom;render()},rvn:()=>{U.rv=(U.rv||0)+1;render()},rvp:()=>{U.rv=Math.max(0,(U.rv||0)-1);render()},howto:()=>{UIST.tut=0;render()},tutn:()=>{if(UIST.tut<TUTN-1){UIST.tut++;sfx('tick');render()}else tutEnd()},tutp:()=>{UIST.tut=Math.max(0,UIST.tut-1);render()},tutx:()=>tutEnd(),coachx:()=>coachDone(),retut:()=>{UIST.set=false;UIST.tut=0;LS.set('ov_coach','');COACH.on=false;COACH.placed=COACH.built=COACH.council=false;render()},
   set:()=>{UIST.set=!UIST.set;render()},
-  n:v=>{SET.n=+v;render()},me:v=>{SET.me=v;sfx('sel');render()},mode:v=>{SET.mode=v;if(NET.mode==='host')broadcastLobby();render()},
+  n:v=>{SET.n=+v;render()},me:v=>{SET.me=v;sfx('sel');render()},mode:v=>{SET.mode=v;if(NET.mode==='host')broadcastLobby();sfx('sel');render()},
   start:()=>{if(NET.mode==='client')return toast('等房主开始');if(NET.mode==='host'){if(NET.lobby.length<2)return toast('至少要 2 个人');SET.n=NET.lobby.length}toGame(newGame)},
   tab:v=>{UIST.tab=v;render()},host:()=>hostRoom(),join:()=>{const c=($('#rc')||{}).value||'';if(c.trim().length<4)return toast('输入 4 位房间码');joinRoom(c.trim())},
   copy:()=>{const u=location.origin+location.pathname+'?room='+NET.code;try{navigator.clipboard.writeText(u);toast('邀请链接已复制')}catch(e){toast(u)}},
