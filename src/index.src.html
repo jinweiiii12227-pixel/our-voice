@@ -796,6 +796,21 @@ html.booting .tscr2,html.booting .tscr2 *{animation-play-state:paused!important}
 .st-sign{max-width:min(14vw,240px)!important;right:calc(7% + var(--sw) - 2 * var(--px))!important;left:auto!important;bottom:calc(100% - var(--gy) + 6 * var(--px))!important}
 @media (min-aspect-ratio:3/4){.st-ch{height:calc(32 * var(--px))!important}}
 @media (max-aspect-ratio:3/4){#story .st-stage{--bs:1.18}#story .st-school{width:78vw!important;right:-6%!important}#story .st-sign{max-width:56vw!important;right:auto!important;left:4%!important;bottom:calc(100% - var(--gy) + 78vw * .9)!important}}
+
+.evbox{background:#fffaf0;border-radius:var(--r);padding:8px 10px;margin-top:8px;box-shadow:inset 4px 0 0 #c9961d,0 0 0 2px #ecdcb4}
+.evbox.done{box-shadow:inset 4px 0 0 #4f9a4a,0 0 0 2px #bfe0b4;background:#f3fbef}
+.ev-h b{display:block;font-weight:400;color:#8a5a14}.ev-h small{font-size:var(--fsx);opacity:.75}
+.ev-need{display:flex;flex-direction:column;gap:4px;margin:6px 0}
+.ev-r{display:grid;grid-template-columns:20px 1fr auto;gap:6px;align-items:center}.ev-r img{width:20px;height:20px}
+.ev-bar{height:8px;background:#ecdcb4;border-radius:2px;overflow:hidden}.ev-bar i{display:block;height:100%;background:linear-gradient(90deg,#e0a83a,#f2c14e);transition:width .6s var(--out)}
+.evbox.done .ev-bar i{background:#5aa64f}
+.ev-r em{font-style:normal;font-size:var(--fsx);min-width:3ch;text-align:right}
+.ev-who{display:flex;gap:6px;flex-wrap:wrap;font-size:var(--fsx);align-items:center}.ev-who span{display:inline-flex;align-items:center;gap:2px;color:var(--c)}.ev-who .ch{width:20px;height:20px}
+.ev-rule{display:block;font-size:var(--fsx);opacity:.7;margin-top:4px;line-height:1.45}
+.ev-give{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}.ev-give small{font-size:var(--fsx);opacity:.6}
+.btn.sm{padding:4px 8px;font-size:var(--fsx);min-height:0}.btn.sm img{width:16px;height:16px;vertical-align:middle}
+.evpop{margin:10px 0;padding:8px 12px;background:#fff6dc;border-radius:4px;box-shadow:inset 0 0 0 2px #e0c06a;display:flex;flex-direction:column;align-items:center;gap:2px}
+.evpop .stamp{position:static;transform:none;animation:none;margin-bottom:2px}.evpop b{font-weight:400;font-size:var(--fs)}.evpop small{font-size:var(--fsx);opacity:.8;text-align:center}
 </style>
 </head>
 <body>
@@ -860,6 +875,7 @@ const STEPS={
     ['做任务','点「任务」看清单。每个任务写着地点和要交的资源：你有居民在那里、资源够，就能交掉拿 1–2 分。'],
     ['揭发（小心用）','和别人在同一个地点时，可以拿掉他一个读书会/摊位，或请他一位居民回家。第一次会和他闹翻（0 分，之后他不收你帮忙），再揭发他每次 +1 分。']],
     tip:'先挑一个常碰面的人一直帮，3 次就能拿 6 分。资源不够就去采集点拿。'}};
+const SCORE_EV=['公共大事','+2 / +1','出资源帮忙完成，出最多的 +2'];
 const SCORE={
   owl:[['开读书会','+1～4','去有你居民的地点花知识开，越后开的越值钱'],['主导地点','每季 +1','季末某地点你的居民 + 读书会最多'],['建卡','看卡','有些卡写着分数']],
   squirrel:[['盖摊位','+1～4','去有你居民的地点花木材盖，越后盖的越值钱'],['主导地点','每季 +1','季末某地点你的居民 + 摊位最多'],['建卡','看卡','有些卡写着分数']],
@@ -870,6 +886,28 @@ const TOKV={club:[1,1,2,2,3,4],stall:[1,1,2,3,3,4]};
 const TOKR={club:'k',stall:'w'};
 const YIELD={gather:'f',log:'w',school:'k',market:'f',clinic:'t',hall:'t'};
 const RULE_LOCS=['gather','log','school','market','clinic','hall'];
+const EVENTS=[
+  {n:'修木桥',d:'河上的木桥被冲坏了，大家一起修。',need:{w:6},fail:'t',ft:'没修好：每人 −1 信任'},
+  {n:'冬储粮仓',d:'为冬天存粮，粮仓空着谁都不安心。',need:{f:6},fail:'f',ft:'没存够：每人 −1 果实'},
+  {n:'森林夜校',d:'晚上开一班读书会，谁都能来。',need:{k:4},fail:'t',ft:'没办成：每人 −1 信任'},
+  {n:'种回小树',d:'把砍掉的地方种回小树。',need:{w:3,f:3},fail:'forest',ft:'没种完：森林 −1'},
+  {n:'篝火晚会',d:'办一场大家都来的晚会。',need:{f:3,t:3},fail:'t',ft:'没办成：每人 −1 信任'},
+  {n:'修诊所屋顶',d:'诊所漏雨了，病人没地方躺。',need:{w:4,k:2},fail:'f',ft:'没修好：每人 −1 果实'}];
+function evNeed(){const e=S.ev;return e?Object.keys(e.need).reduce((a,k)=>a+e.need[k],0):0}
+function evHave(){const e=S.ev;return e?Object.keys(e.need).reduce((a,k)=>a+Math.min(e.need[k],e.got[k]||0),0):0}
+function evLeft(k){const e=S.ev;return e?Math.max(0,(e.need[k]||0)-(e.got[k]||0)):0}
+function newEvent(){if(!S.edeck||!S.edeck.length)S.edeck=shuffle(EVENTS.map((e,i)=>i));const E=EVENTS[S.edeck.pop()],m=S.n<=2?.5:S.n===3?.75:1,need={};
+  Object.keys(E.need).forEach(k=>need[k]=Math.max(1,Math.round(E.need[k]*m)));S.ev={...E,need,got:{},by:S.P.map(()=>0),done:false}}
+function canGive(p){return S.ev&&!S.ev.done&&Object.keys(S.ev.need).some(k=>evLeft(k)>0&&p.res[k]>0)}
+function give(k,n){const pi=S.cur,p=S.P[pi],e=S.ev;if(!e||e.done)return;n=Math.min(n,evLeft(k),p.res[k]);if(n<=0)return toast('这个已经够了，或你没有');
+  p.res[k]-=n;e.got[k]=(e.got[k]||0)+n;e.by[pi]+=n;note(`${pname(p)}为「${e.n}」出了 ${n} ${RN[k]}`);
+  FXQ.push(()=>{sfx('coin');floater&&toast(`「${e.n}」+${n} ${RN[k]}`)});
+  if(evHave()>=evNeed()){e.done=true;note(`「${e.n}」完成了！`);FXQ.push(()=>setTimeout(()=>sfx('win'),300))}
+  next()}
+function evResolve(lines){const e=S.ev;if(!e)return;
+  if(evHave()>=evNeed()){const top=Math.max(...e.by);S.P.forEach((q,i)=>{if(!e.by[i])return;const v=e.by[i]===top?2:1;gain(i,v,'card');lines.push(`「${e.n}」完成：${pname(q)}出了 ${e.by[i]} 份 · +${v} 分`)})}
+  else{if(e.fail==='forest'){S.resil=Math.max(0,S.resil-1)}else S.P.forEach(q=>{q.res[e.fail]=Math.max(0,q.res[e.fail]-1)});lines.push(`「${e.n}」没完成。${e.ft}`)}
+  S.ev=null}
 const QUESTS=[
   {n:'给学堂送午饭',loc:'school',cost:{f:2},vp:2},{n:'修市集的棚子',loc:'market',cost:{w:2},vp:2},{n:'帮诊所抄药方',loc:'clinic',cost:{k:1,f:1},vp:2},
   {n:'修聚会所的长椅',loc:'hall',cost:{w:1,f:1},vp:2},{n:'教孩子认野果',loc:'gather',cost:{k:1},vp:1},{n:'给伐木工讲安全',loc:'log',cost:{t:1,k:1},vp:2},
@@ -992,14 +1030,14 @@ function startSeason(){
     p.tab.forEach(c=>{if(c.fx.prod)add(p,c.fx.prod)});add(p,SEASON[S.season%4].bonus);
     RULE_LOCS.forEach(l=>{if((S.tok[l]||[]).some(t=>t.p===pi&&t.k==='stall'))add(p,{[YIELD[l]]:1})})});
   S.P.forEach(o=>o.tab.forEach(c=>{if(c.fx.pubAll)S.P.forEach(q=>add(q,c.fx.pubAll))}));
-  refill();
+  refill();newEvent();
   S.cur=S.first=S.season%S.n;U.sel=null;U.home=false;S.ov='season';S.phase='play';
   FXQ.push(()=>{sfx('season');if(S.mode==='scen'&&S.season<4)setTimeout(()=>{sfx('stamp');shake(.35)},520)});
   setLook();render();
 }
 function seasonGo(){S.ov=BADGER()>=0&&S.P[BADGER()].prom.length<6?'promise':null;render()}
 function addPromise(l){const p=S.P[BADGER()];if(!RULE_LOCS.includes(l))return;p.prom.push(l);p.done.push(false);note(`獾公开承诺：这季会去${LOC[l].n}`);S.ov=null;FXQ.push(()=>sfx('stamp'));render()}
-function canAct(q){const pi=S.P.indexOf(q);return q.R.some(avail)||S.market.some(c=>afford(q,costOf(q,c)))||(q.fac==='turtle'&&q.R.some(r=>r.at&&RULE_LOCS.includes(r.at))&&S.quests.some(x=>afford(q,QUESTS[x].cost)&&q.R.some(r=>r.at===QUESTS[x].loc)))||(FAC[q.fac].tok&&tokSpots(pi).length>0)}
+function canAct(q){const pi=S.P.indexOf(q);return q.R.some(avail)||canGive(q)||S.market.some(c=>afford(q,costOf(q,c)))||(q.fac==='turtle'&&q.R.some(r=>r.at&&RULE_LOCS.includes(r.at))&&S.quests.some(x=>afford(q,QUESTS[x].cost)&&q.R.some(r=>r.at===QUESTS[x].loc)))||(FAC[q.fac].tok&&tokSpots(pi).length>0)}
 function next(){
   U.sel=null;U.home=false;U.pick=null;
   if(S.winner!=null)return endGame();
@@ -1114,6 +1152,8 @@ function botTurn(pi){const p=S.P[pi],opts=[],lead=Math.max(...S.P.map(q=>q.vp)),
     S.P.forEach((q,j)=>{if(j===pi||relOf(p,j)<0||!canAid(pi,j))return;const k=['f','w','k','t'].find(k=>p.res[k]>1);if(k)opts.push({v:(relOf(p,j)<3?2:1)+rnd()-(q.vp>=lead&&lead>15?1.5:0),f:()=>aid(j,k)})});
     RULE_LOCS.forEach(l=>{if(!p.R.some(r=>r.at===l))return;exposable(pi,l).forEach(t=>opts.push({v:(relOf(p,t.p)<0?1.8:.6)+S.P[t.p].vp/12+rnd(),f:()=>strike(t)}))})}
   S.market.forEach((c,i)=>{const cc=costOf(p,c);if(afford(p,cc))opts.push({v:c.vp+.8+rnd()*1.5,f:()=>build(i)})});
+  if(canGive(p)){const e=S.ev,k=Object.keys(e.need).filter(k=>evLeft(k)>0&&p.res[k]>0).sort((a,b)=>p.res[b]-p.res[a])[0],top=Math.max(...e.by),near=evNeed()-evHave()<=2;
+    opts.push({v:1.4+(near?1.5:0)+(e.by[pi]<top?.6:0)+(p.res[k]>2?.5:0)+rnd(),f:()=>give(k,Math.min(2,p.res[k]))})}
   p.R.forEach((r,ri)=>{if(!avail(r))return;
     LOCS.forEach(L=>{if(L.id==='fire'||L.id==='craft')return;if(L.home&&!(L.id==='ug'&&S.mode==='scen'))return;if(!canPlace(r,L))return;let v=1+rnd()*1.5;
       if(L.id==='ug')v=S.search>=4?.2:1.6;
@@ -1139,7 +1179,7 @@ function botTick(){if(BOTT||!SOLO()||S.phase!=='play')return;let job=null;
   if(job)BOTT=setTimeout(()=>{BOTT=null;job()},S.ov?1200:900)}
 /* ---------- 季末 ---------- */
 function evening(){
-  const lines=[];
+  const lines=[];evResolve(lines);
   RULE_LOCS.forEach(l=>{const w=ruler(l);if(w>=0){gain(w,1,'rule');lines.push(`${pname(S.P[w])}主导${LOC[l].n} · +1 分`)}});
   const bi=BADGER();if(bi>=0){const b=S.P[bi];if(b.prom.length){if(b.done.every(Boolean)){const v=b.prom.length+1;gain(bi,v,'fac');b.kept++;lines.push(`獾做到了全部 ${b.prom.length} 条承诺 · +${v} 分`)}
     else{const miss=b.done.filter(x=>!x).length;gain(bi,-miss,'fac');b.broke++;lines.push(`獾有 ${miss} 条承诺没做到 · −${miss} 分，没做到的划掉`);b.prom=b.prom.filter((l,i)=>b.done[i]);b.done=b.prom.map(()=>false)}}
@@ -1553,7 +1593,7 @@ function cardHtml(c,i,p,mt=true){const t=TYPE[c.type],cc=costOf(p,c),ok=afford(p
 function scoreBoard(p,pi){const F=FAC[p.fac],rk=S.P.map((q,i)=>[q,i]).sort((a,b)=>b[0].vp-a[0].vp);
   return `<div class="sb">
   <div class="sb-goal"><b>目标</b><p>谁先拿到 <em>${WIN} 分</em>，谁立刻赢。<br><small>第 ${MAXSEASON} 季结束还没人到，就比分数。</small></p></div>
-  <div class="hscore"><b class="hs-h">怎么拿分</b>${[pi,...S.P.map((q,i)=>i).filter(i=>i!==pi)].filter((i,k,a)=>a.findIndex(j=>S.P[j].fac===S.P[i].fac)===k).map(i=>{const q=S.P[i];return `<div class="hs ${i===pi?'me':''}" style="--c:${FCOL[q.fac]}"><div class="hs-who">${chImg(q.fac)}<b>${i===pi?'你 · ':''}${FAC[q.fac].n}</b>${i===pi?'':`<small>${pname(q)}</small>`}</div>${SCORE[q.fac].map(([a,v,d])=>`<div class="hs-r"><em>${v}</em><span><b>${a}</b><small>${d}</small></span></div>`).join('')}</div>`}).join('')}</div>
+  <div class="hscore"><b class="hs-h">怎么拿分</b>${[pi,...S.P.map((q,i)=>i).filter(i=>i!==pi)].filter((i,k,a)=>a.findIndex(j=>S.P[j].fac===S.P[i].fac)===k).map(i=>{const q=S.P[i];return `<div class="hs ${i===pi?'me':''}" style="--c:${FCOL[q.fac]}"><div class="hs-who">${chImg(q.fac)}<b>${i===pi?'你 · ':''}${FAC[q.fac].n}</b>${i===pi?'':`<small>${pname(q)}</small>`}</div>${[...SCORE[q.fac],SCORE_EV].map(([a,v,d])=>`<div class="hs-r"><em>${v}</em><span><b>${a}</b><small>${d}</small></span></div>`).join('')}</div>`}).join('')}</div>
   <div class="howme" style="--c:${FCOL[p.fac]}"><div class="hm-h">${chImg(p.fac)}<div><b>一步步来 · ${F.n}</b><small>${STEPS[p.fac].t}</small></div></div>
     <ol>${STEPS[p.fac].s.map(([a,b])=>`<li><b>${a}</b><span>${rx(b)}</span></li>`).join('')}</ol>
     <p class="hm-tip">小建议：${STEPS[p.fac].tip}</p>
@@ -1567,6 +1607,12 @@ function scoreBoard(p,pi){const F=FAC[p.fac],rk=S.P.map((q,i)=>[q,i]).sort((a,b)
   </div></div>`}
 const FCOL={owl:'#3f6fc0',squirrel:'#d9822b',badger:'#8a5bb5',turtle:'#3f9b4a'};
 const RELN={'-1':'闹翻','0':'陌生','1':'友好','2':'亲近','3':'挚友'};
+function evHtml(p,mt){const e=S&&S.ev;if(!e)return '';const ks=Object.keys(e.need),top=Math.max(0,...e.by);
+  return `<div class="evbox ${e.done?'done':''}"><div class="ev-h"><b>公共大事 · ${e.n}</b><small>${e.done?'完成了！季末发分':e.d}</small></div>
+    <div class="ev-need">${ks.map(k=>`<span class="ev-r">${img(k)}<span class="ev-bar"><i style="width:${Math.min(100,(e.got[k]||0)/e.need[k]*100)}%"></i></span><em>${Math.min(e.got[k]||0,e.need[k])}/${e.need[k]}</em></span>`).join('')}</div>
+    <div class="ev-who">${S.P.map((q,i)=>e.by[i]?`<span style="--c:${FCOL[q.fac]}">${chImg(q.fac)}${e.by[i]}${e.by[i]===top?'★':''}</span>`:'').join('')||'<small>还没人出力</small>'}</div>
+    <small class="ev-rule">完成：出最多的 +2 分，其他出力的 +1 分。${e.ft}。</small>
+    ${!e.done&&mt?`<div class="ev-give">${ks.filter(k=>evLeft(k)>0).map(k=>[1,2].map(n=>`<button class="btn ghost sm" data-a="give" data-v="${k}${n}" ${p.res[k]>=n&&evLeft(k)>=n?'':'disabled'}>出 ${n} ${img(k)}</button>`).join('')).join('')}<small>出力算一次行动</small></div>`:''}</div>`}
 function facHtml(p,pi,mt){const F=FAC[p.fac];
   if(F.tok){const n=tokN(p),c=tokCost(p),spots=tokSpots(pi);
     return `<div class="fac" style="--c:${FCOL[p.fac]}"><div class="fac-h"><b>${F.tn}</b><span class="toks">${Array.from({length:6},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><small>${n}/6</small></div>
@@ -1593,7 +1639,7 @@ function renderGame(){
   const meHtml=`
       <div class="who">${chImg(p.fac)}<div class="whot"><b>${ONLINE()?pname(p):F.n}</b><small>${F.role} · 地盘：${LOC[F.home].n}</small></div><div class="bigsc"><b data-n="${sc.total}">${sc.total}</b><small>/${WIN}</small></div></div>
       <div class="res">${['f','w','k','t'].map(k=>`<span class="rchip" title="${RN[k]}">${img(k)}<b data-n="${p.res[k]}">${p.res[k]}</b><small data-l="${RN[k]}"></small></span>`).join('')}</div>
-      ${facHtml(p,pi,mt)}
+      ${facHtml(p,pi,mt)}${evHtml(p,mt)}
       <div class="rs">${p.R.map(resident).join('')}</div>
       <button class="btn red wide" data-a="pass" ${mt?'':'disabled'}>本季休息</button>
     `;
@@ -1631,6 +1677,7 @@ function overlay(){
   if(S.ov==='season'&&U.seen!==S.season){const D=S.season<4?DECREES[S.season]:null;
     return `<div class="ov" id="ov-season${S.season}"><div class="ovc pan"><img class="px sicb" src="${A(SICON[S.season%4])}" alt=""><div class="sea">${SNAME(S.season)}</div><small>第 ${S.season+1} 季 · 先到 ${WIN} 分的人赢</small>
     ${S.mode==='scen'&&D?`<div class="decree"><span class="stamp slam">新规定</span><div>${D.t}</div><small>${D.d}</small></div>`:''}
+    ${S.ev?`<div class="evpop"><span class="stamp">公共大事</span><b>${S.ev.n}</b><small>${S.ev.d}<br>需要 ${Object.keys(S.ev.need).map(k=>`${S.ev.need[k]} ${RN[k]}`).join('、')} · 出最多的 +2 分</small></div>`:''}
     <div class="lead">${S.P.slice().sort((a,b)=>b.vp-a.vp).map(q=>`<span style="--c:${FCOL[q.fac]}">${chImg(q.fac)}${q.vp}</span>`).join('')}</div>
     <button class="btn" data-a="go">开始这一季</button></div></div>`}
   if(S.ov==='promise'){const bi=BADGER(),b=S.P[bi];
@@ -1899,11 +1946,12 @@ function doIntent(seat,i){if(!S)return;
   else if(i.a==='go'){if(S.ov==='season')seasonGo()}
   else if(i.a==='promise'){if(S.ov!=='promise'||seat!==BADGER())return;addPromise(i.loc)}
   else if(i.a==='tradeans'){if(S.ov!=='trade'||!S.trade||seat!==S.trade.to)return;tradeAns(!!i.ok)}
-  else if(['tok','aid','strike','quest','fire'].includes(i.a)){if(S.phase!=='play'||S.ov||seat!==S.cur)return;
-    if(i.a==='tok')placeTok(i.loc);else if(i.a==='aid')aid(i.to,i.k);else if(i.a==='strike')strike(i.tg||{});else if(i.a==='quest')quest(+i.qi);else fireAct(i)}
+  else if(['tok','aid','strike','quest','fire','give'].includes(i.a)){if(S.phase!=='play'||S.ov||seat!==S.cur)return;
+    if(i.a==='give')give(i.k,+i.n);else if(i.a==='tok')placeTok(i.loc);else if(i.a==='aid')aid(i.to,i.k);else if(i.a==='strike')strike(i.tg||{});else if(i.a==='quest')quest(+i.qi);else fireAct(i)}
   else if(i.a==='reveal'){S.phase='reveal';U.rv=0;FX.mode='fly';render()}
 }
 const ACT={
+  give:v=>{if(!myTurn())return;dispatch({a:'give',k:v[0],n:+v.slice(1)})},
   pcol:()=>{UIST.pmini=!UIST.pmini;try{localStorage.setItem('ov_pmini',UIST.pmini?'1':'')}catch(e){}sfx('sel');render()},
   setup:()=>{UIST.setup=UIST.setup?false:(qs.get('room')||ONLINE()?'cfg':'mode');sfx('swish');render();if(UIST.setup==='mode')requestAnimationFrame(()=>mScrollTo(UIST.mi||0))},
   stage:v=>{UIST.setup=v;sfx('swish');render();if(v==='mode')requestAnimationFrame(()=>mScrollTo(Math.max(0,MODES.findIndex(x=>x.id===SET.mode))))},
