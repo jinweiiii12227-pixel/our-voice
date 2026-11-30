@@ -1238,7 +1238,7 @@ function charAt(fac,x,y,o={}){
   return `<div ${o.id?`id="${o.id}"`:''} class="chw ${o.sick?'sick':''} ${o.hop?'hop':''} ${o.drop?'drop':''}" style="left:${x-32}px;top:${y-60}px;z-index:${Math.round(y)+2}">${chImg(fac,o.dir||'se',o.flip?'flip':'')}${o.f&&S.mode==='scen'?'<i class="dot"></i>':''}</div>`}
 /* 性能：静态层（天空、森林、地块、装饰）烘焙进 canvas，只在森林变化时重画；动态层每次更新 */
 const IMGS={};let IMGS_READY=false;
-const imgReady=Promise.all(Object.keys(META).map(k=>new Promise(res=>{const im=new Image();im.onload=im.onerror=()=>res();im.src=A(k);IMGS[k]=im}))).then(()=>{IMGS_READY=true;makeOutlines();if((S&&$('#mw'))||UIST.tut!=null)render()});
+const imgReady=Promise.all(Object.keys(META).map(k=>new Promise(res=>{const im=new Image();im.onload=im.onerror=()=>res();im.src=A(k);IMGS[k]=im}))).then(()=>{IMGS_READY=true;if(SCENE&&SCENE.md==='af')SCENE.md=null;makeOutlines();if((S&&$('#mw'))||UIST.tut!=null)render()});
 const OUTL={};
 function makeOutlines(){[...Object.values(BLD),...Object.values(HOMES)].forEach(d=>{if(OUTL[d.k])return;const im=IMGS[d.k];if(!im||!im.width)return;
   const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);let a;try{a=x.getImageData(0,0,w,h).data}catch(e){OUTL[d.k]=null;return}
@@ -1313,7 +1313,7 @@ const PAL_BASE={o:'#23331a',d:'#3c6e2a',m:'#5a9a3c',l:'#86c45a',h:'#b5e07a',tr:'
 const PAL_AF={o:'#3a2a1a',d:'#5e7a3a',m:'#7f9a4a',l:'#a8b860',h:'#cfd884',tr:'#6a4a2a',trl:'#8a6438',pd:'#4f6e34',pm:'#6a8c42',pl:'#93ad58'};
 const PAL={...PAL_BASE};
 const SC_BASE={sky:['#9fd6ee','#b4e0f0','#c8e9f0','#dcf0ea'],cl:['#ffffff','#e6f3f6'],r1:'#a7c8c0',r2:'#86ae98',g:'#5a9a3c',s1:'#4e8a34',s2:'#6aac46',cd:'#3f7a2e',cm:'#4a8432',snow:null,dens:1};
-const SC_AF={sky:['#8fc4e6','#acd2e8','#cfe0dc','#ecdcb8'],cl:['#ffffff','#f3ead8'],r1:'#b49a86',r2:'#a07a5c',g:'#c9a26c',s1:'#b38a58',s2:'#d8b67c',cd:'#a8824f',cm:'#b8925c',snow:'#f1ece2',dens:.45};
+const SC_AF={sky:['#8fc4e6','#acd2e8','#cfe0dc','#ecdcb8'],cl:['#ffffff','#f3ead8'],r1:'#b49a86',r2:'#a07a5c',g:'#c9a26c',s1:'#b38a58',s2:'#d8b67c',cd:'#a8824f',cm:'#b8925c',snow:'#f1ece2',dens:.2};
 function roundTree(x,X,Y,r,R){
   x.fillStyle=PAL.o;x.fillRect(X-2,Y-7,5,8);x.fillStyle=PAL.tr;x.fillRect(X-1,Y-7,3,7);x.fillStyle=PAL.trl;x.fillRect(X-1,Y-7,1,6);
   const cy=Y-6-r;
@@ -1323,7 +1323,7 @@ function roundTree(x,X,Y,r,R){
   disc(x,Math.round(X-r*.35),Math.round(cy-r*.55),r*.32,PAL.l);
   x.fillStyle=PAL.h;for(let i=0;i<3;i++)x.fillRect(Math.round(X-r*.5+R()*r*.5),Math.round(cy-r*.75+R()*r*.4),1,1);
 }
-function poplar(x,X,Y,h,R){h=Math.round(h*1.25);const w=Math.max(2,Math.round(h*.16));
+function poplar(x,X,Y,h,R){const pi=IMGS.poplar_af;if(pi&&pi.width){const s=Math.max(.35,Math.min(1,h/26)),w=Math.round(pi.width*s*.5),hh=Math.round(pi.height*s*.5);x.drawImage(pi,X-(w>>1),Y-hh,w,hh);return}h=Math.round(h*1.25);const w=Math.max(2,Math.round(h*.16));
   x.fillStyle=PAL.tr;x.fillRect(X,Y-3,1,3);
   for(let i=0;i<h;i++){const t=i/h,ww=Math.max(1,Math.round(w*Math.sin(Math.PI*Math.min(1,t*1.15))));const yy=Y-3-h+i;
     x.fillStyle=PAL.o;x.fillRect(X-ww-1,yy,ww*2+3,1);x.fillStyle=PAL.pd;x.fillRect(X-ww,yy,ww*2+1,1);x.fillStyle=PAL.pm;x.fillRect(X-ww,yy,ww,1);if(i%3===0){x.fillStyle=PAL.pl;x.fillRect(X-ww+1,yy,1,1)}}}
@@ -1345,9 +1345,11 @@ function buildScene(af){
   C.sky.forEach((c,i)=>{b.fillStyle=c;b.fillRect(0,Math.round(hz*i/4),W,Math.ceil(hz/4)+1)});
   b.fillStyle='#fff';[[60,20],[200,34],[420,16],[600,30]].forEach(([cx,cy])=>{for(let k=0;k<5;k++){disc(b,cx+k*6,cy-(k%2)*3,5,C.cl[0])}b.fillStyle=C.cl[1];b.fillRect(cx-4,cy+3,34,2)});
   const ridge=(base,amp,col,seed)=>{const r=rng(seed);let y=base;for(let X=0;X<W;X++){y+= (r()-.5)*2.2;y=Math.max(base-amp,Math.min(base+amp*.3,y));const yy=Math.round(y+Math.sin(X/37+seed)*amp*.6);b.fillStyle=col;b.fillRect(X,yy,1,hz+40-yy)}};
+  const BGI=af&&IMGS.scene_af&&IMGS.scene_af.width?IMGS.scene_af:null;
   ridge(hz-30-(af?14:0),26+(af?16:0),C.r1,3);if(C.snow){const r=rng(3);}ridge(hz-12,18,C.r2,9);
   b.fillStyle=C.g;b.fillRect(0,hz,W,H-hz);
   for(let i=0;i<W*H/60;i++){b.fillStyle=R()<.5?C.s1:C.s2;b.fillRect(Math.floor(R()*W),hz+Math.floor(R()*(H-hz)),1,1)}
+  if(BGI)b.drawImage(BGI,0,0,W,H);
   const P=(r,c)=>{const p=iso(r,c);return{x:p.x/2,y:p.y/2}};
   const top={x:P(0,0).x,y:P(0,0).y-TH/4},right={x:P(0,N-1).x+TW/4,y:P(0,N-1).y},bot={x:P(N-1,N-1).x,y:P(N-1,N-1).y+TH/4},left={x:P(N-1,0).x-TW/4,y:P(N-1,0).y};
   const lowEdge=X=>X<=bot.x?left.y+(bot.y-left.y)*(X-left.x)/(bot.x-left.x):bot.y+(right.y-bot.y)*(X-bot.x)/(right.x-bot.x);
@@ -1362,9 +1364,9 @@ function buildScene(af){
     if(isIn(X,Y,2))return;
     const front=X>left.x&&X<right.x?Y>lowEdge(X):Y>(X<left.x?left.y:right.y);
     const k=Math.min(1,.45+(Y-hz)/(H-hz)*.9);
-    trees.push({X,Y,front,pine:R()<.35,r:Math.round((6+R()*6)*k),h:Math.round((16+R()*14)*k)})};
+    trees.push({X,Y,front,pine:R()<(C.dens<1?.75:.35),r:Math.round((6+R()*6)*k),h:Math.round((16+R()*14)*k)})};
   for(let c=0;c<70;c++){const cx=R()*W,cy=hz+R()*(H-hz);if(isIn(cx,cy,10))continue;
-    const g=b;g.fillStyle=C.cd;disc(g,Math.round(cx),Math.round(cy),14+R()*10,C.cm);
+    const g=b;if(!BGI){g.fillStyle=C.cd;disc(g,Math.round(cx),Math.round(cy),14+R()*10,C.cm)}
     const n=Math.round((8+Math.floor(R()*14))*C.dens);for(let i=0;i<n;i++){const a=R()*6.28,d=R()*26;addT(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.6)}}
   for(let i=0;i<420*C.dens;i++){const t=R();let X,Y;
     if(t<.5){X=left.x+R()*(top.x-left.x);if(R()<.5)X=top.x+R()*(right.x-top.x);Y=upEdge(X)-4-R()*40}
@@ -1377,7 +1379,7 @@ function buildScene(af){
   const deco=(fn)=>{const c=document.createElement('canvas');c.width=12;c.height=10;fn(c.getContext('2d'),6,9);return c};
   SCENE.bush=deco(bush);SCENE.rock=deco(rock);
 }
-function AFSW(af){Object.values(BLD).forEach(d=>{const b=d.k.replace(/_af$/,'');d.k=af&&META[b+'_af']?b+'_af':b});if(IMGS_READY)makeOutlines()}
+function AFSW(af){[...Object.values(BLD),...Object.values(HOMES)].forEach(d=>{const b=d.k.replace(/_af$/,'');d.k=af&&META[b+'_af']?b+'_af':b});if(IMGS_READY)makeOutlines()}
 const TK=k=>S&&S.mode==='scen'&&META[k+'_af']?k+'_af':k;
 const DECO=[[3,1,'bush'],[2,3,'rock'],[6,2,'bush'],[5,2,'rock'],[3,5,'bush'],[0,4,'bush'],[1,6,'rock'],[6,5,'bush'],[8,2,'bush'],[8,4,'rock'],[2,5,'bush'],[5,3,'bush']];
 
