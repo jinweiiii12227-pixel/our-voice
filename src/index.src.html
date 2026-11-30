@@ -764,6 +764,27 @@ html.booting .tscr2,html.booting .tscr2 *{animation-play-state:paused!important}
 .rd{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;animation:sheetIn .6s var(--out) backwards;animation-delay:calc(var(--i)*.35s + .2s)}
 .rd img{width:52px;image-rendering:pixelated}.rd b{display:block;font-weight:400}.rd small{opacity:.8}
 @media (max-width:600px){.rv2 .st-ch{height:clamp(52px,min(12vh,16vw),120px)}.rv2 .st-school{width:min(40vw,30vh)}}
+
+.st-stage{--gy:72.5%;background:#0b1230 url(assets/bg_day.png) center bottom/auto 100% repeat-x!important;image-rendering:pixelated;transition:none}
+.st-stage.bg-dusk{background-image:url(assets/bg_dusk.png)!important}
+.st-stage.bg-night{background-image:url(assets/bg_night.png)!important}
+.rv2 .rv-art .st-stage{--gy:72.5%}
+.st-ff{inset:0;opacity:0;transition:opacity 1.5s}
+.bg-dusk .st-ff,.bg-night .st-ff{opacity:1}
+.st-ff b{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;background:#ffe9a0;box-shadow:0 0 6px 2px rgba(255,220,120,.6);animation:ff var(--d) ease-in-out var(--s) infinite alternate;opacity:.2}
+@keyframes ff{0%{transform:translate(0,0);opacity:.15}50%{opacity:1}100%{transform:translate(18px,-14px);opacity:.3}}
+.st-school{bottom:calc(100% - var(--gy) - 4%)!important;right:6%!important}
+.st-ch{filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.st-ch:not(.talk){filter:brightness(.85) drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.bg-night .st-ch{filter:brightness(.78) saturate(.85) drop-shadow(0 4px 0 rgba(0,0,0,.3))}
+.bg-night .st-ch.talk{filter:brightness(.95) drop-shadow(0 0 10px rgba(255,220,150,.25))}
+.bg-dusk .st-ch{filter:sepia(.15) brightness(.92) drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+@media (max-aspect-ratio:3/4){
+  #story .st-stage{background-size:auto 118%!important;--gy:67.5%}
+  #story .st-ch{height:clamp(64px,25vw,150px)}
+  #story .st-school{width:min(40vw,34vh);right:1%!important}
+  #story .st-sign{left:auto;right:4%;bottom:calc(100% - var(--gy) + min(50vw,38vh)*.95);max-width:58vw}
+}
 </style>
 </head>
 <body>
@@ -1684,7 +1705,7 @@ const STORY=[
   {bg:'night',cast:['girl'],sign:1,who:'narr',t:'这是森林里的故事。接下来的每一个选择，都由你来做。'}];
 function stageHTML(c){const cast=(c.cast||[]).map(k=>{const C=CAST[k];return `<img class="st-ch ${c.who===k?'talk':''} ${k==='girl'&&c.sad?'sad':''}" data-k="${k}" src="${A(C.img)}" style="left:${(c.pos&&c.pos[k])||C.x}%" alt="${C.n}">`}).join('');
   return `<div class="st-stage bg-${c.bg} ${c.school||''}">
-    <i class="st-stars"></i><i class="st-moon"></i><i class="st-hills"></i><i class="st-trees"></i><i class="st-ground"></i>
+    <i class="st-ff">${Array.from({length:10},(_,k)=>`<b style="--x:${(k*37)%100}%;--y:${55+(k*13)%25}%;--d:${3+k%4}s;--s:${(k*.7)%4}s"></b>`).join('')}</i>
     <span class="st-school"><img src="${A('b_school')}" alt=""><i class="st-glow"></i></span>
     ${c.sign?`<span class="st-sign ${c.sign===1?'':'new'}"><b>告示</b>${typeof c.sign==='string'?c.sign.replace('告示：',''):'女孩不用再来学堂了。'}</span>`:''}
     ${cast}${c.extra||''}</div>`}
