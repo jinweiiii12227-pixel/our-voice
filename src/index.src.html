@@ -891,6 +891,74 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 .tch .opt{background:#f3e3bf;color:#3b2414;opacity:1}.tch .opt.on{background:#f2c14e}
 .tch{font-size:var(--fss)}.tch .tc-r{font-size:var(--fss);grid-template-columns:18px 28px minmax(0,1fr) 80px 30px}.tch .tc-h b{font-size:var(--fs)}.tch .tc-h span,.tch .tc-x{font-size:var(--fsx)}
 .tch-meta{font-size:var(--fss)}.tch-box>b{font-size:var(--fs)}.tch-st span{font-size:var(--fss)}.tzd-q{font-size:var(--fs)!important}.tch.big .tzd-q{font-size:var(--fsl)!important}
+
+/* 政策对决 */
+.btn.purple.wide{width:100%;margin:6px 0 0}
+.laws{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;font-size:var(--fsx)}.laws small{opacity:.6;margin-right:4px}.laws span{background:#4e4270;color:#fff1d6;padding:1px 8px;border-radius:999px}
+.polpick{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.polc{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;cursor:pointer;background:#fffaf0;border-radius:6px;padding:10px 12px;box-shadow:0 0 0 2px #4e4270,0 4px 0 #2a1d40;font:inherit;color:#3b2414;transition:transform .2s var(--spring)}
+.polc:hover{transform:translateY(-2px)}.polc b{font-weight:400;font-size:var(--fs);color:#4e4270}.polc small{font-size:var(--fsx)}
+.pol-who{display:flex;align-items:center;gap:3px;font-size:var(--fsx)}.pol-who .ch{width:22px;height:22px}.pol-who em{font-style:normal;opacity:.6;margin:0 8px 0 2px}
+.polc.big{cursor:default;margin:0 auto 10px;max-width:420px;position:relative;padding-top:16px}.polc.big .stamp{position:absolute;top:-10px;left:10px}.dp-by{opacity:.6}
+.dp-q{margin:8px 0 4px;font-size:var(--fss)}
+.dp-sts{display:flex;gap:8px;justify-content:center;margin-top:10px}.dp-st{display:inline-flex;align-items:center;gap:2px;opacity:.5;font-size:var(--fsx)}.dp-st.ok{opacity:1;color:var(--c)}.dp-st .ch{width:24px;height:24px}
+#duel{position:fixed;inset:0;z-index:170;background:rgba(6,5,12,.86);display:grid;place-items:center;animation:fadeIn .4s var(--out)}
+#duel.out{animation:fadeOut .45s var(--io) forwards}
+.dl-stage{position:relative;width:min(96vw,920px);height:min(88vh,560px);border-radius:8px;overflow:hidden;background:#1b1530 url(assets/bg_dusk.png) center bottom/auto 100% repeat-x;image-rendering:pixelated;box-shadow:0 0 0 4px #1e110a,0 0 0 7px #c9a86a,0 20px 60px rgba(0,0,0,.6);animation:popIn .5s var(--spring)}
+.dl-title{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-shadow:0 2px 0 #000;width:90%;text-align:center}
+.dl-title .stamp{position:static;transform:rotate(-3deg)}.dl-title b{font-weight:400;font-size:var(--fsl)}.dl-title small{font-size:var(--fsx);opacity:.9}
+.dl-hp{position:absolute;top:96px;width:40%;display:flex;flex-direction:column;gap:3px;color:#fff;font-size:var(--fsx);text-shadow:0 2px 0 #000}
+.dl-hp.a{left:4%}.dl-hp.b{right:4%;align-items:flex-end;text-align:right}
+.dl-hp i{display:block;width:100%;height:14px;background:#2a1d14;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #5a3a22;border-radius:2px;overflow:hidden}
+.dl-hp b{display:block;height:100%;background:linear-gradient(#7fe07a,#3fae3a);transition:width .6s var(--out)}.dl-hp.b b{background:linear-gradient(#ff9a7a,#d0503a);margin-left:auto}
+.dl-hp em{font-style:normal;font-size:var(--fs)}
+.dl-field{position:absolute;left:0;right:0;bottom:8%;height:52%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end}
+.dl-team{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;transition:transform .25s var(--out),filter .2s}
+.dl-ch{width:clamp(70px,13vw,130px);image-rendering:pixelated;margin:0 -14px;transform:translateY(calc(var(--k)*-10px));filter:drop-shadow(0 6px 0 rgba(0,0,0,.35));animation:dlIdle 1.2s ease-in-out infinite alternate;animation-delay:calc(var(--k)*.2s)}
+@keyframes dlIdle{to{translate:0 -4px}}
+.dl-team.a.hit{transform:translateX(18%)}.dl-team.b.hit{transform:translateX(-18%)}
+.dl-team.hurt{animation:dlHurt .45s steps(2) 2;filter:brightness(1.6) saturate(.2) sepia(1) hue-rotate(-30deg)}
+@keyframes dlHurt{50%{transform:translateX(-6px)}}
+.dl-team.lose{filter:grayscale(.8) brightness(.6);transform:translateY(6px)}.dl-team.win .dl-ch{animation:dlJump .5s ease-in-out infinite alternate}
+@keyframes dlJump{to{translate:0 -16px}}
+.dl-mid{display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:12%;width:clamp(120px,22vw,200px)}
+.dl-vs{font-family:Quest,serif;font-size:calc(var(--fsl)*1.2);color:#f2c14e;text-shadow:0 3px 0 #000}
+.dl-dice{display:flex;gap:6px;min-height:40px}.dl-round{font-size:var(--fsx);color:#fff;text-shadow:0 2px 0 #000}
+.die{width:34px;height:34px;background:#fffaf0;border-radius:6px;box-shadow:0 0 0 2px #000,inset 0 -4px 0 #d8c8a0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:4px;box-sizing:border-box;gap:1px}
+.die i{border-radius:50%}.die i.on{background:#2a1a10;margin:1px}
+.dl-dice.roll .die{animation:dieRoll .18s linear infinite}@keyframes dieRoll{50%{transform:rotate(20deg) translateY(-4px)}}
+.die.top{box-shadow:0 0 0 2px #000,0 0 0 4px #f2c14e,inset 0 -4px 0 #d8c8a0;transform:scale(1.15)}
+.dl-say{position:absolute;bottom:62%;background:#fff;color:#3b2414;padding:4px 10px;border-radius:4px;box-shadow:0 0 0 2px #000;font-size:var(--fss);opacity:0;pointer-events:none}
+.dl-say.a{left:14%}.dl-say.b{right:14%}.dl-say.on{animation:sayIn 1.1s var(--out)}
+@keyframes sayIn{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+.dl-dmg{position:absolute;bottom:55%;font-size:calc(var(--fsl)*1.1);color:#ff5a3a;text-shadow:0 3px 0 #000;font-weight:400;animation:dmgUp 1s var(--out) forwards}
+.dl-dmg.a{left:22%}.dl-dmg.b{right:22%}@keyframes dmgUp{from{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1;transform:scale(1.2)}to{opacity:0;transform:translateY(-40px)}}
+.dl-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .4s;color:#fff;text-shadow:0 2px 0 #000}
+.dl-end.on{opacity:1;pointer-events:auto}
+.dl-stampbig{font-size:calc(var(--fsl)*2);padding:6px 24px;border:5px solid currentColor;transform:rotate(-6deg);animation:stampIn .5s var(--spring)}
+.dl-stampbig.ok{color:#7fe07a}.dl-stampbig.no{color:#ff7a5c}
+@keyframes stampIn{from{transform:scale(2.2) rotate(-6deg);opacity:0}to{transform:rotate(-6deg);opacity:1}}
+.dl-skip{position:absolute;right:10px;bottom:10px;border:0;background:rgba(0,0,0,.5);color:#fff;padding:4px 10px;border-radius:3px;font:inherit;font-size:var(--fsx);cursor:pointer}
+@media (max-width:600px){.dl-hp{top:108px}.dl-ch{margin:0 -20px}.die{width:26px;height:26px}}
+
+.dl-stage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:4%;padding:12px 4% 0;box-sizing:border-box}
+.dl-title{position:static;transform:none;grid-column:1/-1;width:auto;margin:0 auto 8px}
+.dl-hp{position:static;width:auto}
+.dl-hp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dl-field{position:relative;grid-column:1/-1;left:auto;right:auto;bottom:auto;height:auto;align-self:stretch;grid-template-columns:1fr 1fr;padding-bottom:6%}
+.dl-mid{position:absolute;left:50%;top:6%;transform:translateX(-50%);flex-direction:row;flex-wrap:wrap;justify-content:center;width:auto;padding:0;gap:10px;z-index:2}
+.dl-round{flex-basis:100%;text-align:center}
+.dl-say{bottom:auto;top:46%}
+.dl-dmg{bottom:auto;top:40%}
+.dl-end{background:rgba(6,5,12,.72)}
+.dl-end small{font-size:var(--fss);text-align:center;padding:0 12px}
+.polc.big{padding-top:22px}.polc.big .stamp{top:-12px}
+@media (max-width:600px){.dl-stage{padding:10px 3% 0}.dl-title b{font-size:var(--fs)}.dl-mid{top:2%;gap:6px}.dl-vs{font-size:var(--fs)}.dl-ch{width:clamp(60px,20vw,100px)}}
+
+.dl-end{z-index:6}
+.dl-team.hurt{filter:none;animation:dlHurt2 .5s steps(2) 1}
+@keyframes dlHurt2{0%,50%{filter:brightness(2.2) saturate(0);transform:translateX(-6px)}51%,100%{filter:none;transform:none}}
+#duel.solo .dl-mid{display:none}
 </style>
 </head>
 <body>
@@ -989,6 +1057,45 @@ function evResolve(lines){const e=S.ev;if(!e)return;
   if(evHave()>=evNeed()){const top=Math.max(...e.by);S.P.forEach((q,i)=>{if(!e.by[i])return;const v=e.by[i]===top?2:1;gain(i,v,'card');lines.push(`「${e.n}」完成：${pname(q)}出了 ${e.by[i]} 份 · +${v} 分`)})}
   else{if(e.fail==='forest'){S.resil=Math.max(0,S.resil-1)}else S.P.forEach(q=>{q.res[e.fail]=Math.max(0,q.res[e.fail]-1)});lines.push(`「${e.n}」没完成。${e.ft}`)}
   S.ev=null}
+/* ---------- 政策对决：提案 → 全员选边 → 掷骰对决 ---------- */
+const POLS=[
+  {id:'freeSchool',n:'学堂免费',d:'去学堂不用再付果实。',pro:['owl','squirrel','badger','turtle'],con:[]},
+  {id:'buildCap',n:'限建令',d:'每人最多只能有 4 个读书会或摊位。',pro:['badger','turtle'],con:['owl','squirrel']},
+  {id:'stallTax',n:'摊位暂停营业',d:'摊位每季不再自动送资源。',pro:['owl','badger'],con:['squirrel']},
+  {id:'logQuota',n:'伐木配额',d:'伐木场只剩 1 个位置。',pro:['owl','turtle'],con:['squirrel']},
+  {id:'promiseBonus',n:'守诺表扬',d:'獾每季全做到承诺，再多 +2 分。',pro:['badger'],con:['owl','squirrel']},
+  {id:'aidTrust',n:'互助奖励',d:'乌龟每次帮忙，双方各 +1 信任。',pro:['turtle'],con:['owl','squirrel']},
+  {id:'freeBorrow',n:'借位免费',d:'地点满了也能免费借位，不用花信任。',pro:['owl','squirrel','badger'],con:['turtle']},
+  {id:'granary',n:'公共粮仓',d:'每季开始，每人 +1 果实。',pro:['owl','squirrel','badger','turtle'],con:[]},
+  {id:'tollUp',n:'过路费加倍',d:'走进有读书会的地点，要交猫头鹰 2 知识。',pro:['owl'],con:['squirrel','badger','turtle']},
+  {id:'clubShield',n:'读书会受保护',d:'读书会不能再被揭发。',pro:['owl'],con:['turtle']},
+  {id:'hallLimit',n:'聚会所限流',d:'聚会所只剩 1 个位置。',pro:['owl','squirrel'],con:['badger']}];
+const pol=id=>!!(S&&S.law&&S.law.includes(id));
+const slotsOf=L=>(L.id==='log'&&pol('logQuota'))||(L.id==='hall'&&pol('hallLimit'))?1:L.slots;
+function canPropose(p){return S.pols&&S.pols.length&&p.proposed!==S.season}
+function propose(k){const pi=S.cur,p=S.P[pi];const P=POLS[S.pols[k]];if(!P||!canPropose(p))return;p.proposed=S.season;
+  S.duel={id:(S.duelN=(S.duelN||0)+1),pol:S.pols[k],by:pi,side:S.P.map((q,i)=>i===pi?1:null),commit:S.P.map(()=>null),phase:'pick'};
+  S.pols.splice(k,1);note(`${pname(p)}提出政策「${P.n}」`);S.ov='duel';FXQ.push(()=>{sfx('stamp');shake(.3)});
+  S.P.forEach((q,i)=>{if(q.bot)duelPick(i,...botDuel(i))});duelCheck();render()}
+function botDuel(i){const q=S.P[i],P=POLS[S.duel.pol];let side=i===S.duel.by?1:P.pro.includes(q.fac)?1:P.con.includes(q.fac)?-1:(Math.random()<.55?1:-1);
+  const strong=P.pro.includes(q.fac)||P.con.includes(q.fac)||i===S.duel.by;return[side,Math.min(q.res.t,strong?2:Math.random()<.4?1:0)]}
+function duelPick(i,side,commit){const D=S.duel;if(!D||D.phase!=='pick'||D.commit[i]!=null)return;const q=S.P[i];
+  D.side[i]=i===D.by?1:(side>0?1:-1);D.commit[i]=Math.max(0,Math.min(3,+commit||0,q.res.t));}
+function duelCheck(){const D=S.duel;if(!D||D.phase!=='pick'||D.commit.some(c=>c==null))return;
+  S.P.forEach((q,i)=>{q.res.t-=D.commit[i]});
+  const team=s=>S.P.map((q,i)=>i).filter(i=>D.side[i]===s);const A=team(1),B=team(-1);
+  D.A=A;D.B=B;D.hp0=[3+A.reduce((a,i)=>a+D.commit[i],0)+2*Math.max(0,B.length-A.length),3+B.reduce((a,i)=>a+D.commit[i],0)+2*Math.max(0,A.length-B.length)];
+  if(!B.length){D.rounds=[];D.win=1;D.phase='fight';return}
+  const hp=D.hp0.slice(),rounds=[],roll=n=>Array.from({length:Math.min(3,n)},()=>1+Math.floor(Math.random()*6));
+  while(hp[0]>0&&hp[1]>0&&rounds.length<12){const a=roll(A.length),b=roll(B.length),ma=Math.max(...a),mb=Math.max(...b);let da=0,db=0;
+    if(ma>mb)db=ma-mb;else if(mb>ma)da=mb-ma;else{da=1;db=1}
+    hp[0]=Math.max(0,hp[0]-da);hp[1]=Math.max(0,hp[1]-db);rounds.push({a,b,da,db,hp:hp.slice()})}
+  D.rounds=rounds;D.win=hp[0]>0&&hp[1]<=0?1:hp[1]>0&&hp[0]<=0?-1:(hp[0]>=hp[1]?1:-1);D.phase='fight'}
+function duelEnd(){const D=S.duel;if(!D||D.phase!=='fight')return;const P=POLS[D.pol],win=D.win===1?D.A:D.B;
+  if(D.win===1){S.law=(S.law||[]).concat(P.id);note(`政策「${P.n}」通过了`)}else note(`政策「${P.n}」被否决了`);
+  if(D.win===1)gain(D.by,2,'card');else D.B.forEach(i=>gain(i,1,'card'));
+  S.stat.duels=(S.stat.duels||0)+1;S.duel=null;S.ov=null;
+  if(S.pdeck&&S.pdeck.length)S.pols.push(S.pdeck.pop());next()}
 const QUESTS=[
   {n:'给学堂送午饭',loc:'school',cost:{f:2},vp:2},{n:'修市集的棚子',loc:'market',cost:{w:2},vp:2},{n:'帮诊所抄药方',loc:'clinic',cost:{k:1,f:1},vp:2},
   {n:'修聚会所的长椅',loc:'hall',cost:{w:1,f:1},vp:2},{n:'教孩子认野果',loc:'gather',cost:{k:1},vp:1},{n:'给伐木工讲安全',loc:'log',cost:{t:1,k:1},vp:2},
@@ -1096,20 +1203,20 @@ function newGame(){
   const solo=!ONLINE()&&(UIST.tab||'solo')==='solo';if(solo&&!facs.includes(SET.me))facs[facs.length-1]=SET.me;
   const deck=[];(SET.mode==='scen'?CARDS.concat(SCEN_CARDS):CARDS).forEach(d=>{for(let i=0;i<d[6];i++)deck.push({name:d[0],type:d[1],kind:d[2],cost:d[3],vp:d[4],fx:d[5]})});
   S={n:SET.n,mode:SET.mode,deck:shuffle(deck),market:[],season:-1,first:0,cur:0,resil:8,minResil:8,search:0,occ:{},tok:{},log:[],stat:{k:0,f:0,sick:0},lost:0,phase:'play',ov:null,winner:null,
-    qdeck:shuffle(QUESTS.map((q,i)=>i)),quests:[],trade:null,
+    qdeck:shuffle(QUESTS.map((q,i)=>i)),quests:[],trade:null,law:[],duel:null,pdeck:shuffle(POLS.map((q,i)=>i)),pols:[],
     P:facs.map((f,i)=>({fac:f,name:ONLINE()?NET.lobby[i].name:'',res:{...FAC[f].start},R:FAC[f].R.map(g=>({g,at:null,sick:false,learned:false})),tab:[],vp:0,vs:{card:0,rule:0,fac:0},
       passed:false,ug:false,everUg:false,prom:[],done:[],rel:{},kept:0,broke:0,bot:solo&&f!==SET.me}))};
   S.human=solo?facs.indexOf(SET.me):null;
   RULE_LOCS.forEach(l=>S.tok[l]=[]);
   startSeason();
 }
-function refill(){while(S.market.length<5&&S.deck.length)S.market.push(S.deck.pop());while(S.quests.length<3&&S.qdeck.length)S.quests.push(S.qdeck.pop())}
+function refill(){while(S.pols&&S.pols.length<3&&S.pdeck&&S.pdeck.length)S.pols.push(S.pdeck.pop());while(S.market.length<5&&S.deck.length)S.market.push(S.deck.pop());while(S.quests.length<3&&S.qdeck.length)S.quests.push(S.qdeck.pop())}
 const BADGER=()=>S.P.findIndex(p=>p.fac==='badger');
 function startSeason(){
   S.season++;S.occ={};LOCS.forEach(l=>S.occ[l.id]=[]);S.trade=null;
   S.P.forEach((p,pi)=>{p.passed=false;p.ug=false;p.done=p.prom.map(()=>false);p.R.forEach(r=>{r.at=null;r.learned=false;r.esc=false;r.sick=!!r.shaken;r.shaken=false});
     p.tab.forEach(c=>{if(c.fx.prod)add(p,c.fx.prod)});add(p,SEASON[S.season%4].bonus);
-    RULE_LOCS.forEach(l=>{if((S.tok[l]||[]).some(t=>t.p===pi&&t.k==='stall'))add(p,{[YIELD[l]]:1})})});
+    if(!pol('stallTax'))RULE_LOCS.forEach(l=>{if((S.tok[l]||[]).some(t=>t.p===pi&&t.k==='stall'))add(p,{[YIELD[l]]:1})});if(pol('granary'))add(p,{f:1})});
   S.P.forEach(o=>o.tab.forEach(c=>{if(c.fx.pubAll)S.P.forEach(q=>add(q,c.fx.pubAll))}));
   refill();newEvent();
   S.cur=S.first=S.season%S.n;U.sel=null;U.home=false;S.ov='season';S.phase='play';
@@ -1138,26 +1245,26 @@ function banned(r,L){
   if((L.id==='market'||L.id==='clinic')&&dec(2))return '女性不能来这里工作了';
   return '';
 }
-const isFull=L=>S.occ[L.id].length>=L.slots;
+const isFull=L=>S.occ[L.id].length>=slotsOf(L);
 const turtleP=pi=>S.P[pi].fac==='turtle';
 function canPlace(r,L){if(!r||!avail(r))return false;if(L.id==='log'&&S.resil<=0)return false;const p=S.P[S.cur];
-  return (!isFull(L)||turtleP(S.cur)||p.res.t>=1)&&!(L.fOnly&&r.g!=='F')&&!banned(r,L)&&!(L.cost&&!afford(p,L.cost))}
+  return (!isFull(L)||turtleP(S.cur)||pol('freeBorrow')||p.res.t>=1)&&!(L.fOnly&&r.g!=='F')&&!banned(r,L)&&!(L.cost&&!pol('freeSchool')&&!afford(p,L.cost))}
 function place(id,ri,silent){
   const p=S.P[S.cur],pi=S.cur,r=p.R[ri],L=LOC[id];
   if(!r||!avail(r))return toast('先点一位居民');
   if(id==='log'&&S.resil<=0)return toast('伐木场的树砍光了');
-  const borrow=isFull(L)&&!turtleP(pi);if(borrow&&p.res.t<1)return toast('这里满了。花 1 信任才能借位');
+  const borrow=isFull(L)&&!turtleP(pi)&&!pol('freeBorrow');if(borrow&&p.res.t<1)return toast('这里满了。花 1 信任才能借位');
   if(L.fOnly&&r.g!=='F')return toast('只有女性居民能办地下学堂');
   const b=banned(r,L);if(b)return toast(b);
   let esc=null;
   const risk=riskOf(r,L,p);
   if(dec(3)&&r.g==='F'&&!L.home)esc=p.R.find(q=>q!==r&&q.g==='M'&&avail(q))||null;
-  if(L.cost&&!afford(p,L.cost))return toast('果实不够');
-  if(L.cost)pay(p,L.cost);
+  if(L.cost&&!pol('freeSchool')&&!afford(p,L.cost))return toast('果实不够');
+  if(L.cost&&!pol('freeSchool'))pay(p,L.cost);
   const d=L.home?HOMES[p.fac]:BLD[id],pt=iso(d.r,d.c),fl=[];
   if(borrow){p.res.t--;const w=RULE_LOCS.includes(id)?ruler(id):-1;if(w>=0&&w!==pi){S.P[w].res.t++;fl.push(`借位：给${pname(S.P[w])} 1 信任`)}else fl.push('借位 −1 信任')}
   /* 读书会过路费 */
-  if(RULE_LOCS.includes(id)&&p.fac!=='owl'){const c=S.tok[id].find(t=>t.k==='club');if(c){const o=S.P[c.p],k=p.res.k>0?'k':null;if(k){p.res[k]--;o.res[k]++;fl.push(`交给${pname(o)} 1 ${RN[k]}`)}}}
+  if(RULE_LOCS.includes(id)&&p.fac!=='owl'&&!pol('noToll')){const c=S.tok[id].find(t=>t.k==='club');if(c){const o=S.P[c.p],n=Math.min(p.res.k,pol('tollUp')?2:1);if(n>0){p.res.k-=n;o.res.k+=n;fl.push(`交给${pname(o)} ${n} ${RN.k}`)}}}
   const before={...p.res};
   add(p,L.go(p));
   if(FAC[p.fac].home===id){const e={};e[HOMEGAIN[id]]=r.g==='F'?2:1;add(p,e)}
@@ -1187,7 +1294,7 @@ function build(i){
   refill();note(`${pname(p)}建好了「${c.name}」`);next();
 }
 /* ---------- 阵营行动 ---------- */
-function tokSpots(pi){const p=S.P[pi],k=FAC[p.fac].tok;if(!k)return [];const c=tokCost(p);if(!c||!afford(p,c))return [];
+function tokSpots(pi){const p=S.P[pi],k=FAC[p.fac].tok;if(!k)return [];if(pol('buildCap')&&tokN(p)>=4)return [];const c=tokCost(p);if(!c||!afford(p,c))return [];
   return RULE_LOCS.filter(l=>p.R.some(r=>r.at===l)&&!S.tok[l].some(t=>t.p===pi))}
 function placeTok(l){const pi=S.cur,p=S.P[pi],k=FAC[p.fac].tok;if(!tokSpots(pi).includes(l))return toast('那里没有你的居民，或者已经有了');
   const n=tokN(p),c=tokCost(p);pay(p,c);S.tok[l].push({p:pi,k});gain(pi,TOKV[k][n],'fac');
@@ -1196,10 +1303,10 @@ function placeTok(l){const pi=S.cur,p=S.P[pi],k=FAC[p.fac].tok;if(!tokSpots(pi).
 const relOf=(p,j)=>p.rel[j]||0;
 const canAid=(pi,to)=>S.P[pi].R.some(r=>r.at&&RULE_LOCS.includes(r.at)&&(S.occ[r.at].some(o=>o.p===to)||S.tok[r.at].some(t=>t.p===to)));
 function aid(to,k){const pi=S.cur,p=S.P[pi];to=+to;if(p.fac!=='turtle'||to===pi||!S.P[to])return;if(relOf(p,to)<0)return toast('你们正在闹翻，对方不收');if(!canAid(pi,to))return toast('要和对方在同一个地点才能帮忙');if(!(p.res[k]>0))return toast(`你没有${RN[k]}`);
-  p.res[k]--;S.P[to].res[k]++;const r0=relOf(p,to),r1=Math.min(3,r0+1);p.rel[to]=r1;const v=r0>=3?1:[0,1,2,3][r1];gain(pi,v,'fac');
+  p.res[k]--;S.P[to].res[k]++;if(pol('aidTrust')){p.res.t++;S.P[to].res.t++}const r0=relOf(p,to),r1=Math.min(3,r0+1);p.rel[to]=r1;const v=r0>=3?1:[0,1,2,3][r1];gain(pi,v,'fac');
   FXQ.push(()=>sfx('coin'));note(`${pname(p)}送了${pname(S.P[to])} 1 ${RN[k]}（+${v} 分）`);next()}
 /* 揭发目标：某地点的某人的东西（读书会/摊位）或居民 */
-function exposable(pi,l){const out=[];S.tok[l]&&S.tok[l].forEach((t,i)=>{if(t.p!==pi&&!fx(S.P[t.p],'guard'))out.push({l,p:t.p,kind:'tok',i,k:t.k})});
+function exposable(pi,l){const out=[];S.tok[l]&&S.tok[l].forEach((t,i)=>{if(t.p!==pi&&!fx(S.P[t.p],'guard')&&!(t.k==='club'&&pol('clubShield')))out.push({l,p:t.p,kind:'tok',i,k:t.k})});
   S.occ[l].forEach((o,i)=>{if(o.p!==pi&&!o.esc&&!fx(S.P[o.p],'guard'))out.push({l,p:o.p,kind:'res',ri:o.ri})});return out}
 function doExpose(pi,tg){const q=S.P[tg.p];
   if(tg.kind==='tok'){const i=S.tok[tg.l].findIndex(t=>t.p===tg.p&&t.k===tg.k);if(i<0)return false;S.tok[tg.l].splice(i,1)}
@@ -1233,6 +1340,7 @@ function botTurn(pi){const p=S.P[pi],opts=[],lead=Math.max(...S.P.map(q=>q.vp)),
     S.P.forEach((q,j)=>{if(j===pi||relOf(p,j)<0||!canAid(pi,j))return;const k=['f','w','k','t'].find(k=>p.res[k]>1);if(k)opts.push({v:(relOf(p,j)<3?2:1)+rnd()-(q.vp>=lead&&lead>15?1.5:0),f:()=>aid(j,k)})});
     RULE_LOCS.forEach(l=>{if(!p.R.some(r=>r.at===l))return;exposable(pi,l).forEach(t=>opts.push({v:(relOf(p,t.p)<0?1.8:.6)+S.P[t.p].vp/12+rnd(),f:()=>strike(t)}))})}
   S.market.forEach((c,i)=>{const cc=costOf(p,c);if(afford(p,cc))opts.push({v:c.vp+.8+rnd()*1.5,f:()=>build(i)})});
+  if(canPropose(p))S.pols.forEach((x,k)=>{const P=POLS[x];if(P.pro.includes(p.fac)&&P.con.length)opts.push({v:2.2+rnd()*1.5,f:()=>propose(k)})});
   if(canGive(p)){const e=S.ev,k=Object.keys(e.need).filter(k=>evLeft(k)>0&&p.res[k]>0).sort((a,b)=>p.res[b]-p.res[a])[0],top=Math.max(...e.by),near=evNeed()-evHave()<=2;
     opts.push({v:1.4+(near?1.5:0)+(e.by[pi]<top?.6:0)+(p.res[k]>2?.5:0)+rnd(),f:()=>give(k,Math.min(2,p.res[k]))})}
   p.R.forEach((r,ri)=>{if(!avail(r))return;
@@ -1262,7 +1370,7 @@ function botTick(){if(BOTT||!SOLO()||S.phase!=='play')return;let job=null;
 function evening(){
   const lines=[];evResolve(lines);
   RULE_LOCS.forEach(l=>{const w=ruler(l);if(w>=0){gain(w,1,'rule');lines.push(`${pname(S.P[w])}主导${LOC[l].n} · +1 分`)}});
-  const bi=BADGER();if(bi>=0){const b=S.P[bi];if(b.prom.length){if(b.done.every(Boolean)){const v=b.prom.length+1;gain(bi,v,'fac');b.kept++;lines.push(`獾做到了全部 ${b.prom.length} 条承诺 · +${v} 分`)}
+  const bi=BADGER();if(bi>=0){const b=S.P[bi];if(b.prom.length){if(b.done.every(Boolean)){const v=b.prom.length+1+(pol('promiseBonus')?2:0);gain(bi,v,'fac');b.kept++;lines.push(`獾做到了全部 ${b.prom.length} 条承诺 · +${v} 分`)}
     else{const miss=b.done.filter(x=>!x).length;gain(bi,-miss,'fac');b.broke++;lines.push(`獾有 ${miss} 条承诺没做到 · −${miss} 分，没做到的划掉`);b.prom=b.prom.filter((l,i)=>b.done[i]);b.done=b.prom.map(()=>false)}}
     b.prom.forEach(l=>{if(ruler(l)===bi){gain(bi,1,'fac');lines.push(`獾主导了承诺过的${LOC[l].n} · 再 +1 分`)}})}
   if(S.mode==='scen'){
@@ -1827,6 +1935,8 @@ function renderGame(){
       <div class="res">${['f','w','k','t'].map(k=>`<span class="rchip" title="${RN[k]}">${img(k)}<b data-n="${p.res[k]}">${p.res[k]}</b><small data-l="${RN[k]}"></small></span>`).join('')}</div>
       ${facHtml(p,pi,mt)}${evHtml(p,mt)}
       <div class="rs">${p.R.map(resident).join('')}</div>
+      ${S.pols&&S.pols.length?`<button class="btn purple wide" data-a="pick" data-v="pol" ${mt&&canPropose(p)?'':'disabled'}>⚔ 提出政策${p.proposed===S.season?'（这季已提过）':''}</button>`:''}
+      ${S.law&&S.law.length?`<div class="laws"><small>生效中的政策</small>${S.law.map(id=>{const P=POLS.find(x=>x.id===id);return `<span title="${P.d}">${P.n}</span>`}).join('')}</div>`:''}
       <button class="btn red wide" data-a="pass" ${mt?'':'disabled'}>本季休息</button>
     `;
   return `<div class="game">
@@ -1854,7 +1964,18 @@ function binfoSheet(){const v=UIST.binfo;if(!v||!S||S.phase==='reveal')return ''
   const L=LOC[v],r=U.sel!=null?S.P[S.cur].R[U.sel]:null,mt=myTurn()&&S.phase==='play',ok=L&&mt&&r&&canPlace(r,L);
   return `<div class="ov sheet binfo" id="ov-bi-${v}"><div class="ovc pan"><div class="bi">${bldInfo(v)}</div>
     <div class="bi-act">${L?(ok?`<button class="btn" data-a="loc" data-v="${v}">派居民去这里</button>`:`<small>${!mt?'现在不是你的回合':!r?'先在「我的」里点一位居民':(banned(r,L)||'现在不能去这里')}</small>`):''}<button class="btn ghost" data-a="bclose">关闭</button></div></div></div>`}
+function duelPickHtml(){const D=S.duel,P=POLS[D.pol],me=ME(),meIn=me!=null&&me>=0&&S.P[me]&&!S.P[me].bot;
+  const st=S.P.map((q,i)=>`<span class="dp-st ${D.commit[i]!=null?'ok':''}" style="--c:${FCOL[q.fac]}">${chImg(q.fac)}${D.commit[i]!=null?'✓':'…'}</span>`).join('');
+  const card=`<div class="polc big"><span class="stamp">政策提案</span><b>${P.n}</b><small>${P.d}</small><span class="pol-who">${P.pro.map(f=>chImg(f)).join('')}<em>得利</em>${P.con.length?P.con.map(f=>chImg(f)).join('')+'<em>吃亏</em>':''}</span><small class="dp-by">提案人：${pname(S.P[D.by])}</small></div>`;
+  if(!meIn||D.commit[me]!=null)return `<div class="ov" id="ov-duelw${D.id}"><div class="ovc pan">${card}<div>大家正在偷偷选边……</div><div class="dp-sts">${st}</div></div></div>`;
+  const q=S.P[me],side=me===D.by?1:(U.dside||0),com=U.dcom||0;
+  return `<div class="ov" id="ov-duelp${D.id}"><div class="ovc pan">${card}
+    ${me===D.by?'<div class="dp-q">你是提案人，一定站支持方。</div>':`<div class="dp-q">你站哪一边？（别人看不到，最后一起翻开）</div><div class="picks"><button class="btn ${side===1?'':'ghost'}" data-a="dside" data-v="1">👍 支持</button><button class="btn ${side===-1?'red':'ghost'}" data-a="dside" data-v="-1">👎 反对</button></div>`}
+    <div class="dp-q">投入多少信任？每 1 信任让你这一边多 1 点民心（扛得更久）。人少的一边，每少 1 人多 2 点民心。</div>
+    <div class="picks">${[0,1,2,3].map(n=>`<button class="btn ${com===n?'':'ghost'}" data-a="dcom" data-v="${n}" ${n>q.res.t?'disabled':''}>${n}${img('t')}</button>`).join('')}</div>
+    <button class="btn" data-a="dpick">确定</button><div class="dp-sts">${st}</div></div></div>`}
 function overlay(){
+  if(S&&S.ov==='duel'&&S.duel){if(S.duel.phase==='pick')return duelPickHtml();return ''}
   if(S&&S.paused)return `<div class="ov" id="ov-pause"><div class="ovc pan"><div class="sea">⏸</div><div>老师暂停了一下</div><small>先听老师说，等一下就继续。</small></div></div>`;
   if(U.home&&S.phase==='play'&&myTurn()){const p=S.P[S.cur],r=p.R[U.sel];
     return `<div class="ov" id="ov-home"><div class="ovc pan"><div>在家里做什么？</div>
@@ -1888,7 +2009,8 @@ function pickHtml(){const k=U.pick;if(!k||!S||S.phase!=='play'||!myTurn()||S.ov)
   const head=(t,d)=>`<div class="title2">${t}</div>${d?`<small>${d}</small>`:''}`,close=`<button class="btn ghost" data-a="pclose">算了</button>`;
   const who=t=>`${pname(S.P[t.p])}的${t.kind==='tok'?FAC[S.P[t.p].fac].tn:(S.P[t.p].R[t.ri]&&S.P[t.p].R[t.ri].g==='F'?'女性':'男性')+'居民'}`;
   let body='';
-  if(k==='tok'){const c=tokCost(p);body=head(FAC[p.fac].tok==='club'?'在哪里开读书会？':'在哪里盖摊位？',`花 ${resTxt(c).replace('+','')}，立刻 +${TOKV[FAC[p.fac].tok][tokN(p)]} 分`)+`<div class="picks">${tokSpots(pi).map(l=>`<button class="btn" data-a="tok" data-v="${l}">${LOC[l].n}</button>`).join('')}</div>`}
+  if(k==='pol'){body=head('提出一项政策','花这一回合。大家偷偷选边，有人反对就要对决。通过了：你 +2 分，政策生效。被否决：反对的人各 +1 分。')+`<div class="polpick">${S.pols.map((x,i)=>{const P=POLS[x];return `<button class="polc" data-a="propose" data-v="${i}"><b>${P.n}</b><small>${P.d}</small><span class="pol-who">${P.pro.map(f=>chImg(f)).join('')}<em>得利</em>${P.con.length?P.con.map(f=>chImg(f)).join('')+'<em>吃亏</em>':''}</span></button>`}).join('')}</div>`}
+  else if(k==='tok'){const c=tokCost(p);body=head(FAC[p.fac].tok==='club'?'在哪里开读书会？':'在哪里盖摊位？',`花 ${resTxt(c).replace('+','')}，立刻 +${TOKV[FAC[p.fac].tok][tokN(p)]} 分`)+`<div class="picks">${tokSpots(pi).map(l=>`<button class="btn" data-a="tok" data-v="${l}">${LOC[l].n}</button>`).join('')}</div>`}
   if(k==='aid'){const ok=S.P.map((q,j)=>j!==pi&&relOf(p,j)>=0&&canAid(pi,j)?j:-1).filter(j=>j>=0);
     body=head('帮谁？送什么？','要和对方在同一个地点（对方有居民、读书会或摊位）。关系越好，分越多。')+(ok.length?ok.map(j=>`<div class="aidrow">${chImg(S.P[j].fac)}<b>${pname(S.P[j])}</b><small>${RELN[relOf(p,j)]}</small>${['f','w','k','t'].map(r=>`<button class="btn ghost" data-a="aid" data-v="${j}:${r}" ${p.res[r]>0?'':'disabled'}>${RN[r]}</button>`).join('')}</div>`).join(''):'<p><small>现在没有能帮的人。先派居民到有别人的地方。</small></p>')}
   if(k==='strike'){const ts=RULE_LOCS.filter(l=>p.R.some(r=>r.at===l)).flatMap(l=>exposable(pi,l));U.tgs=ts;
@@ -1998,6 +2120,45 @@ if(qs.has('fixtest'))setTimeout(playFix,600);
 
 document.addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()},true);
 if(qs.has('rvtest'))setTimeout(()=>{SET.mode='scen';newGame();S.lost=37;S.phase='reveal';U.rv=+qs.get('rvtest')||0;FX.mode='fly';render()},3000);
+
+
+/* ---------- 政策对决：像素 RPG 战斗动画 ---------- */
+let DUELPLAY=0;
+const dieHtml=v=>`<span class="die" data-v="${v}">${[1,2,3,4,5,6,7,8,9].map(k=>`<i class="${({1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]})[v].includes(k)?'on':''}"></i>`).join('')}</span>`;
+const SHOUT_A=['大家听我说！','这对森林好！','讲道理嘛！','支持！','一起来！'],SHOUT_B=['我反对！','太不公平了！','再想想！','不行不行！','没门！'];
+function duelWatch(){const el=$('#duel');const D=S&&S.ov==='duel'&&S.duel;
+  if(el&&!(D&&D.phase==='fight')){el.classList.add('out');setTimeout(()=>el.remove(),500)}
+  if(D&&D.phase==='fight'&&DUELPLAY!==D.id&&!$('#duel'))playDuel(D)}
+function playDuel(D){DUELPLAY=D.id;const P=POLS[D.pol];const el=document.createElement('div');el.id='duel';el.setAttribute('role','dialog');el.setAttribute('aria-label','政策对决');
+  const team=(ids,side)=>ids.map((i,k)=>`<img class="dl-ch" src="${A('c_'+S.P[i].fac+(side>0?'_se':'_sw'))}" style="--k:${k}" alt="${pname(S.P[i])}">`).join('');
+  const names=ids=>ids.map(i=>pname(S.P[i])).join('、');
+  el.innerHTML=`<div class="dl-stage"><div class="dl-title"><span class="stamp">政策对决</span><b>「${P.n}」</b><small>${P.d}</small></div>
+    <div class="dl-hp a"><span>支持方 · ${names(D.A)}</span><i><b style="width:100%"></b></i><em>${D.hp0[0]}</em></div>
+    <div class="dl-hp b"><span>反对方 · ${D.B.length?names(D.B):'没有人'}</span><i><b style="width:100%"></b></i><em>${D.hp0[1]}</em></div>
+    <div class="dl-field"><div class="dl-team a">${team(D.A,1)}</div><div class="dl-mid"><div class="dl-dice a"></div><div class="dl-vs">VS</div><div class="dl-dice b"></div><div class="dl-round"></div></div><div class="dl-team b">${team(D.B,-1)}</div></div>
+    <div class="dl-say a"></div><div class="dl-say b"></div>
+    <div class="dl-end"></div><button class="dl-skip">跳过 ›</button></div>`;
+  document.body.append(el);if(!D.B.length)el.classList.add('solo');sfx('stamp');
+  const $e=s=>el.querySelector(s),hp=(side,v)=>{const i=side>0?0:1,m=D.hp0[i];$e('.dl-hp.'+(side>0?'a':'b')+' b').style.width=Math.max(0,v/m*100)+'%';$e('.dl-hp.'+(side>0?'a':'b')+' em').textContent=v};
+  const T=[];let t=900;const at=(ms,f)=>T.push(setTimeout(f,ms));
+  D.rounds.forEach((r,k)=>{
+    at(t,()=>{$e('.dl-round').textContent=`第 ${k+1} 回合`;['a','b'].forEach(s=>{const n=(s==='a'?r.a:r.b).length;$e('.dl-dice.'+s).innerHTML=Array.from({length:n},()=>dieHtml(1+Math.floor(Math.random()*6))).join('');$e('.dl-dice.'+s).classList.add('roll')});
+      let n=0;const iv=setInterval(()=>{if(++n>6)return clearInterval(iv);sfx('tick');['a','b'].forEach(s=>{const c=(s==='a'?r.a:r.b).length;$e('.dl-dice.'+s).innerHTML=Array.from({length:c},()=>dieHtml(1+Math.floor(Math.random()*6))).join('')})},90)});
+    at(t+700,()=>{['a','b'].forEach(s=>{const arr=s==='a'?r.a:r.b,mx=Math.max(...arr);const d=$e('.dl-dice.'+s);d.classList.remove('roll');d.innerHTML=arr.map(v=>dieHtml(v)).join('');const top=[...d.children].find(x=>+x.dataset.v===mx);if(top)top.classList.add('top')});sfx('pop')});
+    at(t+1150,()=>{const aw=r.db>0,bw=r.da>0;
+      if(aw){$e('.dl-team.a').classList.add('hit');say('a',SHOUT_A)}if(bw){$e('.dl-team.b').classList.add('hit');say('b',SHOUT_B)}sfx('swish')});
+    at(t+1450,()=>{if(r.db>0){hurt('b',r.db)}if(r.da>0){hurt('a',r.da)}hp(1,r.hp[0]);hp(-1,r.hp[1]);sfx('stamp');try{shake(.25)}catch(e){}});
+    at(t+1900,()=>{el.querySelectorAll('.dl-team').forEach(x=>x.classList.remove('hit','hurt'))});
+    t+=2100});
+  const say=(s,arr)=>{const b=$e('.dl-say.'+s);b.textContent=arr[Math.floor(Math.random()*arr.length)];b.classList.remove('on');void b.offsetWidth;b.classList.add('on')};
+  const hurt=(s,n)=>{const tm=$e('.dl-team.'+s);tm.classList.add('hurt');const f=document.createElement('b');f.className='dl-dmg '+s;f.textContent='−'+n;$e('.dl-field').append(f);setTimeout(()=>f.remove(),1000)};
+  const fin=()=>{T.forEach(clearTimeout);hp(1,D.rounds.length?D.rounds[D.rounds.length-1].hp[0]:D.hp0[0]);hp(-1,D.rounds.length?D.rounds[D.rounds.length-1].hp[1]:D.hp0[1]);
+    const win=D.win===1?D.A:D.B;el.querySelector('.dl-skip').remove();
+    $e('.dl-team.'+(D.win===1?'b':'a')).classList.add('lose');$e('.dl-team.'+(D.win===1?'a':'b')).classList.add('win');
+    $e('.dl-end').innerHTML=`<span class="dl-stampbig ${D.win===1?'ok':'no'}">${D.win===1?(D.B.length?'通过！':'全员支持，通过！'):'否决！'}</span>
+      <small>${D.win===1?`${pname(S.P[D.by])}（提案人）+2 分 · 政策开始生效`:`${D.B.map(i=>pname(S.P[i])).join('、')} 各 +1 分 · 政策作废`}</small><button class="btn" data-a="duelok">继续</button>`;
+    $e('.dl-end').classList.add('on');sfx('win')};
+  el.querySelector('.dl-skip').onclick=fin;at(t+200,fin)}
 
 /* ---------- 新手教程：① 动画短片 ② 第一局的高亮提示 ---------- */
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -2131,7 +2292,7 @@ function render(){
   setTheme(musicFor());runFX();S&&(S.jp=null,S.newCard=null);
   const ov=$('.ov:not(.leave)'),oid=ov?ov.id:'';if(oid&&oid!==LASTOV){const fb=ov.querySelector('.btn:not(.ghost):not(:disabled)');if(fb)setTimeout(()=>fb.focus({preventScroll:true}),60)}LASTOV=oid;
   if(BTIP&&$('.ov:not(.leave)'))BTIP.classList.remove('on');
-  broadcastState();botTick();requestAnimationFrame(()=>requestAnimationFrame(coachPaint));
+  broadcastState();botTick();duelWatch();requestAnimationFrame(()=>requestAnimationFrame(coachPaint));
 }
 const PH=()=>matchMedia('(max-width:900px)').matches;let LASTPH=PH();
 addEventListener('resize',()=>{coachPaint();if(UIST.tut!=null){render();return}const p=PH();if(p!==LASTPH){LASTPH=p;if(S)render();return}fitMap()});
@@ -2154,8 +2315,10 @@ function doIntent(seat,i){if(!S)return;if(S.paused)return toast('老师暂停了
   else if(i.a==='go'){if(S.ov==='season')seasonGo()}
   else if(i.a==='promise'){if(S.ov!=='promise'||seat!==BADGER())return;addPromise(i.loc)}
   else if(i.a==='tradeans'){if(S.ov!=='trade'||!S.trade||seat!==S.trade.to)return;tradeAns(!!i.ok)}
-  else if(['tok','aid','strike','quest','fire','give'].includes(i.a)){if(S.phase!=='play'||S.ov||seat!==S.cur)return;
-    if(i.a==='give')give(i.k,+i.n);else if(i.a==='tok')placeTok(i.loc);else if(i.a==='aid')aid(i.to,i.k);else if(i.a==='strike')strike(i.tg||{});else if(i.a==='quest')quest(+i.qi);else fireAct(i)}
+  else if(i.a==='duelpick'){if(S.ov!=='duel')return;duelPick(seat,+i.side,+i.commit);duelCheck();render()}
+  else if(i.a==='duelok'){if(S.ov!=='duel'||!S.duel||S.duel.phase!=='fight'||S.duel.okN===S.duel.id)return;S.duel.okN=S.duel.id;duelEnd()}
+  else if(['tok','aid','strike','quest','fire','give','propose'].includes(i.a)){if(S.phase!=='play'||S.ov||seat!==S.cur)return;
+    if(i.a==='propose')propose(+i.k);else if(i.a==='give')give(i.k,+i.n);else if(i.a==='tok')placeTok(i.loc);else if(i.a==='aid')aid(i.to,i.k);else if(i.a==='strike')strike(i.tg||{});else if(i.a==='quest')quest(+i.qi);else fireAct(i)}
   else if(i.a==='reveal'){S.phase='reveal';U.rv=0;FX.mode='fly';render()}
 }
 const ACT={
@@ -2188,7 +2351,11 @@ const ACT={
   build:v=>{if(!myTurn())return;if(COACH.on){COACH.built=true;setTimeout(()=>{coachDone();toast('很好！剩下的就交给你了')},400)}dispatch({a:'build',v:+v})},
   pass:()=>{if(!myTurn())return;dispatch({a:'pass'})},
   goal:()=>{U.showGoal=!U.showGoal;render()},
-  pick:v=>{if(!myTurn())return;U.pick=v;sfx('swish');render()},pclose:()=>{U.pick=null;render()},
+  pick:v=>{if(!myTurn())return;U.pick=v;sfx('swish');render()},
+  propose:v=>{U.pick=null;dispatch({a:'propose',k:+v})},
+  dside:v=>{U.dside=+v;sfx('sel');render()},dcom:v=>{U.dcom=+v;sfx('sel');render()},
+  dpick:()=>{const D=S&&S.duel,me=ME();if(!D)return;const side=me===D.by?1:U.dside;if(!side)return toast('先选支持或反对');dispatch({a:'duelpick',side,commit:U.dcom||0});U.dside=0;U.dcom=0},
+  duelok:()=>{const el=$('#duel');if(el)el.classList.add('out');dispatch({a:'duelok'})},pclose:()=>{U.pick=null;render()},
   tok:v=>{U.pick=null;dispatch({a:'tok',loc:v})},
   aid:v=>{const [j,r]=v.split(':');U.pick=null;dispatch({a:'aid',to:+j,k:r})},
   strike:v=>{const t=(U.tgs||[])[+v];U.pick=null;if(t)dispatch({a:'strike',tg:t})},
