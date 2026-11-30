@@ -785,6 +785,17 @@ html.booting .tscr2,html.booting .tscr2 *{animation-play-state:paused!important}
   #story .st-school{width:min(40vw,34vh);right:1%!important}
   #story .st-sign{left:auto;right:4%;bottom:calc(100% - var(--gy) + min(50vw,38vh)*.95);max-width:58vw}
 }
+
+.st-stage{container-type:size;--bs:1;--px:calc(100cqh / 240 * var(--bs));--sw:calc(104 * var(--px))}
+.st-school{width:var(--sw)!important;right:7%!important;bottom:calc(100% - var(--gy) - 1 * var(--px))!important;filter:none}
+.bg-dusk .st-school{filter:sepia(.2) brightness(.85) hue-rotate(-8deg)}
+.bg-night .st-school{filter:brightness(.62) saturate(.75) hue-rotate(10deg)}
+.st-stage.lit .st-school{filter:brightness(.8) saturate(.9)}
+.st-stage.dark .st-school{filter:brightness(.45) saturate(.5)}
+.st-glow{inset:auto 6% 4% 6%!important;height:45%;border-radius:40%!important;background:radial-gradient(ellipse at 50% 60%,rgba(255,200,110,.5),transparent 70%)!important}
+.st-sign{max-width:min(14vw,240px)!important;right:calc(7% + var(--sw) - 2 * var(--px))!important;left:auto!important;bottom:calc(100% - var(--gy) + 6 * var(--px))!important}
+@media (min-aspect-ratio:3/4){.st-ch{height:calc(32 * var(--px))!important}}
+@media (max-aspect-ratio:3/4){#story .st-stage{--bs:1.18}#story .st-school{width:78vw!important;right:-6%!important}#story .st-sign{max-width:56vw!important;right:auto!important;left:4%!important;bottom:calc(100% - var(--gy) + 78vw * .9)!important}}
 </style>
 </head>
 <body>
@@ -1691,7 +1702,7 @@ function renderReveal(){const sl=RV(),i=Math.min(U.rv||0,sl.length-1);
 
 
 /* ---------- 副本：像素小剧场（开场 + 揭晓） ---------- */
-const CAST={girl:{n:'小禾',img:'c_girl',x:46,hz:880},owl:{n:'猫头鹰老师',img:'c_owl_sw',x:58,hz:520},badger:{n:'獾',img:'c_badger_se',x:22,hz:300},squirrel:{n:'松鼠',img:'c_squirrel_se',x:9,hz:760},turtle:{n:'乌龟',img:'c_turtle_se',x:34,hz:240},narr:{n:'',hz:440}};
+const CAST={girl:{n:'小禾',img:'c_girl',x:40,hz:880},owl:{n:'猫头鹰老师',img:'c_owl_sw',x:51,hz:520},badger:{n:'獾',img:'c_badger_se',x:19,hz:300},squirrel:{n:'松鼠',img:'c_squirrel_se',x:8,hz:760},turtle:{n:'乌龟',img:'c_turtle_se',x:29,hz:240},narr:{n:'',hz:440}};
 const STORY=[
   {bg:'day',cast:['girl'],who:'girl',t:'猫头鹰老师早！今天学什么？'},
   {bg:'day',cast:['girl','owl'],who:'owl',t:'早呀，小禾。今天我们学写你自己的名字。'},
@@ -1706,7 +1717,7 @@ const STORY=[
 function stageHTML(c){const cast=(c.cast||[]).map(k=>{const C=CAST[k];return `<img class="st-ch ${c.who===k?'talk':''} ${k==='girl'&&c.sad?'sad':''}" data-k="${k}" src="${A(C.img)}" style="left:${(c.pos&&c.pos[k])||C.x}%" alt="${C.n}">`}).join('');
   return `<div class="st-stage bg-${c.bg} ${c.school||''}">
     <i class="st-ff">${Array.from({length:10},(_,k)=>`<b style="--x:${(k*37)%100}%;--y:${55+(k*13)%25}%;--d:${3+k%4}s;--s:${(k*.7)%4}s"></b>`).join('')}</i>
-    <span class="st-school"><img src="${A('b_school')}" alt=""><i class="st-glow"></i></span>
+    <span class="st-school"><img src="${A(c.school==='lit'?'sch_lit':(c.bg==='night'||c.school==='dark')?'sch_dark':'sch_day')}" alt=""><i class="st-glow"></i></span>
     ${c.sign?`<span class="st-sign ${c.sign===1?'':'new'}"><b>告示</b>${typeof c.sign==='string'?c.sign.replace('告示：',''):'女孩不用再来学堂了。'}</span>`:''}
     ${cast}${c.extra||''}</div>`}
 let STO=null;
