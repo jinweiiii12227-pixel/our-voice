@@ -1249,7 +1249,7 @@ function makeOutlines(){[...Object.values(BLD),...Object.values(HOMES)].forEach(
   OUTL[d.k]={w:mk([255,255,255]),g:mk([247,201,72])}})}
 let MAPEL=null,BAKEKEY='';
 function ensureMap(){
-  if(!SCENE)buildScene();
+  {const md=S&&S.mode==='scen'?'af':'base';if(!SCENE||SCENE.md!==md){if(MAPEL&&MAPEL.parentNode)MAPEL.remove();MAPEL=null;BAKEKEY='';buildScene(md==='af');SCENE.md=md;AFSW(md==='af')}}
   if(!MAPEL){MAPEL=document.createElement('div');MAPEL.className='map';MAPEL.style.width=MW+'px';MAPEL.style.height=MH+'px';
     MAPEL.innerHTML=`<canvas class="tl mbase" width="${MW/2}" height="${MH/2}" style="left:0;top:0;width:${MW}px;height:${MH}px;z-index:-99999"></canvas><div class="dyn"></div><canvas class="tl mfront" width="${MW/2}" height="${MH/2}" style="left:0;top:0;width:${MW}px;height:${MH}px;z-index:5000;pointer-events:none"></canvas>`;
     MAPEL.querySelector('.mfront').getContext('2d').drawImage(SCENE.fc,0,0)}
@@ -1257,7 +1257,7 @@ function ensureMap(){
   if(key!==BAKEKEY){BAKEKEY=key;const cv=MAPEL.querySelector('.mbase'),x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(SCENE.bc,0,0);
     const forestIdx={};FOREST.forEach(([r,c],i)=>forestIdx[r+','+c]=i);
     for(let sum=0;sum<=2*(N-1);sum++)for(let r=0;r<N;r++){const c=sum-r;if(c<0||c>=N)continue;const {x:X,y:Y}=iso(r,c);let k=TILES[r+','+c];const fi=forestIdx[r+','+c];
-      if(fi!=null)k=fi<S.resil?(fi>=S.minResil?'t_nursery':'t_tree'):'t_stump';const im=IMGS[k];if(im&&im.complete&&im.width)x.drawImage(im,X/2-32,Y/2-27)}
+      if(fi!=null)k=fi<S.resil?(fi>=S.minResil?'t_nursery':'t_tree'):'t_stump';const im=IMGS[TK(k)];if(im&&im.complete&&im.width)x.drawImage(im,X/2-32,Y/2-27)}
     DECO.forEach(([r,c,k])=>{const {x:X,y:Y}=iso(r,c);x.drawImage(SCENE[k],X/2-6,Y/2-4)})}
   return MAPEL;
 }
@@ -1309,7 +1309,11 @@ addEventListener('resize',fitMap);
 /* ---------- 像素风场景：天空、远山、环绕森林（代码绘制） ---------- */
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function disc(x,cx,cy,r,col){x.fillStyle=col;const R=Math.ceil(r);for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++)if(dx*dx+dy*dy<=r*r+r*.6)x.fillRect(cx+dx,cy+dy,1,1)}
-const PAL={o:'#23331a',d:'#3c6e2a',m:'#5a9a3c',l:'#86c45a',h:'#b5e07a',tr:'#5a3418',trl:'#7a4a22',pd:'#24502e',pm:'#357a3e',pl:'#58a04e'};
+const PAL_BASE={o:'#23331a',d:'#3c6e2a',m:'#5a9a3c',l:'#86c45a',h:'#b5e07a',tr:'#5a3418',trl:'#7a4a22',pd:'#24502e',pm:'#357a3e',pl:'#58a04e'};
+const PAL_AF={o:'#3a2a1a',d:'#5e7a3a',m:'#7f9a4a',l:'#a8b860',h:'#cfd884',tr:'#6a4a2a',trl:'#8a6438',pd:'#4f6e34',pm:'#6a8c42',pl:'#93ad58'};
+const PAL={...PAL_BASE};
+const SC_BASE={sky:['#9fd6ee','#b4e0f0','#c8e9f0','#dcf0ea'],cl:['#ffffff','#e6f3f6'],r1:'#a7c8c0',r2:'#86ae98',g:'#5a9a3c',s1:'#4e8a34',s2:'#6aac46',cd:'#3f7a2e',cm:'#4a8432',snow:null,dens:1};
+const SC_AF={sky:['#8fc4e6','#acd2e8','#cfe0dc','#ecdcb8'],cl:['#ffffff','#f3ead8'],r1:'#b49a86',r2:'#a07a5c',g:'#c9a26c',s1:'#b38a58',s2:'#d8b67c',cd:'#a8824f',cm:'#b8925c',snow:'#f1ece2',dens:.45};
 function roundTree(x,X,Y,r,R){
   x.fillStyle=PAL.o;x.fillRect(X-2,Y-7,5,8);x.fillStyle=PAL.tr;x.fillRect(X-1,Y-7,3,7);x.fillStyle=PAL.trl;x.fillRect(X-1,Y-7,1,6);
   const cy=Y-6-r;
@@ -1319,6 +1323,10 @@ function roundTree(x,X,Y,r,R){
   disc(x,Math.round(X-r*.35),Math.round(cy-r*.55),r*.32,PAL.l);
   x.fillStyle=PAL.h;for(let i=0;i<3;i++)x.fillRect(Math.round(X-r*.5+R()*r*.5),Math.round(cy-r*.75+R()*r*.4),1,1);
 }
+function poplar(x,X,Y,h,R){h=Math.round(h*1.25);const w=Math.max(2,Math.round(h*.16));
+  x.fillStyle=PAL.tr;x.fillRect(X,Y-3,1,3);
+  for(let i=0;i<h;i++){const t=i/h,ww=Math.max(1,Math.round(w*Math.sin(Math.PI*Math.min(1,t*1.15))));const yy=Y-3-h+i;
+    x.fillStyle=PAL.o;x.fillRect(X-ww-1,yy,ww*2+3,1);x.fillStyle=PAL.pd;x.fillRect(X-ww,yy,ww*2+1,1);x.fillStyle=PAL.pm;x.fillRect(X-ww,yy,ww,1);if(i%3===0){x.fillStyle=PAL.pl;x.fillRect(X-ww+1,yy,1,1)}}}
 function pine(x,X,Y,h,R){
   x.fillStyle=PAL.tr;x.fillRect(X-1,Y-4,2,4);
   const w=Math.round(h*.42);
@@ -1329,24 +1337,24 @@ function pine(x,X,Y,h,R){
 function bush(x,X,Y){disc(x,X,Y-3,4.4,PAL.o);disc(x,X,Y-3,3.6,PAL.d);disc(x,X-1,Y-4,2.6,PAL.m);x.fillStyle=PAL.l;x.fillRect(X-2,Y-6,1,1);x.fillRect(X-1,Y-6,1,1)}
 function rock(x,X,Y){x.fillStyle='#3b2f2a';x.fillRect(X-4,Y-4,9,5);x.fillStyle='#8c8a86';x.fillRect(X-3,Y-4,7,4);x.fillStyle='#b8b6b0';x.fillRect(X-2,Y-4,3,1);x.fillStyle='#6a6864';x.fillRect(X-3,Y-1,7,1)}
 let SCENE=null;
-function buildScene(){
-  const W=MW/2,H=MH/2,R=rng(7);
+function buildScene(af){
+  const W=MW/2,H=MH/2,R=rng(7),C=af?SC_AF:SC_BASE;Object.assign(PAL,af?PAL_AF:PAL_BASE);
   const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
   const bc=mk(),fc=mk(),b=bc.getContext('2d'),f=fc.getContext('2d');
   const hz=Math.round(Y0/2-26);
-  ['#9fd6ee','#b4e0f0','#c8e9f0','#dcf0ea'].forEach((c,i)=>{b.fillStyle=c;b.fillRect(0,Math.round(hz*i/4),W,Math.ceil(hz/4)+1)});
-  b.fillStyle='#fff';[[60,20],[200,34],[420,16],[600,30]].forEach(([cx,cy])=>{for(let k=0;k<5;k++){disc(b,cx+k*6,cy-(k%2)*3,5,'#ffffff')}b.fillStyle='#e6f3f6';b.fillRect(cx-4,cy+3,34,2)});
+  C.sky.forEach((c,i)=>{b.fillStyle=c;b.fillRect(0,Math.round(hz*i/4),W,Math.ceil(hz/4)+1)});
+  b.fillStyle='#fff';[[60,20],[200,34],[420,16],[600,30]].forEach(([cx,cy])=>{for(let k=0;k<5;k++){disc(b,cx+k*6,cy-(k%2)*3,5,C.cl[0])}b.fillStyle=C.cl[1];b.fillRect(cx-4,cy+3,34,2)});
   const ridge=(base,amp,col,seed)=>{const r=rng(seed);let y=base;for(let X=0;X<W;X++){y+= (r()-.5)*2.2;y=Math.max(base-amp,Math.min(base+amp*.3,y));const yy=Math.round(y+Math.sin(X/37+seed)*amp*.6);b.fillStyle=col;b.fillRect(X,yy,1,hz+40-yy)}};
-  ridge(hz-30,26,'#a7c8c0',3);ridge(hz-12,18,'#86ae98',9);
-  b.fillStyle='#5a9a3c';b.fillRect(0,hz,W,H-hz);
-  for(let i=0;i<W*H/60;i++){b.fillStyle=R()<.5?'#4e8a34':'#6aac46';b.fillRect(Math.floor(R()*W),hz+Math.floor(R()*(H-hz)),1,1)}
+  ridge(hz-30-(af?14:0),26+(af?16:0),C.r1,3);if(C.snow){const r=rng(3);}ridge(hz-12,18,C.r2,9);
+  b.fillStyle=C.g;b.fillRect(0,hz,W,H-hz);
+  for(let i=0;i<W*H/60;i++){b.fillStyle=R()<.5?C.s1:C.s2;b.fillRect(Math.floor(R()*W),hz+Math.floor(R()*(H-hz)),1,1)}
   const P=(r,c)=>{const p=iso(r,c);return{x:p.x/2,y:p.y/2}};
   const top={x:P(0,0).x,y:P(0,0).y-TH/4},right={x:P(0,N-1).x+TW/4,y:P(0,N-1).y},bot={x:P(N-1,N-1).x,y:P(N-1,N-1).y+TH/4},left={x:P(N-1,0).x-TW/4,y:P(N-1,0).y};
   const lowEdge=X=>X<=bot.x?left.y+(bot.y-left.y)*(X-left.x)/(bot.x-left.x):bot.y+(right.y-bot.y)*(X-bot.x)/(right.x-bot.x);
   const upEdge=X=>X<=top.x?left.y+(top.y-left.y)*(X-left.x)/(top.x-left.x):top.y+(right.y-top.y)*(X-top.x)/(right.x-top.x);
-  f.fillStyle='#5a9a3c';f.beginPath();f.moveTo(left.x,left.y);f.lineTo(bot.x,bot.y);f.lineTo(right.x,right.y);f.lineTo(right.x,right.y+60);f.lineTo(bot.x,bot.y+60);f.lineTo(left.x,left.y+60);f.closePath();f.fill();
-  f.fillStyle='#4e8a34';f.beginPath();f.moveTo(left.x,left.y);f.lineTo(bot.x,bot.y);f.lineTo(right.x,right.y);f.lineTo(right.x,right.y+2);f.lineTo(bot.x,bot.y+2);f.lineTo(left.x,left.y+2);f.closePath();f.fill();
-  for(let i=0;i<W*30/60;i++){f.fillStyle=R()<.5?'#4e8a34':'#6aac46';const X=Math.floor(left.x+R()*(right.x-left.x));const Y=Math.floor(lowEdge(X)+3+R()*56);f.fillRect(X,Y,1,1)}
+  f.fillStyle=C.g;f.beginPath();f.moveTo(left.x,left.y);f.lineTo(bot.x,bot.y);f.lineTo(right.x,right.y);f.lineTo(right.x,right.y+60);f.lineTo(bot.x,bot.y+60);f.lineTo(left.x,left.y+60);f.closePath();f.fill();
+  f.fillStyle=C.s1;f.beginPath();f.moveTo(left.x,left.y);f.lineTo(bot.x,bot.y);f.lineTo(right.x,right.y);f.lineTo(right.x,right.y+2);f.lineTo(bot.x,bot.y+2);f.lineTo(left.x,left.y+2);f.closePath();f.fill();
+  for(let i=0;i<W*30/60;i++){f.fillStyle=R()<.5?C.s1:C.s2;const X=Math.floor(left.x+R()*(right.x-left.x));const Y=Math.floor(lowEdge(X)+3+R()*56);f.fillRect(X,Y,1,1)}
   const trees=[];
   const isIn=(X,Y,m)=>X>left.x-m&&X<right.x+m&&Y>upEdge(X)-m&&Y<lowEdge(X)+m;
   const addT=(X,Y)=>{X=Math.round(X);Y=Math.round(Y);if(X<-10||X>W+10||Y<hz+3||Y>H+30)return;
@@ -1356,19 +1364,21 @@ function buildScene(){
     const k=Math.min(1,.45+(Y-hz)/(H-hz)*.9);
     trees.push({X,Y,front,pine:R()<.35,r:Math.round((6+R()*6)*k),h:Math.round((16+R()*14)*k)})};
   for(let c=0;c<70;c++){const cx=R()*W,cy=hz+R()*(H-hz);if(isIn(cx,cy,10))continue;
-    const g=b;g.fillStyle='#3f7a2e';disc(g,Math.round(cx),Math.round(cy),14+R()*10,'#4a8432');
-    const n=8+Math.floor(R()*14);for(let i=0;i<n;i++){const a=R()*6.28,d=R()*26;addT(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.6)}}
-  for(let i=0;i<420;i++){const t=R();let X,Y;
+    const g=b;g.fillStyle=C.cd;disc(g,Math.round(cx),Math.round(cy),14+R()*10,C.cm);
+    const n=Math.round((8+Math.floor(R()*14))*C.dens);for(let i=0;i<n;i++){const a=R()*6.28,d=R()*26;addT(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.6)}}
+  for(let i=0;i<420*C.dens;i++){const t=R();let X,Y;
     if(t<.5){X=left.x+R()*(top.x-left.x);if(R()<.5)X=top.x+R()*(right.x-top.x);Y=upEdge(X)-4-R()*40}
     else{X=left.x-20+R()*(right.x-left.x+40);Y=lowEdge(Math.max(left.x,Math.min(right.x,X)))+28+R()*60}
     addT(X,Y)}
-  for(let i=0;i<160;i++)addT(R()*W,hz+R()*(H-hz));
+  for(let i=0;i<160*C.dens;i++)addT(R()*W,hz+R()*(H-hz));
   for(let i=0;i<90;i++){const X=Math.floor(R()*W);trees.push({X,Y:hz+2+Math.floor(R()*7),front:false,pine:true,h:8+Math.floor(R()*6)})}
-  trees.sort((a,c)=>a.Y-c.Y).forEach(t=>{const x=t.front?f:b;if(t.pine)pine(x,t.X,t.Y,t.h,R);else roundTree(x,t.X,t.Y,t.r,R)});
+  trees.sort((a,c)=>a.Y-c.Y).forEach(t=>{const x=t.front?f:b;if(t.pine)(af?poplar:pine)(x,t.X,t.Y,t.h,R);else roundTree(x,t.X,t.Y,af?Math.max(4,Math.round(t.r*.75)):t.r,R)});
   SCENE={bc,fc};
   const deco=(fn)=>{const c=document.createElement('canvas');c.width=12;c.height=10;fn(c.getContext('2d'),6,9);return c};
   SCENE.bush=deco(bush);SCENE.rock=deco(rock);
 }
+function AFSW(af){Object.values(BLD).forEach(d=>{const b=d.k.replace(/_af$/,'');d.k=af&&META[b+'_af']?b+'_af':b});if(IMGS_READY)makeOutlines()}
+const TK=k=>S&&S.mode==='scen'&&META[k+'_af']?k+'_af':k;
 const DECO=[[3,1,'bush'],[2,3,'rock'],[6,2,'bush'],[5,2,'rock'],[3,5,'bush'],[0,4,'bush'],[1,6,'rock'],[6,5,'bush'],[8,2,'bush'],[8,4,'rock'],[2,5,'bush'],[5,3,'bush']];
 
 /* ---------- 声音：WebAudio 合成（总线：master ← music / sfx / ui） ---------- */
