@@ -817,6 +817,30 @@ html.booting .tscr2,html.booting .tscr2 *{animation-play-state:paused!important}
 .rvnav .btn.ghost:hover,.endscr .btn.ghost:hover{background:rgba(243,227,191,.18)!important}
 /* 图片不能被拖走 */
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* 修整过场 */
+#fix{position:fixed;inset:0;z-index:300;background:radial-gradient(ellipse at 50% 40%,#1b2340,#07090f 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f3e3bf;animation:fadeIn .5s var(--out)}
+#fix.out{animation:fadeOut .6s var(--io) forwards}
+.fx-scene{position:relative;width:min(80vw,360px);height:min(48vw,210px)}
+.fx-ground{position:absolute;left:-10%;right:-10%;bottom:0;height:12px;background:#3b5a32;box-shadow:inset 0 3px 0 #5a8a46;border-radius:2px}
+.fx-sch{position:absolute;left:50%;bottom:10px;width:46%;transform:translateX(-50%);image-rendering:pixelated;filter:brightness(.9)}
+.fx-scaf{position:absolute;left:62%;bottom:10px;width:14%;height:62%;background:repeating-linear-gradient(0deg,transparent 0 18px,#a8824f 18px 21px),linear-gradient(90deg,#8a6a3e 0 3px,transparent 3px calc(100% - 3px),#8a6a3e calc(100% - 3px))}
+.fx-ch{position:absolute;bottom:8px;width:22%;line-height:0}.fx-ch img{width:100%;image-rendering:pixelated}
+.fx-ch.fl{left:4%;animation:fxBob .46s ease-in-out infinite alternate}.fx-ch.fr{right:2%;animation:fxBob .7s ease-in-out infinite alternate}
+@keyframes fxBob{to{transform:translateY(-4px)}}
+.fx-ham{position:absolute;right:-8%;top:38%;width:6px;height:26px;background:#8a5a32;transform-origin:50% 100%;animation:fxHam .46s ease-in infinite}
+.fx-ham::before{content:'';position:absolute;left:-7px;top:-4px;width:20px;height:9px;background:#9a9a9a;box-shadow:inset 0 -3px 0 #6a6a6a}
+@keyframes fxHam{0%{transform:rotate(-40deg)}70%{transform:rotate(30deg)}100%{transform:rotate(-40deg)}}
+.fx-plank{position:absolute;left:-30%;top:46%;width:60%;height:7px;background:#c9a26c;box-shadow:inset 0 -2px 0 #8a6a3e}
+.fx-dust{position:absolute;left:calc(26% + var(--k)*3%);bottom:30%;width:4px;height:4px;background:#ffe9a0;opacity:0;animation:fxDust .92s ease-out infinite;animation-delay:calc(var(--k)*.15s)}
+@keyframes fxDust{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(calc((var(--k) - 2.5)*10px),-30px)}}
+.fx-t{font-size:var(--fsl);letter-spacing:.1em;text-shadow:0 3px 0 #000}
+.fx-s{font-size:var(--fss);opacity:.75}
+.fx-bar{display:flex;gap:4px;margin-top:6px}.fx-bar i{width:14px;height:14px;background:#2a3150;box-shadow:inset 0 0 0 2px #3b4470;transition:background .2s,box-shadow .2s}
+.fx-bar i.on{background:#f2c14e;box-shadow:inset 0 -3px 0 #c9961d,0 0 8px rgba(242,193,78,.5)}
+.updbar{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:250;display:flex;gap:10px;align-items:center;background:rgba(20,14,10,.92);color:#f3e3bf;padding:6px 8px 6px 14px;border-radius:6px;box-shadow:0 0 0 2px #c9a86a;font-size:var(--fsx);animation:sheetIn .6s var(--out)}
+.updbar button{border:0;background:#f2c14e;color:#3b2414;font:inherit;padding:4px 10px;border-radius:3px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#fix *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1507,7 +1531,7 @@ function onlinePanel(){
 /* ---------- 画面 ---------- */
 function setLook(){const s=SEASON[Math.max(0,S?S.season:0)%4];document.documentElement.style.setProperty('--sky',s.sky);FX.mode=s.fx}
 function meter(v,max,red){let h='';for(let i=0;i<max;i++)h+=`<i class="${i<v?'on':''}"></i>`;return `<span class="meter ${red?'red':''}">${h}</span>`}
-function renderSetup(){
+function renderSetup(){if(UPD&&!$('#fix'))setTimeout(playFix,300);
   const vine=SCENE_T.vine,tab=ONLINE()?'online':(UIST.tab||(qs.get('room')?'online':'solo'));
   if(UIST.setup==null)UIST.setup=(!!qs.get('room')||ONLINE())?'cfg':false;
   return `<div class="tscr2 ${UIST.skipIntro?'skip':''} ${UIST.setup?'setting':''}">
@@ -1796,6 +1820,25 @@ function playStory(done){if(document.getElementById('story'))return;const el=doc
   STO={key:e=>{if(e.key==='Escape')fin();else if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();el.click()}}};
   step()}
 document.addEventListener('keydown',e=>{if(STO)STO.key(e)});
+
+/* ---------- 有新版本时：修整过场 ---------- */
+const BUILD='__BUILD__';let UPD=false;
+async function checkUpdate(){if(BUILD.startsWith('__')||UPD)return;try{const r=await fetch(location.pathname+'?_v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const BUILD='([0-9a-f]{8,})'/);if(m&&m[1]!==BUILD)onUpdate()}catch(e){}}
+function inGame(){return S&&(S.phase==='play'||S.phase==='reveal')}
+function onUpdate(){UPD=true;if(!inGame())return playFix();
+  if(!$('.updbar')){const b=document.createElement('div');b.className='updbar';b.innerHTML='<span>🔧 森林有新内容。这局玩完会自动更新。</span><button>现在更新</button>';b.querySelector('button').onclick=()=>playFix();document.body.append(b)}}
+function playFix(){if($('#fix'))return;const el=document.createElement('div');el.id='fix';el.setAttribute('role','status');el.setAttribute('aria-label','游戏更新中');
+  el.innerHTML=`<div class="fx-scene"><img class="fx-sch" src="${A('sch_day')}" alt=""><i class="fx-scaf"></i>
+    <span class="fx-ch fl"><img src="${A('c_squirrel_se')}" alt=""><i class="fx-ham"></i></span><span class="fx-ch fr"><img src="${A('c_turtle_sw')}" alt=""><i class="fx-plank"></i></span>
+    ${Array.from({length:6},(_,k)=>`<b class="fx-dust" style="--k:${k}"></b>`).join('')}<i class="fx-ground"></i></div>
+    <div class="fx-t">森林正在修整</div><div class="fx-s">有新内容到了，马上就好</div><div class="fx-bar">${'<i></i>'.repeat(12)}</div>`;
+  document.body.append(el);let k=0;const bars=el.querySelectorAll('.fx-bar i');
+  const iv=setInterval(()=>{if(k<12){bars[k].classList.add('on');if(k%2===0)sfx('tick');k++}else{clearInterval(iv);el.querySelector('.fx-t').textContent='好了！';el.querySelector('.fx-s').textContent='正在打开新的森林……';sfx('win');
+    setTimeout(()=>{el.classList.add('out');setTimeout(()=>location.reload(),reduce?0:600)},900)}},reduce?40:230)}
+setInterval(checkUpdate,90000);setTimeout(checkUpdate,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+if(qs.has('fixtest'))setTimeout(playFix,600);
+
 document.addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()},true);
 if(qs.has('rvtest'))setTimeout(()=>{SET.mode='scen';newGame();S.lost=37;S.phase='reveal';U.rv=+qs.get('rvtest')||0;FX.mode='fly';render()},3000);
 
@@ -1958,6 +2001,7 @@ function doIntent(seat,i){if(!S)return;
   else if(i.a==='reveal'){S.phase='reveal';U.rv=0;FX.mode='fly';render()}
 }
 const ACT={
+  _upd:()=>{},
   give:v=>{if(!myTurn())return;dispatch({a:'give',k:v[0],n:+v.slice(1)})},
   pcol:()=>{UIST.pmini=!UIST.pmini;try{localStorage.setItem('ov_pmini',UIST.pmini?'1':'')}catch(e){}sfx('sel');render()},
   setup:()=>{UIST.setup=UIST.setup?false:(qs.get('room')||ONLINE()?'cfg':'mode');sfx('swish');render();if(UIST.setup==='mode')requestAnimationFrame(()=>mScrollTo(UIST.mi||0))},

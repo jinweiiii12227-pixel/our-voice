@@ -29,7 +29,10 @@ def read(p):
     return open(os.path.join(ROOT, p), encoding='utf-8').read()
 
 game = read('src/index.src.html').replace('/*META*/', meta()).replace('/*SPR*/', read('src/icons.js'))
-open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(game.replace('/*FONT*/', font_b64(game)))
+import hashlib
+game = game.replace('/*FONT*/', font_b64(game))
+game = game.replace('__BUILD__', hashlib.sha1(game.encode()).hexdigest()[:10])  # 版本号：内容变了才会变
+open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(game)
 tool = read('src/pixel-tool.src.html')
 os.makedirs(os.path.join(ROOT, 'tools'), exist_ok=True)
 open(os.path.join(ROOT, 'tools', 'pixel.html'), 'w', encoding='utf-8').write(tool.replace('/*FONT*/', font_b64(tool)))
