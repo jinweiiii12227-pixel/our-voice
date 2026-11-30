@@ -984,6 +984,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 .tdu-t{left:12px!important;transform:none!important}.lennote{margin:6px auto 0;max-width:560px;text-align:center}
 .fi-t{margin-bottom:0!important}.lenc{padding:10px 6px!important}
 .fi-top{flex-wrap:nowrap!important}.fi-top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.fi-lv,.fi-tag{flex:none;white-space:nowrap}
+.polc.big{padding-top:10px!important}.polc.big .stamp{position:static!important;display:inline-block;align-self:flex-start;transform:rotate(-2deg)!important;margin:0 0 4px;font-size:var(--fsx);padding:2px 10px;animation:none!important;width:auto!important}
+.polc.big>b{font-size:var(--fsl)!important;line-height:1.2}
 </style>
 </head>
 <body>
@@ -2345,7 +2347,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;P
 /* ---------- 交互 ---------- */
 /* 改变游戏的“意图”：本机直接执行，联机时客人送给房主执行 */
 function dispatch(i){if(NET.mode==='client'){if(NET.host&&NET.host.open)NET.host.send({t:'intent',i});else toast('还没连上房主');return}
-  const seat=ONLINE()?NET.seat:i.a==='tradeans'&&S.trade?S.trade.to:i.a==='promise'?BADGER():S.cur;doIntent(seat,i)}
+  const seat=ONLINE()?NET.seat:i.a==='duelpick'?ME():i.a==='tradeans'&&S.trade?S.trade.to:i.a==='promise'?BADGER():S.cur;doIntent(seat,i)}
 function doIntent(seat,i){if(!S)return;if(S.paused)return toast('老师暂停了，等一下');
   if(i.a==='place'){if(S.phase!=='play'||S.ov||seat!==S.cur)return;if(i.loc==='fire')return;place(i.loc,i.ri)}
   else if(i.a==='build'){if(S.phase!=='play'||S.ov||seat!==S.cur)return;build(+i.v)}
