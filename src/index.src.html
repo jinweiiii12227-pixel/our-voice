@@ -1722,16 +1722,19 @@ function netfx(n,args){if(TBL){const m={t:'fx',l:[[n,args]]};NET.conns.forEach(c
 function sendAll(m){NET.conns.forEach(c=>{if(c.open)try{c.send(m)}catch(e){}})}
 let bcT=0;function broadcastState(){if(TBL||NET.mode!=='host'||!S||bcT)return;bcT=setTimeout(()=>{bcT=0;sendAll({t:'state',S:JSON.parse(JSON.stringify(S))})},0)}
 function broadcastLobby(){sendAll({t:'lobby',lobby:NET.lobby,mode:SET.mode,code:NET.code})}
+/* 安全：联机收到的任何数据先清理再用（防止恶意房主/玩家注入代码） */
+const SAFE=(v,d=0)=>{if(d>14)return null;if(typeof v==='string')return v.replace(/[<>"'`&\\]/g,'').slice(0,400);if(typeof v==='number')return Number.isFinite(v)?v:0;if(typeof v==='boolean'||v===null)return v;
+  if(Array.isArray(v))return v.slice(0,500).map(x=>SAFE(x,d+1));if(typeof v==='object'){const o={};for(const k of Object.keys(v).slice(0,300)){if(k==='__proto__'||k==='constructor'||k==='prototype')continue;o[k.replace(/[<>"'`&\\]/g,'').slice(0,60)]=SAFE(v[k],d+1)}return o}return null};
 const qs=new URLSearchParams(location.search);
 function peerOpts(){const o={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}]}};
-  if(qs.get('peerhost'))Object.assign(o,{host:qs.get('peerhost'),port:+(qs.get('peerport')||9000),path:qs.get('peerpath')||'/myapp',secure:false});return o}
+  if(qs.get('peerhost')&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))Object.assign(o,{host:qs.get('peerhost'),port:+(qs.get('peerport')||9000),path:qs.get('peerpath')||'/myapp',secure:false});return o}
 const myName=()=>{const v=(($('#pn')||{}).value||'').trim().slice(0,10);if(v)try{localStorage.setItem('ov_name',v)}catch(e){}return v};
 function newCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('')}
 function hostRoom(nm0,code0){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
   NET.code=code0||newCode();const peer=NET.peer=new Peer('ourvoice-'+NET.code.toLowerCase(),peerOpts());
   peer.on('open',()=>{NET.mode='host';NET.seat=0;NET.lobby=[{name:nm,on:true}];render()});
   peer.on('error',e=>{if(e.type==='unavailable-id'&&!code0){peer.destroy();hostRoom(nm0)}else toast('联机出错：'+e.type)});
-  peer.on('connection',c=>{c.on('data',d=>{REPLY=c;try{onHostData(c,d)}finally{REPLY=null}});c.on('close',()=>{if(c.seat!=null&&NET.lobby[c.seat]&&NET.conns.indexOf(c)>=0){NET.lobby[c.seat].on=false;NET.conns=NET.conns.filter(x=>x!==c);toast(NET.lobby[c.seat].name+' 断线了');broadcastLobby();render()}})})}
+  peer.on('connection',c=>{c.on('data',d=>{d=SAFE(d);REPLY=c;try{onHostData(c,d)}finally{REPLY=null}});c.on('close',()=>{if(c.seat!=null&&NET.lobby[c.seat]&&NET.conns.indexOf(c)>=0){NET.lobby[c.seat].on=false;NET.conns=NET.conns.filter(x=>x!==c);toast(NET.lobby[c.seat].name+' 断线了');broadcastLobby();render()}})})}
 function onHostData(c,d){
   if(d.t==='join'){const nm=String(d.name||'').slice(0,10)||'玩家';let seat=NET.lobby.findIndex(p=>p.name===nm);
     if(seat<0){if(S){c.send({t:'full',why:'游戏已经开始了，等下一局'});return}if(NET.lobby.length>=4){c.send({t:'full',why:'房间满了（最多 4 人）'});return}NET.lobby.push({name:nm,on:true});seat=NET.lobby.length-1}
@@ -1743,7 +1746,7 @@ function onHostData(c,d){
 function joinRoom(code,nm0,tries){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
   NET.code=code.toUpperCase();const peer=NET.peer=new Peer(undefined,peerOpts());
   peer.on('open',()=>{const c=peer.connect('ourvoice-'+NET.code.toLowerCase(),{reliable:true,serialization:'json'});NET.host=c;
-    c.on('open',()=>c.send({t:'join',name:nm}));c.on('data',onClientData);c.on('close',()=>{if(NET.mode==='client'){toast('和房主断线了。重新加入同一个房间、用同一个名字就能回来');NET.mode='local';render()}})});
+    c.on('open',()=>c.send({t:'join',name:nm}));c.on('data',d=>onClientData(SAFE(d)));c.on('close',()=>{if(NET.mode==='client'){toast('和房主断线了。重新加入同一个房间、用同一个名字就能回来');NET.mode='local';render()}})});
   peer.on('error',e=>{if(e.type==='peer-unavailable'&&tries>0){try{peer.destroy()}catch(_){}setTimeout(()=>joinRoom(code,nm0,tries-1),900);return}toast(e.type==='peer-unavailable'?'找不到这个房间，检查房间码':'联机出错：'+e.type)})}
 function onClientData(d){
   if(d.t==='welcome'){NET.mode='client';NET.seat=d.seat;render()}
@@ -1775,7 +1778,7 @@ function clsSend(c,m){try{c&&c.open&&c.send(m)}catch(e){}}
 function teachOpen(){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');CLS.code=newCode();const peer=CLS.peer=new Peer('ourvoice-cls-'+CLS.code.toLowerCase(),peerOpts());
   peer.on('open',()=>{CLS.role='teacher';CLS.phase='lobby';CLS.mode=SET.mode;sfx('card');render()});
   peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();teachOpen()}else toast('联机出错：'+e.type)});
-  peer.on('connection',c=>{c.on('data',d=>onTeachData(c,d));c.on('close',()=>{const st=CLS.students.find(x=>x.conn===c);if(st){st.on=false;const T=st.tid!=null&&CLS.tables[st.tid];if(T&&T.S)withTable(T,()=>{});render()}})})}
+  peer.on('connection',c=>{c.on('data',d=>onTeachData(c,SAFE(d)));c.on('close',()=>{const st=CLS.students.find(x=>x.conn===c);if(st){st.on=false;const T=st.tid!=null&&CLS.tables[st.tid];if(T&&T.S)withTable(T,()=>{});render()}})})}
 let TBL=null;
 function tblConns(T){return T.names.map(n=>{const st=CLS.students.find(x=>x.name===n);return st&&st.on?st.conn:null})}
 function tblSend(T,c){if(!T.S)return;const m={t:'state',S:JSON.parse(JSON.stringify(T.S))};(c?[c]:tblConns(T)).forEach(x=>clsSend(x,m))}
@@ -1805,7 +1808,7 @@ function clsEnd(){CLS.tables.forEach(T=>T.S&&withTable(T,()=>{if(S.phase!=='end'
 function studentJoin(){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=myName();if(!nm)return toast('先写你的名字');const code=((($('#cc')||{}).value)||'').trim().toUpperCase();if(code.length<4)return toast('输入老师给的 4 位教室码');
   CLS.name=nm;CLS.code=code;const peer=CLS.peer=new Peer(undefined,peerOpts());
   peer.on('open',()=>{const c=peer.connect('ourvoice-cls-'+code.toLowerCase(),{reliable:true,serialization:'json'});CLS.conn=c;
-    c.on('open',()=>c.send({t:'cjoin',name:nm}));c.on('data',onStudentData);c.on('close',()=>{if(CLS.role==='student'){toast('和老师断线了');}})});
+    c.on('open',()=>c.send({t:'cjoin',name:nm}));c.on('data',d=>onStudentData(SAFE(d)));c.on('close',()=>{if(CLS.role==='student'){toast('和老师断线了');}})});
   peer.on('error',e=>toast(e.type==='peer-unavailable'?'找不到这个教室，检查教室码':'联机出错：'+e.type))}
 function onStudentData(d){
   if(d.t==='cwelcome'){CLS.role='student';CLS.status=CLS.status||'wait';render()}
