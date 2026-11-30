@@ -1323,7 +1323,7 @@ function roundTree(x,X,Y,r,R){
   disc(x,Math.round(X-r*.35),Math.round(cy-r*.55),r*.32,PAL.l);
   x.fillStyle=PAL.h;for(let i=0;i<3;i++)x.fillRect(Math.round(X-r*.5+R()*r*.5),Math.round(cy-r*.75+R()*r*.4),1,1);
 }
-function poplar(x,X,Y,h,R){const pi=IMGS.poplar_af;if(pi&&pi.width){const s=Math.max(.35,Math.min(1,h/26)),w=Math.round(pi.width*s*.5),hh=Math.round(pi.height*s*.5);x.drawImage(pi,X-(w>>1),Y-hh,w,hh);return}h=Math.round(h*1.25);const w=Math.max(2,Math.round(h*.16));
+function poplar(x,X,Y,h,R){const pi=IMGS.poplar_af;if(pi&&pi.width){const s=Math.max(.35,Math.min(1,h/26)),w=Math.round(pi.width*s*.8),hh=Math.round(pi.height*s*.8);x.drawImage(pi,X-(w>>1),Y-hh,w,hh);return}h=Math.round(h*1.25);const w=Math.max(2,Math.round(h*.16));
   x.fillStyle=PAL.tr;x.fillRect(X,Y-3,1,3);
   for(let i=0;i<h;i++){const t=i/h,ww=Math.max(1,Math.round(w*Math.sin(Math.PI*Math.min(1,t*1.15))));const yy=Y-3-h+i;
     x.fillStyle=PAL.o;x.fillRect(X-ww-1,yy,ww*2+3,1);x.fillStyle=PAL.pd;x.fillRect(X-ww,yy,ww*2+1,1);x.fillStyle=PAL.pm;x.fillRect(X-ww,yy,ww,1);if(i%3===0){x.fillStyle=PAL.pl;x.fillRect(X-ww+1,yy,1,1)}}}
