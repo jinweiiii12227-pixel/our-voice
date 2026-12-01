@@ -1740,12 +1740,48 @@ const qs=new URLSearchParams(location.search);
 (()=>{try{const k='ov_after',v=sessionStorage.getItem(k);if(!v)return;sessionStorage.removeItem(k);if(qs.get('room')||qs.get('class'))return;const o=JSON.parse(v);if(o&&typeof o.room==='string'&&/^[A-Za-z0-9]{4}$/.test(o.room))qs.set('room',o.room)}catch(e){}})();
 function peerOpts(){const o={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}]}};
   if(qs.get('peerhost')&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))Object.assign(o,{host:qs.get('peerhost'),port:+(qs.get('peerport')||9000),path:qs.get('peerpath')||'/myapp',secure:false});return o}
+// ---------- 联机转发：有 Supabase 时，所有联机消息都经 Supabase Realtime 转发（不需要点对点直连，手机网络、学校 WiFi 都能连）----------
+function RTConn(ch,cid,side,peer){this.ch=ch;this.cid=cid;this.side=side;this.peer=peer;this.open=false;this.closed=false;this.h={}}
+RTConn.prototype.on=function(e,f){(this.h[e]=this.h[e]||[]).push(f);return this};
+RTConn.prototype._emit=function(e,a){(this.h[e]||[]).forEach(f=>{try{f(a)}catch(x){console.error(x)}})};
+RTConn.prototype._open=function(){if(this.open||this.closed)return;this.open=true;this._emit('open')};
+RTConn.prototype._data=function(d){if(this.open&&d&&typeof d==='object')this._emit('data',d)};
+RTConn.prototype._close=function(){if(this.closed)return;this.closed=true;this.open=false;this._emit('close')};
+RTConn.prototype.send=function(d){if(!this.open)return;if(this.side==='h')this.peer._out(this.cid,d);else this.ch.send({type:'broadcast',event:'c',payload:{f:this.cid,k:'d',d}})};
+RTConn.prototype.close=function(){if(this.closed)return;try{if(this.side==='h')this.ch.send({type:'broadcast',event:'h',payload:{t:[this.cid],k:'bye'}});else this.ch.send({type:'broadcast',event:'c',payload:{f:this.cid,k:'bye'}})}catch(e){}this._close()};
+function RTPeer(id){const me=this;me.id=id||('c'+Math.random().toString(36).slice(2,12));me.h={};me.dead=false;me.chs=[];me.conns={};me.q=[];
+  if(!AUTH.sb){setTimeout(()=>me._emit('error',{type:'network'}),0);return}
+  if(id){const ch=me.ch=AUTH.sb.channel('ov:'+id,{config:{broadcast:{self:false},presence:{key:'host:'+me.id+':'+Math.random().toString(36).slice(2,6)}}});me.chs.push(ch);me.pkey=ch.params&&ch.params.config&&ch.params.config.presence&&ch.params.config.presence.key;
+    ch.on('broadcast',{event:'c'},m=>{const p=m&&m.payload;if(me.dead||!p||typeof p.f!=='string'||p.f.length>40)return;let c=me.conns[p.f];
+      if(p.k==='hi'){if(!c){c=me.conns[p.f]=new RTConn(ch,p.f,'h',me);me._emit('connection',c)}ch.send({type:'broadcast',event:'h',payload:{t:[p.f],k:'hi'}});c._open();return}
+      if(!c)return;if(p.k==='bye'){c._close();delete me.conns[p.f];return}if(p.k==='d')c._data(p.d)});
+    ch.on('presence',{event:'leave'},m=>{((m&&m.leftPresences)||[]).forEach(x=>{const c=x&&me.conns[x.cid];if(c){c._close();delete me.conns[x.cid]}})});
+    let done=false;ch.subscribe(st=>{if(me.dead||done)return;if(st==='SUBSCRIBED'){done=true;setTimeout(async()=>{if(me.dead)return;const mine=me.pkey;const others=Object.keys(ch.presenceState()||{}).filter(k=>k.startsWith('host:')&&k!==mine);if(others.length)return me._emit('error',{type:'unavailable-id'});try{await ch.track({role:'host'})}catch(e){}me._emit('open',id)},900)}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){done=true;me._emit('error',{type:'network'})}})}
+  else setTimeout(()=>{if(!me.dead)me._emit('open',me.id)},0)}
+RTPeer.prototype.on=function(e,f){(this.h[e]=this.h[e]||[]).push(f);return this};
+RTPeer.prototype._emit=function(e,a){(this.h[e]||[]).forEach(f=>{try{f(a)}catch(x){console.error(x)}})};
+// 房主同一刻发给多人的同一份消息，合并成一条转发（省额度）
+RTPeer.prototype._out=function(cid,d){const me=this;const g=me.q.find(x=>x.d===d);if(g)g.t.push(cid);else me.q.push({d,t:[cid]});if(!me.qT)me.qT=setTimeout(()=>{me.qT=0;const q=me.q;me.q=[];q.forEach(x=>{try{me.ch.send({type:'broadcast',event:'h',payload:{t:x.t,k:'d',d:x.d}})}catch(e){}})},0)};
+RTPeer.prototype.connect=function(hid){const me=this;const ch=AUTH.sb.channel('ov:'+hid,{config:{broadcast:{self:false},presence:{key:'c:'+me.id}}});me.chs.push(ch);const c=new RTConn(ch,me.id,'c',me);
+  const forMe=p=>p&&Array.isArray(p.t)&&p.t.indexOf(me.id)>=0;
+  ch.on('broadcast',{event:'h'},m=>{const p=m&&m.payload;if(me.dead||!forMe(p))return;if(p.k==='hi')c._open();else if(p.k==='d')c._data(p.d);else if(p.k==='bye')c._close()});
+  ch.on('presence',{event:'leave'},m=>{if(((m&&m.leftPresences)||[]).some(x=>x&&x.role==='host'))c._close()});
+  let done=false;ch.subscribe(async st=>{if(me.dead||done)return;if(st==='SUBSCRIBED'){done=true;try{await ch.track({role:'c',cid:me.id})}catch(e){}let n=0;
+      const ping=()=>{if(c.open||c.closed||me.dead)return;const host=Object.keys(ch.presenceState()||{}).some(k=>k.startsWith('host:'));
+        if(!host&&n>=4)return me._emit('error',{type:'peer-unavailable'});if(host)ch.send({type:'broadcast',event:'c',payload:{f:me.id,k:'hi'}});if(++n>=16)return me._emit('error',{type:'network'});setTimeout(ping,700)};setTimeout(ping,400)}
+    else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){done=true;me._emit('error',{type:'network'})}});
+  return c};
+RTPeer.prototype.destroy=function(){if(this.dead)return;this.dead=true;Object.values(this.conns).forEach(c=>c.close());this.chs.forEach(ch=>{try{AUTH.sb.removeChannel(ch)}catch(e){}})};
+const USE_RT=()=>!!(AUTH.on&&AUTH.sb&&!qs.get('peerhost'));
+function mkPeer(id,o){return USE_RT()?new RTPeer(id):new Peer(id,o)}
+const netReady=()=>USE_RT()||!!window.Peer;
+const NETERR=t=>t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'?'连不上联机服务器，请检查网络后再试':'联机出错：'+t;
 const myName=()=>{const v=(($('#pn')||{}).value||'').trim().slice(0,10);if(v)try{localStorage.setItem('ov_name',v)}catch(e){}return v};
 function newCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('')}
-function hostRoom(nm0,code0){if(authNoOnline())return;if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
-  NET.code=code0||newCode();const peer=NET.peer=new Peer('ourvoice-'+NET.code.toLowerCase(),peerOpts());
+function hostRoom(nm0,code0){if(authNoOnline())return;if(!netReady())return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
+  NET.code=code0||newCode();const peer=NET.peer=mkPeer('ourvoice-'+NET.code.toLowerCase(),peerOpts());
   peer.on('open',()=>{NET.mode='host';NET.seat=0;NET.lobby=[{name:nm,on:true}];render()});
-  peer.on('error',e=>{if(e.type==='unavailable-id'&&!code0){peer.destroy();hostRoom(nm0)}else toast('联机出错：'+e.type)});
+  peer.on('error',e=>{if(e.type==='unavailable-id'&&!code0){peer.destroy();hostRoom(nm0)}else toast(NETERR(e.type))});
   peer.on('connection',c=>{c.on('data',d=>{d=SAFE(d);REPLY=c;try{onHostData(c,d)}finally{REPLY=null}});c.on('close',()=>{if(c.seat!=null&&NET.lobby[c.seat]&&NET.conns.indexOf(c)>=0){NET.lobby[c.seat].on=false;NET.conns=NET.conns.filter(x=>x!==c);toast(NET.lobby[c.seat].name+' 断线了');broadcastLobby();render()}})})}
 function onHostData(c,d){
   if(d.t==='join'){const nm=String(d.name||'').slice(0,10)||'玩家';let seat=NET.lobby.findIndex(p=>p.name===nm);
@@ -1755,11 +1791,12 @@ function onHostData(c,d){
     c.send({t:'welcome',seat});broadcastLobby();if(S)c.send({t:'state',S:JSON.parse(JSON.stringify(S))});render();
     return}
   if(d.t==='intent'&&c.seat!=null)doIntent(c.seat,d.i)}
-function joinRoom(code,nm0,tries){if(authNoOnline())return;if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
-  NET.code=code.toUpperCase();const peer=NET.peer=new Peer(undefined,peerOpts());
+function joinRoom(code,nm0,tries){if(authNoOnline())return;if(!netReady())return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
+  if(tries==null){try{NET.peer&&NET.peer.destroy()}catch(e){}toast('正在连接房间 '+code.toUpperCase()+' …')}
+  NET.code=code.toUpperCase();const peer=NET.peer=mkPeer(undefined,peerOpts());
   peer.on('open',()=>{const c=peer.connect('ourvoice-'+NET.code.toLowerCase(),{reliable:true,serialization:'json'});NET.host=c;
     c.on('open',()=>c.send({t:'join',name:nm}));c.on('data',d=>onClientData(SAFE(d)));c.on('close',()=>{if(NET.mode==='client'){toast('和房主断线了。重新加入同一个房间、用同一个名字就能回来');NET.mode='local';render()}})});
-  peer.on('error',e=>{if(e.type==='peer-unavailable'&&tries>0){try{peer.destroy()}catch(_){}setTimeout(()=>joinRoom(code,nm0,tries-1),900);return}toast(e.type==='peer-unavailable'?'找不到这个房间，检查房间码':'联机出错：'+e.type)})}
+  peer.on('error',e=>{if(e.type==='peer-unavailable'&&tries>0){try{peer.destroy()}catch(_){}setTimeout(()=>joinRoom(code,nm0,tries-1),900);return}toast(e.type==='peer-unavailable'?'找不到这个房间，检查房间码':NETERR(e.type))})}
 function onClientData(d){
   if(d.t==='welcome'){NET.mode='client';NET.seat=d.seat;render()}
   else if(d.t==='lobby'){NET.lobby=d.lobby;SET.mode=d.mode;if(!S)render()}
@@ -1787,9 +1824,9 @@ function onlinePanel(){
 const CLS={role:null,code:'',peer:null,conns:[],students:[],tables:[],phase:'lobby',paused:false,big:false,size:4,conn:null,name:'',status:'',expect:0,tid:-1,tcode:'',mode:'base'};
 const esc=t=>String(t).replace(/[<>"&']/g,'');
 function clsSend(c,m){try{c&&c.open&&c.send(m)}catch(e){}}
-function teachOpen(){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');CLS.code=newCode();const peer=CLS.peer=new Peer('ourvoice-cls-'+CLS.code.toLowerCase(),peerOpts());
+function teachOpen(){if(!netReady())return toast('联机组件没有载入，请检查网络后重新打开页面');CLS.code=newCode();const peer=CLS.peer=mkPeer('ourvoice-cls-'+CLS.code.toLowerCase(),peerOpts());
   peer.on('open',()=>{CLS.role='teacher';CLS.phase='lobby';CLS.mode=SET.mode;sfx('card');render()});
-  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();teachOpen()}else toast('联机出错：'+e.type)});
+  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();teachOpen()}else toast(NETERR(e.type))});
   peer.on('connection',c=>{c.on('data',d=>onTeachData(c,SAFE(d)));c.on('close',()=>{const st=CLS.students.find(x=>x.conn===c);if(st){st.on=false;const T=st.tid!=null&&CLS.tables[st.tid];if(T&&T.S)withTable(T,()=>{});render()}})})}
 let TBL=null;
 function tblConns(T){return T.names.map(n=>{const st=CLS.students.find(x=>x.name===n);return st&&st.on?st.conn:null})}
@@ -1817,11 +1854,11 @@ function clsAssign(){const on=CLS.students.filter(x=>x.on);if(on.length<2)return
 function clsHosts(m){CLS.tables.forEach(T=>{const st=CLS.students.find(x=>x.name===T.names[0]);if(st)clsSend(st.conn,m)})}
 function clsPause(){CLS.paused=!CLS.paused;CLS.tables.forEach(T=>T.S&&withTable(T,()=>{S.paused=CLS.paused}));sfx(CLS.paused?'stamp':'sel');render()}
 function clsEnd(){CLS.tables.forEach(T=>T.S&&withTable(T,()=>{if(S.phase!=='end'&&S.phase!=='reveal'){S.paused=false;S.ov=null;endGame(1);if(S.mode==='scen')S.phase='reveal'}}));CLS.paused=false;sfx('win');setTimeout(()=>{CLS.phase='disc';render()},1200);render()}
-function studentJoin(){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=myName();if(!nm)return toast('先写你的名字');const code=((($('#cc')||{}).value)||'').trim().toUpperCase();if(code.length<4)return toast('输入老师给的 4 位教室码');
-  CLS.name=nm;CLS.code=code;const peer=CLS.peer=new Peer(undefined,peerOpts());
+function studentJoin(){if(!netReady())return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=myName();if(!nm)return toast('先写你的名字');const code=((($('#cc')||{}).value)||'').trim().toUpperCase();if(code.length<4)return toast('输入老师给的 4 位教室码');
+  CLS.name=nm;CLS.code=code;const peer=CLS.peer=mkPeer(undefined,peerOpts());
   peer.on('open',()=>{const c=peer.connect('ourvoice-cls-'+code.toLowerCase(),{reliable:true,serialization:'json'});CLS.conn=c;
     c.on('open',()=>c.send({t:'cjoin',name:nm}));c.on('data',d=>onStudentData(SAFE(d)));c.on('close',()=>{if(CLS.role==='student'){toast('和老师断线了');}})});
-  peer.on('error',e=>toast(e.type==='peer-unavailable'?'找不到这个教室，检查教室码':'联机出错：'+e.type))}
+  peer.on('error',e=>toast(e.type==='peer-unavailable'?'找不到这个教室，检查教室码':NETERR(e.type)))}
 function onStudentData(d){
   if(d.t==='cwelcome'){CLS.role='student';CLS.status=CLS.status||'wait';render()}
   else if(d.t==='cfull'){toast(d.why)}
