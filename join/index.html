@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>心声 Our Voice · 试玩招募</title>
+<meta name="description" content="一款用小动物和森林讲公共生活的像素桌游。第一批试玩玩家招募中，免费报名。">
+<meta property="og:title" content="心声 Our Voice · 试玩招募">
+<meta property="og:description" content="抢地盘、发起政策对决、一起扛过公共大事。第一批试玩玩家招募中。">
+<meta property="og:image" content="https://our-voice-five.vercel.app/join/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0914">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:Brush;src:url(brush.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Quest;src:url(quest.woff2) format('woff2');font-display:swap}
+:root{--ink:#0c0914;--cream:#f3e3bf;--gold:#f2c14e;--gold2:#c9a86a;--wood:#5a3a22;--wood2:#8a5a34;--parch:#f6ead0;--brown:#3b2414}
+*{box-sizing:border-box}
+html{background:var(--ink);color:var(--cream);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;line-height:1.7}
+img{display:block;max-width:100%}
+.px{image-rendering:pixelated}
+a{color:var(--gold)}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.brush{font-family:Brush,serif;font-weight:400}
+.quest{font-family:Quest,serif}
+.rule{display:flex;align-items:center;justify-content:center;gap:10px}
+.rule i{width:64px;height:2px;background:var(--gold2)}
+.rule b{width:9px;height:9px;border:2px solid var(--gold2);transform:rotate(45deg)}
+/* 首屏 */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.hero:before{content:"";position:absolute;inset:0 0 auto;height:55%;background:linear-gradient(rgba(8,8,18,.85),rgba(8,8,18,.5) 55%,rgba(8,8,18,0));z-index:1}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(rgba(10,8,16,0),rgba(10,8,16,.8) 35%,rgba(10,8,16,.97) 70%);z-index:1}
+.top,.bottom{position:relative;z-index:2;text-align:center}
+.top{padding-top:max(28px,env(safe-area-inset-top))}
+.pill{display:inline-block;font-size:14px;letter-spacing:4px;color:#e6cfa0;border:1px solid rgba(201,168,106,.8);padding:4px 14px;border-radius:999px;background:rgba(12,9,20,.45)}
+h1{margin:6px 0 0;font-size:clamp(110px,34vw,170px);line-height:.95;letter-spacing:8px;color:var(--cream);text-shadow:0 6px 0 #2a1a10,0 0 40px rgba(255,190,110,.3)}
+.ov{font-size:clamp(30px,9vw,44px);letter-spacing:10px;text-shadow:0 3px 0 #2a1a10}
+.tag{font-size:24px;letter-spacing:6px;color:#e6cfa0;text-shadow:0 2px 0 #000}
+.bottom{padding:0 20px max(28px,env(safe-area-inset-bottom))}
+.lead{margin:0 auto 14px;max-width:440px;font-size:17px;color:#fff3dc;text-shadow:0 2px 0 #000}
+.cta{display:inline-block;text-decoration:none;background:var(--gold);color:var(--brown);font-family:Brush,serif;font-size:32px;line-height:1;padding:12px 38px 14px;border-radius:6px;box-shadow:0 0 0 3px #2a1a10,inset 0 -5px 0 #c9961d;transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(1px);box-shadow:0 0 0 3px #2a1a10,inset 0 -2px 0 #c9961d}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.note{display:block;margin-top:10px;font-size:13px;color:#e6cfa0;letter-spacing:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+.chips span{background:rgba(12,9,20,.6);box-shadow:inset 0 0 0 1px rgba(201,168,106,.7);font-size:14px;padding:4px 12px;border-radius:999px}
+/* 内容区 */
+section{padding:56px 0 8px}
+h2{margin:0 0 6px;text-align:center;font-size:44px;letter-spacing:6px;color:var(--cream);text-shadow:0 3px 0 #2a1a10}
+.en{display:block;text-align:center;font-size:18px;letter-spacing:6px;color:var(--gold2);margin-bottom:20px}
+.frame{background:var(--wood);padding:6px;border-radius:4px;box-shadow:0 0 0 3px #2a1a10,0 10px 30px rgba(0,0,0,.5)}
+.frame>*{border-radius:2px}
+video{display:block;width:100%;height:auto;background:#000}
+.cards{display:grid;gap:14px}
+.card{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;background:var(--parch);color:var(--brown);padding:14px 16px;border-radius:4px;box-shadow:0 0 0 3px var(--wood2),0 0 0 6px #2a1a10}
+.card img{width:64px;height:64px}
+.card h3{margin:0;font-family:Brush,serif;font-weight:400;font-size:28px;line-height:1.1}
+.card p{margin:2px 0 0;font-size:15px;color:#5a3a22;line-height:1.55}
+.clans{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.clan{text-align:center;background:rgba(243,227,191,.06);box-shadow:inset 0 0 0 1px rgba(201,168,106,.45);border-radius:6px;padding:14px 8px}
+.clan img{width:96px;height:96px;margin:0 auto}
+.clan b{display:block;font-family:Brush,serif;font-weight:400;font-size:26px;color:var(--cream)}
+.clan span{font-size:14px;color:#e6cfa0}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 60px;background:rgba(12,9,20,.6);box-shadow:inset 0 0 0 1px rgba(201,168,106,.45);border-radius:6px;font-size:16px}
+.steps li:before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:grid;place-items:center;background:var(--gold);color:var(--brown);font-weight:700;border-radius:4px;box-shadow:0 0 0 2px #2a1a10}
+.privacy{font-size:13px;color:#cdb98f;line-height:1.7;background:rgba(243,227,191,.05);border-radius:6px;padding:14px 16px;box-shadow:inset 0 0 0 1px rgba(201,168,106,.25)}
+.final{text-align:center;padding:56px 0 40px}
+footer{text-align:center;font-size:12px;color:#8f7d5c;padding:0 20px 40px}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}}
+picture{display:contents}
+@media (min-aspect-ratio:1/1){.hero img{object-position:50% 100%}.hero:before{height:78%;background:linear-gradient(rgba(8,8,18,.9),rgba(8,8,18,.72) 60%,rgba(8,8,18,0))}}
+.hero{justify-content:flex-start}.bottom{margin-top:auto}
+</style>
+</head>
+<body>
+<header class="hero">
+  <picture><source media="(min-aspect-ratio: 1/1)" srcset="cover-h.jpg"><img src="cover.jpg" alt="四只森林小动物围着篝火的游戏封面插画" width="1080" height="1620" fetchpriority="high"></picture>
+  <div class="top">
+    <span class="pill">第一批试玩玩家招募中</span>
+    <div class="rule" style="margin-top:12px" aria-hidden="true"><i></i><b></b><i></i></div>
+    <h1 class="brush">心声</h1>
+    <div class="ov quest">OUR VOICE</div>
+    <div class="rule" style="margin-top:4px" aria-hidden="true"><i style="width:100px"></i><b></b><i style="width:100px"></i></div>
+    <div class="tag brush">· 一片森林 · 四种心声 ·</div>
+  </div>
+  <div class="bottom">
+    <p class="lead">用小动物讲「公共生活」的像素桌游<br>抢地盘 · 政策对决 · 一起扛过公共大事<br>你的一票，会改变整片森林。</p>
+    <div class="chips"><span>⚔ 政策对决</span><span>十分钟一局</span><span>手机就能玩</span></div>
+    <a class="cta" href="https://forms.gle/61KCLv1nYji8MGSU8" target="_blank" rel="noopener noreferrer">报名试玩 →</a>
+    <span class="note">免费 · 约 3 分钟填写 · 名额有限</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="t-trailer">
+    <h2 id="t-trailer" class="brush">宣传片</h2><span class="en quest">THE TRAILER</span>
+    <div class="frame"><video src="trailer.mp4" poster="poster.jpg" controls muted playsinline preload="metadata" width="720" height="1280" aria-label="《心声》宣传片"></video></div>
+  </section>
+
+  <section aria-labelledby="t-what">
+    <h2 id="t-what" class="brush">怎么玩</h2><span class="en quest">HOW IT PLAYS</span>
+    <div class="cards">
+      <div class="card"><img class="px" src="i-flag.png" alt="" width="64" height="64"><div><h3>派居民，抢地盘</h3><p>每一季派居民去学校、市场、议事厅……地点有限，你抢了，别人就没了。</p></div></div>
+      <div class="card"><img class="px" src="i-book.png" alt="" width="64" height="64"><div><h3>提出政策，对决</h3><p>想改变森林的规则？提出政策，所有人都得选边站，掷骰子一决胜负。</p></div></div>
+      <div class="card"><img class="px" src="i-storm.png" alt="" width="64" height="64"><div><h3>公共大事，一起扛</h3><p>暴风雨、修木桥、森林夜校……突如其来的大事，会打乱每个人的计划。</p></div></div>
+      <div class="card"><img class="px" src="i-class.png" alt="" width="64" height="64"><div><h3>老师带全班玩</h3><p>教室模式：一个班分好几桌同时开局，老师投影看全场。</p></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-clans">
+    <h2 id="t-clans" class="brush">四个族群</h2><span class="en quest">FOUR CLANS · FOUR WAYS TO WIN</span>
+    <div class="clans">
+      <div class="clan"><img class="px" src="owl.png" alt="猫头鹰" width="96" height="96"><b>猫头鹰</b><span>开读书会，越开越多分</span></div>
+      <div class="clan"><img class="px" src="squirrel.png" alt="松鼠" width="96" height="96"><b>松鼠</b><span>盖摊位，立刻得分</span></div>
+      <div class="clan"><img class="px" src="badger.png" alt="獾" width="96" height="96"><b>獾</b><span>许下承诺，做到就加分</span></div>
+      <div class="clan"><img class="px" src="turtle.png" alt="乌龟" width="96" height="96"><b>乌龟</b><span>哪里都能去，帮人拿分</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-how">
+    <h2 id="t-how" class="brush">试玩怎么参加</h2><span class="en quest">HOW TO JOIN</span>
+    <ol class="steps">
+      <li>填写报名表（约 3 分钟）</li>
+      <li>我们用 Email 寄试玩邀请给你</li>
+      <li>用你报名的 Google 账号登录，开玩！</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="t-privacy">
+    <h2 id="t-privacy" class="brush" style="font-size:32px">你的资料</h2>
+    <p class="privacy">报名表放在 Google 表单上，这个网页本身不收集、不储存任何资料。我们只收集安排试玩需要的资料（称呼、年龄段、Email、登录用的 Google 账号、方便的时间），不会出售或转交第三方，试玩结束后删除。未满 18 岁需要家长或监护人同意。</p>
+  </section>
+
+  <div class="final">
+    <a class="cta" href="https://forms.gle/61KCLv1nYji8MGSU8" target="_blank" rel="noopener noreferrer">报名试玩 →</a>
+    <span class="note">名额有限，先报先排</span>
+  </div>
+</main>
+<footer>© 心声 Our Voice · 字体：Ma Shan Zheng、Mystery Quest（SIL OFL 1.1）</footer>
+</body>
+</html>
