@@ -1742,7 +1742,7 @@ function peerOpts(){const o={config:{iceServers:[{urls:'stun:stun.l.google.com:1
   if(qs.get('peerhost')&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))Object.assign(o,{host:qs.get('peerhost'),port:+(qs.get('peerport')||9000),path:qs.get('peerpath')||'/myapp',secure:false});return o}
 const myName=()=>{const v=(($('#pn')||{}).value||'').trim().slice(0,10);if(v)try{localStorage.setItem('ov_name',v)}catch(e){}return v};
 function newCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('')}
-function hostRoom(nm0,code0){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
+function hostRoom(nm0,code0){if(authNoOnline())return;if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
   NET.code=code0||newCode();const peer=NET.peer=new Peer('ourvoice-'+NET.code.toLowerCase(),peerOpts());
   peer.on('open',()=>{NET.mode='host';NET.seat=0;NET.lobby=[{name:nm,on:true}];render()});
   peer.on('error',e=>{if(e.type==='unavailable-id'&&!code0){peer.destroy();hostRoom(nm0)}else toast('联机出错：'+e.type)});
@@ -1755,7 +1755,7 @@ function onHostData(c,d){
     c.send({t:'welcome',seat});broadcastLobby();if(S)c.send({t:'state',S:JSON.parse(JSON.stringify(S))});render();
     return}
   if(d.t==='intent'&&c.seat!=null)doIntent(c.seat,d.i)}
-function joinRoom(code,nm0,tries){if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
+function joinRoom(code,nm0,tries){if(authNoOnline())return;if(!window.Peer)return toast('联机组件没有载入，请检查网络后重新打开页面');const nm=nm0||myName();if(!nm)return toast('先写一个名字');
   NET.code=code.toUpperCase();const peer=NET.peer=new Peer(undefined,peerOpts());
   peer.on('open',()=>{const c=peer.connect('ourvoice-'+NET.code.toLowerCase(),{reliable:true,serialization:'json'});NET.host=c;
     c.on('open',()=>c.send({t:'join',name:nm}));c.on('data',d=>onClientData(SAFE(d)));c.on('close',()=>{if(NET.mode==='client'){toast('和房主断线了。重新加入同一个房间、用同一个名字就能回来');NET.mode='local';render()}})});
@@ -2371,7 +2371,7 @@ function bldInfo(id){
 try{UIST.pmini=!!localStorage.getItem('ov_pmini');SET.len=localStorage.getItem('ov_len')||'mid'}catch(e){}
 let SCREEN='',LASTOV='',CUR=null;
 function curtain(on){if(reduce)return;if(!CUR){CUR=document.createElement('div');CUR.className='curtain';document.body.append(CUR)}CUR.getBoundingClientRect();CUR.classList.toggle('on',on)}
-function toGame(f){const go=()=>{if(SET.mode==='scen'&&!ONLINE())return playStory(()=>{f();curtain(false)});f()};if(reduce||!$('.tscr2'))return go();curtain(true);sfx('swish');setTimeout(go,560)}
+function toGame(f){if(authBlocked()||(AUTH.on&&AUTH.guest&&CLS.role!=='student'))return render();const go=()=>{if(SET.mode==='scen'&&!ONLINE())return playStory(()=>{f();curtain(false)});f()};if(reduce||!$('.tscr2'))return go();curtain(true);sfx('swish');setTimeout(go,560)}
 function screenHtml(night){if(!S){if(!SCENE_T.vine)SCENE_T.vine=makeVine();return renderSetup()}if(night)return renderReveal();if(S.phase==='play'||S.phase==='council')return renderGame();return renderEnd()}
 const NUMQ=[];
 function morphOpts(){return{getNodeKey:n=>n.id||null,
@@ -2410,6 +2410,8 @@ const UIST={set:false,tab:null,side:null,zoom:false,howto:false};
    副本权限由后台决定：前端锁住选不到，开局时后台也会再检查一次并记录。 */
 const AUTHCFG=/*AUTHCFG*/null;
 const AUTH={on:!!(AUTHCFG&&window.supabase&&AUTHCFG.url&&AUTHCFG.key),ready:false,user:null,acc:null,err:'',guest:false,sb:null,hb:0,game:false};
+function authBlocked(){return !!(AUTH.on&&!AUTH.guest&&(!AUTH.ready||AUTH.err||!AUTH.user||!(AUTH.acc&&AUTH.acc.ok)))}
+function authNoOnline(){if(AUTH.on&&AUTH.guest){toast('学生请用老师给的教室码加入');return true}if(authBlocked()){render();return true}return false}
 function authCan(m){if(!AUTH.on||AUTH.guest)return true;return !!(AUTH.acc&&AUTH.acc.ok&&AUTH.acc.scenarios&&AUTH.acc.scenarios[m])}
 async function authInit(){if(!AUTH.on){AUTH.ready=true;return}
   try{AUTH.sb=window.supabase.createClient(AUTHCFG.url,AUTHCFG.key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -2519,6 +2521,8 @@ const ACT={
   again:()=>{U.cerSeen=false;U.cerDone=false;if(ONLINE())leaveRoom();S=null;U.rv=0;FX.mode='fly';document.documentElement.style.removeProperty('--sky');render()}
 };
 function auWake(){auInit();if(AU.ctx&&AU.ctx.state!=='running')AU.ctx.resume().then(()=>{document.documentElement.classList.add('sndon')}).catch(()=>{});else document.documentElement.classList.add('sndon')}
+document.addEventListener('focusin',e=>{const g=$('#ov-auth');if(g&&authBlocked()&&!g.contains(e.target)){const f=g.querySelector('button');if(f)f.focus()}},true);
+document.addEventListener('keydown',e=>{if(authBlocked()&&$('#ov-auth')&&!e.target.closest('#ov-auth')){e.preventDefault();e.stopImmediatePropagation()}},true);
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,auWake,{capture:true,passive:true}));
 let T0=performance.now(),INKED=0;const ink=()=>{if(INKED||S)return;INKED=1;document.documentElement.dataset.ink=1;sfx('ink')};
 const BOOTING=()=>document.documentElement.classList.contains('booting');
@@ -2543,7 +2547,7 @@ document.addEventListener('mouseover',e=>{if(!HOVER()||!S)return;const t=e.targe
   const r=t.getBoundingClientRect(),w=BTIP.offsetWidth||260,h=BTIP.offsetHeight||120;
   let x=r.left+r.width/2-w/2,y=r.top-h-10;if(y<8)y=r.bottom+10;x=Math.max(8,Math.min(innerWidth-w-8,x));
   BTIP.style.left=x+'px';BTIP.style.top=y+'px';BTIP.classList.add('on')});
-document.addEventListener('click',e=>{auWake();const t=e.target.closest('[data-a]');if(!t||t.disabled)return;sfx('tick');const f=ACT[t.dataset.a];if(f)f(t.dataset.v)});
+document.addEventListener('click',e=>{auWake();const t=e.target.closest('[data-a]');if(!t||t.disabled)return;if(authBlocked()&&!t.closest('#ov-auth')){e.preventDefault();return}sfx('tick');const f=ACT[t.dataset.a];if(f)f(t.dataset.v)});
 
 /* ---------- 季节粒子 ---------- */
 const FX={mode:'fly'};
