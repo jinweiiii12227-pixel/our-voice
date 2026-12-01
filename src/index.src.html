@@ -1737,6 +1737,7 @@ function broadcastLobby(){sendAll({t:'lobby',lobby:NET.lobby,mode:SET.mode,code:
 const SAFE=(v,d=0)=>{if(d>14)return null;if(typeof v==='string')return v.replace(/[<>"'`&\\]/g,'').slice(0,400);if(typeof v==='number')return Number.isFinite(v)?v:0;if(typeof v==='boolean'||v===null)return v;
   if(Array.isArray(v))return v.slice(0,500).map(x=>SAFE(x,d+1));if(typeof v==='object'){const o={};for(const k of Object.keys(v).slice(0,300)){if(k==='__proto__'||k==='constructor'||k==='prototype')continue;o[k.replace(/[<>"'`&\\]/g,'').slice(0,60)]=SAFE(v[k],d+1)}return o}return null};
 const qs=new URLSearchParams(location.search);
+(()=>{try{const k='ov_after',v=sessionStorage.getItem(k);if(!v)return;sessionStorage.removeItem(k);if(qs.get('room')||qs.get('class'))return;const o=JSON.parse(v);if(o&&typeof o.room==='string'&&/^[A-Za-z0-9]{4}$/.test(o.room))qs.set('room',o.room)}catch(e){}})();
 function peerOpts(){const o={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'}]}};
   if(qs.get('peerhost')&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))Object.assign(o,{host:qs.get('peerhost'),port:+(qs.get('peerport')||9000),path:qs.get('peerpath')||'/myapp',secure:false});return o}
 const myName=()=>{const v=(($('#pn')||{}).value||'').trim().slice(0,10);if(v)try{localStorage.setItem('ov_name',v)}catch(e){}return v};
@@ -2422,7 +2423,7 @@ async function authLoad(ss){const u=ss?ss.user:null;if(AUTH.user&&u&&AUTH.user.i
   AUTH.user=u;AUTH.acc=null;AUTH.err='';
   if(u){try{const {data,error}=await AUTH.sb.rpc('my_access');if(error)throw error;AUTH.acc=SAFE(data);if(AUTH.acc.ok)authLog('login')}catch(e){AUTH.err='连不上后台，请稍后再试'}}
   AUTH.ready=true;authBeat();render()}
-function authLogin(){if(!AUTH.sb)return;sfx('swish');AUTH.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}})}
+function authLogin(){if(!AUTH.sb)return;sfx('swish');try{const r=(qs.get('room')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,4);if(r.length===4)sessionStorage.setItem('ov_after',JSON.stringify({room:r}))}catch(e){}AUTH.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}})}
 async function authOut(){if(!AUTH.sb)return;try{await AUTH.sb.auth.signOut()}catch(e){}AUTH.user=null;AUTH.acc=null;clearInterval(AUTH.hb);UIST.set=false;render()}
 function authLog(kind,scen,mode,detail){if(!AUTH.on||!AUTH.user||AUTH.guest||!AUTH.sb)return;AUTH.sb.rpc('log_event',{p_kind:kind,p_scenario:scen||null,p_mode:mode||null,p_detail:detail||{}}).then(()=>{},()=>{})}
 function authActivity(){const m=x=>x==='scen'?'副本 01':'普通';
@@ -2486,7 +2487,7 @@ const ACT={
   start:()=>{if(NET.mode==='client')return toast('等房主开始');if(AUTH.on&&AUTH.guest)return toast('学生请用老师给的教室码加入');if(!authCan(SET.mode))return toast('这个玩法还没对你开放');authStart(NET.mode==='host'?'online':'solo');if(NET.mode==='host'){if(NET.lobby.length<2)return toast('至少要 2 个人');SET.n=NET.lobby.length}toGame(newGame)},
   tab:v=>{if(AUTH.on&&AUTH.guest&&v!=='class')return toast('学生只能用教室码加入');UIST.tab=v;render()},host:()=>hostRoom(),join:()=>{const c=($('#rc')||{}).value||'';if(c.trim().length<4)return toast('输入 4 位房间码');joinRoom(c.trim())},
   copy:()=>{const u=location.origin+location.pathname+'?room='+NET.code;try{navigator.clipboard.writeText(u);toast('邀请链接已复制')}catch(e){toast(u)}},
-  leave:()=>leaveRoom(),
+  leave:()=>{const was=NET.mode;if(was==='host')NET.conns.forEach(c=>{try{c.send({t:'full',why:'房主关闭了房间'})}catch(e){}});leaveRoom();sfx('swish');toast(was==='host'?'房间已关闭':'已离开房间');render()},
   go:()=>{U.seen=S.season;if(NET.mode!=='client')doIntent(NET.seat,{a:'go'});else if(CLS.role==='student')dispatch({a:'go'});else render()},
   close:()=>{U.home=false;render()},
   sel:v=>{if(!myTurn())return;U.sel=U.sel===+v?null:+v;sfx('sel');render()},
