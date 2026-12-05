@@ -275,6 +275,7 @@ body{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-selec
 .scr-title .tscr{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 12px;max-width:760px;margin:0 auto}
 .scr-title .sub{margin:6px 0 64px}.scr-title .tcard{width:100%;animation:popIn .6s var(--spring) .1s both}.scr-title .logo{animation:fadeIn .8s var(--out) both}
 .scr-title .start{margin:20px auto 8px}
+.newmode{display:block;margin-top:6px;color:#f7c948!important;text-decoration:none}
 .linkb{border:0;background:none;color:#efe2c2;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:40px}
 .title2{font-size:var(--fsl);margin-bottom:6px}.howp{text-align:left}
 /* 结算画面 */
@@ -1920,6 +1921,7 @@ function renderSetup(){if(UPD&&!$('#fix'))setTimeout(playFix,300);
     <div class="tmenu">
       <button class="start" data-a="setup"><span>开始游戏</span></button>
       <button class="linkb" data-a="howto">怎么玩（30 秒）</button>
+      <a class="linkb newmode" href="/council/">✨ 新玩法：森林议会（测试版）</a>
     </div>
     ${UIST.setup==='mode'?modeCarousel():''}
     ${UIST.setup==='cfg'?`<div class="ov setupov" id="ov-setup"><div class="ovc setupc">
