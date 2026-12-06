@@ -58,22 +58,24 @@ function render(){const V=S.V;if(!V)return;
   const app=$('#app');app.hidden=false;
   patch(app,hud(V)+stage(V)+side(V));
   patch($('#ov'),overlay(V));
+  try{feel(V)}catch(e){console.error(e)}
 }
 function patch(el,html){if(el._h===html)return;el._h=html;if(window.morphdom){const n=el.cloneNode(false);n.innerHTML=html;morphdom(el,n,{childrenOnly:true,onBeforeElUpdated:(a,b)=>!a.isEqualNode(b)})}else el.innerHTML=html}
 function hud(V){const r=V.res;const sup=Math.round(D.GROUPS.reduce((a,g)=>a+V.grp[g.id].sat,0)/6);
   const me=V.P[V.me];
   return `<header class="hud wood"><span class="logo">心声</span><span class="rd">第<b>${V.round||0}</b>/ ${V.K.maxR} 回合</span>
-  <span class="meter"><span class="lb">资金</span>${cells(r.m,12,'gold')}<span class="n">${r.m}</span></span>
-  <span class="meter"><span class="lb">科技</span>${cells(r.t,10)}<span class="n">${r.t}</span></span>
-  <span class="meter"><span class="lb">粮食</span>${cells(r.f,12)}<span class="n">${r.f}</span></span>
-  <span class="meter"><span class="lb">危机</span>${cells(r.c,10,'bad')}<span class="n">${r.c}</span></span>
-  <span class="meter"><span class="lb">稳定</span>${cells(r.s,10)}<span class="n">${r.s}</span></span>
+  <span class="meter" data-k="m"><span class="lb">资金</span>${cells(r.m,12,'gold')}<span class="n">${r.m}</span></span>
+  <span class="meter" data-k="t"><span class="lb">科技</span>${cells(r.t,10)}<span class="n">${r.t}</span></span>
+  <span class="meter" data-k="f"><span class="lb">粮食</span>${cells(r.f,12)}<span class="n">${r.f}</span></span>
+  <span class="meter" data-k="c"><span class="lb">危机</span>${cells(r.c,10,'bad')}<span class="n">${r.c}</span></span>
+  <span class="meter" data-k="s"><span class="lb">稳定</span>${cells(r.s,10)}<span class="n">${r.s}</span></span>
   <span class="sp"><span class="meter"><span class="lb">支持率</span><span class="n" style="min-width:40px">${sup}%</span></span>
-  <span class="tag" style="background:${me.fac==='borer'?'var(--purple)':'var(--good)'}">${RO[me.role].n} · ${me.fac?D.FACTION[me.fac].n:'未抽阵营'}</span></span></header>`}
+  <span class="tag" style="background:${me.fac==='borer'?'var(--purple)':'var(--good)'}">${RO[me.role].n} · ${me.fac?D.FACTION[me.fac].n:'未抽阵营'}</span>${sndBtns()}</span></header>`}
+function sndBtns(){const P=window.CAUDIO?CAUDIO.PREF:{music:1,sfx:1};return `<button class="snd ${P.music>0?'':'off'}" data-a="tmusic" title="背景音乐" aria-label="背景音乐开关">♪</button><button class="snd ${P.sfx>0?'':'off'}" data-a="tsfx" title="音效" aria-label="音效开关">🔊</button>`}
 function stage(V){
   const seats=V.P.map((p,i)=>{const [x,y]=SEATPOS[p.role];const dir=x<50?'se':'sw';const need=V.need&&V.need[i];
     const lv=V.lastVote&&V.lastVote.round===V.round&&['action','project','report','propose'].includes(V.phase)?V.lastVote.votes[i]:undefined;
-    const bub=lv===undefined?'':`<span class="bub ${lv?'yes':'no'}">${lv?'赞成':'反对'}</span>`;
+    const bub=lv===undefined?'':`<span class="bub ${lv?'yes':'no'}" style="animation-delay:${i*.22}s">${lv?'赞成':'反对'}</span>`;
     const facTag=p.fac==='borer'&&(V.exposed||V.end||i===V.me)?'<span class="fac tag" style="background:var(--purple)">蛀木虫</span>':(p.role==='speaker'?'<span class="fac tag" style="background:var(--good)">守林人</span>':'');
     return `<div class="seat ${x<50?'l':'r'} ${i===V.me?'me':''} ${need?'turn':''}" style="left:${x}%;top:${y}%">${bub}${facTag}
       ${need?'<span class="st wait">…</span>':(V.phase!=='end'&&V.round?'<span class="st ok">✓</span>':'')}
@@ -81,7 +83,7 @@ function stage(V){
       <span class="plate"><b>${esc(p.name)}</b><span class="rl">${RO[p.role].n}${p.bot?' · 电脑':''}</span></span></div>`}).join('');
   const act=(V.active||[]).map(a=>{const c=E.CR[a.id];return `<div class="cb ${a.age===0?'new':''}">${ci(c.ty,'xs')}<b>${esc(D.CTY[c.ty])}</b> <span class="cn">${esc(c.n)}</span><span class="cd"> · 难度 ${c.diff}${a.age?` · 拖了 ${a.age} 回合`:''}</span></div>`}).join('');
   const clues=(V.clues||[]).filter(c=>c.r===V.round).slice(-3).map(c=>`<div class="clue">🔍 ${esc(c.t)}</div>`).join('');
-  const crowd=D.GROUPS.map(g=>{const x=V.grp[g.id],m=mood(x.sat);return `<div class="gp ${m}" title="${g.n}：满意度 ${x.sat}"><span class="mood">${MOODE[m]}</span>${gi(g.id,'em')}<span class="nm">${g.n}</span><span class="bar"><i style="width:${x.sat}%"></i></span>${x.tr!=null?`<span class="tr">信任 ${x.tr}</span>`:''}</div>`}).join('');
+  const crowd=D.GROUPS.map(g=>{const x=V.grp[g.id],m=mood(x.sat);return `<div class="gp ${m}" data-g="${g.id}" title="${g.n}：满意度 ${x.sat}"><span class="mood">${MOODE[m]}</span>${gi(g.id,'em')}<span class="nm">${g.n}</span><span class="bar"><i style="width:${x.sat}%"></i></span>${x.tr!=null?`<span class="tr">信任 ${x.tr}</span>`:''}</div>`}).join('');
   return `<main class="stage"><div class="world"><span class="fire"></span>${seats}</div><div class="crisisbar">${act}</div><div class="cluebox">${clues}</div><div class="crowd">${crowd}</div></main>`}
 function side(V){const t=S.U.tab;const me=V.P[V.me];const usable=(V.secUse||[]).some(x=>x.ok);
   const tabs=[['gov','议会'],['grp','群众'],['me','我的'+(usable?' ●':'')],['log','记录']].map(([k,n])=>`<button class="${t===k?'on':''}" data-a="tab" data-v="${k}">${n}</button>`).join('');
@@ -172,17 +174,20 @@ function overlay(V){const need=iNeed(V),me=V.P[V.me],U=S.U;
     if(need==='draw'){const n=V.facLeft;let c='';for(let i=0;i<n;i++)c+=`<div class="fcard" data-a="draw" data-v="${i}"><div class="b"></div><div class="f"></div></div>`;return ov(`<div class="pan"><h2 class="t">抽一张阵营卡</h2><p>卡背朝上，自己点一张。抽到什么只有你知道。</p><div class="cards3">${c}</div></div>`)}
     return ov(facReveal(me)+waitingFor(V))}
   if(V.phase==='reveal')return ov(facReveal(me)+`<div class="pan" style="margin-top:12px"><h3>你的秘密行动卡</h3>${(V.secUse||[]).map(x=>`<div class="sec ${E.SE[x.id].side}"><div><b>${esc(E.SE[x.id].n)}</b><span class="s">${esc(E.SE[x.id].d)}</span></div></div>`).join('')}${me.fac==='borer'?`<p class="s">你还有 ${me.sab} 张「破坏」，可以在共同工程里暗中出。</p>`:''}${need?'<button class="btn big" data-a="ack">开会！</button>':'<p class="s">等其他人……</p>'}</div>`);
-  if(V.phase==='crisis'&&need&&!U.seen['c'+V.round])return ov(crisisCard(V.cr,false,true));
-  if(V.phase==='report'&&need&&!U.seen['r'+V.round])return ov(newspaper(V,true),'wide');
+  const held=U.hold&&Date.now()<U.hold;
+  if(V.phase==='crisis'&&need&&!U.seen['c'+V.round]&&!held)return ov(crisisCard(V.cr,false,true));
+  if(V.phase==='report'&&need&&!U.seen['r'+V.round]&&!held)return ov(newspaper(V,true),'wide');
   return '';
 }
 const ov=(h,cls)=>`<div class="ov"><div class="ovc ${cls||''}">${h}</div></div>`;
 function facReveal(me){const f=me.fac;if(!f)return '';return `<div class="pan"><h2 class="t">你的阵营</h2><div class="cards3"><div class="fcard flip"><div class="b"></div><div class="f face-${f}"><img class="facimg" src="art/fac_${f}.png" alt=""><span class="facname">${D.FACTION[f].n}</span><span class="s">${f==='borer'?'别被发现':'找出蛀木虫'}</span></div></div></div><p>${esc(D.FACTION[f].d)}</p></div>`}
 function crisisCard(id,closeOnly,first){const c=E.CR[id];
-  return `<div class="ccard ${c.swan?(c.good?'good':'swan'):''}"><span class="ty">${ci(c.ty,'sm')}${c.swan?(c.good?'意外的好消息':'黑天鹅'):esc(D.CTY[c.ty])}</span><h2>${esc(c.n)}</h2>
-  <div class="fact">📰 ${esc(c.fact)}</div><div class="forest">🌲 在森林里：${esc(c.forest)}</div>
+  return `<div class="ccard ${c.swan?(c.good?'good':'swan'):''}"><span class="ty">${ci(c.ty,'sm')}${c.swan?(c.good?'意外的好消息':'黑天鹅'):esc(D.CTY[c.ty])}</span>
+  <div class="alarm">${c.good?'好消息':'⚠ 紧急危机'}</div>
+  <h2 class="ctitle">${esc(c.n)}</h2>
+  <p class="forest">${esc(c.forest)}</p>
   <div class="fx"><b>马上发生</b><span>${fxChips(c.imm)||'—'}</span>${c.good?'':`<b>没解决时每回合</b><span>${fxChips(c.per)||'—'}</span><b>解决难度</b><span>${c.diff}（${Object.entries(c.bon).map(([r,v])=>RO[r].n+' +'+v).join('、')||'没有职位加成'}）</span>`}</div>
-  <div class="q">💭 想一想：${esc(c.q)}</div>
+  <div class="ref">📰 真实参考：${esc(c.ref)}。${esc(c.fact)}<br>💭 ${esc(c.q)}</div>
   <div style="text-align:center;margin-top:12px">${first?'<button class="btn big" data-a="seencrisis">召开议会</button>':'<button class="btn" data-a="close">关闭</button>'}</div></div>`}
 function vign(R){const txt=R.sub.join('');if(/抗议|暴动/.test(txt)||R.rows.some(r=>r.mood==='angry'))return 'protest';if((R.proj||[]).some(p=>!p.ok)||R.ev.some(e=>e.k==='famine'||e.k==='debtFail')||R.dSupport<=-5)return 'disaster';if(R.dSupport>=3||(R.proj||[]).some(p=>p.ok))return 'cheer';return 'council'}
 function newspaper(V,first){const R=V.report;if(!R)return '';
@@ -207,9 +212,65 @@ function endView(V){const e=V.end;if(!e)return '';const win=e.win==='keeper';
   ${h.length>1?`<h3>支持率走势</h3><svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${goal}" y2="${goal}" stroke="#5fbf4a" stroke-width="2" stroke-dasharray="6 4"/><polyline fill="none" stroke="#3b2414" stroke-width="3" points="${pts}"/></svg><p class="s">虚线是获胜门槛 ${V.K.win.avg}%</p>`:''}
   <h3>获胜条件</h3><ul class="wl">${winList(V)}</ul>
   <div class="row" style="justify-content:center"><button class="btn big" data-a="again">再玩一局</button><button class="btn sec" data-a="close">看记录</button></div></div>`}
+/* ---------- 手感：声音 + 动画（比较前后两帧，推断刚刚发生了什么） ---------- */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FB={tr:0,raf:0};
+function shake(a){if(RM)return;FB.tr=Math.min(1,FB.tr+a);if(FB.raf)return;let last=performance.now(),k=0;const run=now=>{const dt=(now-last)/1000;last=now;FB.tr=Math.max(0,FB.tr-1.5*dt);k+=dt*30;const q=FB.tr*FB.tr,el=$('#app');
+  if(el)el.style.transform=q>0?`translate(${(10*q*Math.sin(k*1.7)).toFixed(1)}px,${(7*q*Math.sin(k*2.3)).toFixed(1)}px)`:'';
+  if(FB.tr>0)FB.raf=requestAnimationFrame(run);else{FB.raf=0;if(el)el.style.transform=''}};FB.raf=requestAnimationFrame(run)}
+function floatAt(el,text,cls){if(!el)return;const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='floater '+(cls||'');d.textContent=text;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+4)+'px';document.body.append(d);setTimeout(()=>d.remove(),1500)}
+function jolt(el,cls){if(!el||RM)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),700)}
+function banner(t,cls){if(RM)return;const old=$('.banner');if(old)old.remove();const d=document.createElement('div');d.className='banner '+(cls||'');d.innerHTML=`<span>${esc(t)}</span>`;document.body.append(d);setTimeout(()=>d.remove(),1500)}
+function diceShow(roll,total,diff,ok,name){const old=$('.dicebox');if(old)old.remove();const d=document.createElement('div');d.className='dicebox';
+  d.innerHTML=`<div class="dname">${esc(name)}</div><div class="die">${RM?roll:'?'}</div><div class="dsum">合计 ${total} / 需要 ${diff}</div><div class="dres ${ok?'ok':'no'}">${ok?'成功！':'失败'}</div>`;document.body.append(d);
+  if(!RM){let n=0;const die=d.querySelector('.die');const it=setInterval(()=>{die.textContent=1+Math.floor(Math.random()*6);if(++n>9){clearInterval(it);die.textContent=roll;die.classList.add('land')}},60)}
+  setTimeout(()=>d.classList.add('out'),2300);setTimeout(()=>d.remove(),2700)}
+const PHB={intel:'② 情报',propose:'③ 议案',discuss:'③ 讨论',vote:'④ 投票',action:'⑤ 行动',project:'⑤ 共同工程',report:'⑥ 森林日报'};
+let PV=null;
+function hold(ms){const U=S.U;U.hold=Math.max(U.hold||0,Date.now()+ms);clearTimeout(hold.t);hold.t=setTimeout(()=>{render()},U.hold-Date.now()+30)}
+function feel(V){const A=window.CAUDIO;const snd=(n,d)=>A&&A.sfx(n,d);
+  // 配乐
+  if(A){let th='council';if(V.end)th=V.end.win==='keeper'?'dawn':'night';else if(V.res.c>=6||V.res.s<=3||D.GROUPS.filter(g=>V.grp[g.id].sat<25).length>=2||V.round>=7)th='tension';A.setTheme(th)}
+  const P=PV;PV={phase:V.phase,round:V.round,res:Object.assign({},V.res),grp:Object.fromEntries(D.GROUPS.map(g=>[g.id,V.grp[g.id].sat])),logs:V.log.map(l=>l.r+'|'+l.t),need:!!(V.need&&V.need[V.me]),end:!!V.end,exposed:V.exposed};
+  if(!P)return;
+  // 新的记录
+  const lastKey=P.logs[P.logs.length-1];let i=V.log.length-1;const fresh=[];
+  while(i>=0&&(V.log[i].r+'|'+V.log[i].t)!==lastKey){fresh.unshift(V.log[i]);i--}
+  if(i<0)fresh.length=0;
+  let delay=0;
+  fresh.forEach(l=>{
+    if(l.k==='vote'&&V.lastVote){const v=V.lastVote;[0,1,2,3].forEach(s=>snd(v.votes[s]?'stampY':'stampN',.22*s));delay=.95;snd(v.pass?'pass':'fail',delay);if(v.pass)snd('gavel',delay+.35)}
+    else if(l.k==='vote')snd('gavel');
+    else if(l.k==='proj'){const m=l.t.match(/工程「(.+?)」.*破坏牌 (\d) 张，掷出 (\d)，合计 (-?\d+) \/ 需要 (\d+) → (成功|灾难|失败)/);
+      if(m){const ok=m[6]==='成功';snd('dice',delay);setTimeout(()=>diceShow(+m[3],+m[4],+m[5],ok,m[1]),delay*1000);hold(delay*1000+2700);if(+m[2]>0)snd('sab',delay+.7);snd(ok?'win':'bad',delay+.8);if(!ok)setTimeout(()=>shake(m[6]==='灾难'?.7:.4),900);delay+=1.2}}
+    else if(l.k==='accuse'){if(/指控成立/.test(l.t)){snd('reveal');shake(.8);banner('蛀木虫现形！','purple')}else if(/指控错了/.test(l.t)){snd('bad');shake(.5)}else if(/全体投票/.test(l.t)){snd('accuse');banner('指控！','red')}}
+    else if(l.k==='clue')snd('clue',delay);
+    else if(l.k==='later'){snd(/✨/.test(l.t)?'goodnews':'bad',delay);if(!/✨/.test(l.t))shake(.35)}
+  });
+  // 阶段转换
+  if(V.phase!==P.phase){
+    if(V.phase==='crisis'&&V.round!==P.round){const c=E.CR[V.cr];if(!RM){banner('第 '+V.round+' 回合');hold(1100)}if(c.good)snd('goodnews',.5);else{snd(c.swan?'swan':'crisis',.45);setTimeout(()=>shake(c.swan?.9:.55),450)}}
+    else if(V.phase==='report'){const w=Math.max(delay,(S.U.hold||0)>Date.now()?(S.U.hold-Date.now())/1000:0);snd('page',w);snd('ink',w+.2)}
+    else if(PHB[V.phase]&&!(V.phase==='propose'&&P.phase==='vote')){banner(PHB[V.phase]);snd('swish',delay)}
+    if(V.phase==='reveal')snd('card');
+    if(V.phase==='end'){const win=V.end.win==='keeper';snd(win?'win':'lose',.2);banner(win?'守林人获胜':'蛀木虫获胜',win?'':'purple');if(!win)shake(.6)}
+  }
+  // 轮到我
+  if(!P.need&&PV.need&&V.phase!=='end')snd('hint',delay+.1);
+  // 资源浮字
+  ['m','t','f','c','s'].forEach(k=>{const d=V.res[k]-P.res[k];if(!d)return;const el=document.querySelector(`.meter[data-k="${k}"]`);const good=k==='c'?d<0:d>0;
+    setTimeout(()=>{floatAt(el,(d>0?'+':'')+d,good?'up':'dn');jolt(el,'bump')},delay*1000)});
+  if(V.res.m>P.res.m)snd('coin',delay);
+  // 群众反应
+  let sum=0;D.GROUPS.forEach(g=>{const d=V.grp[g.id].sat-P.grp[g.id];if(!d)return;sum+=d;const el=document.querySelector(`.gp[data-g="${g.id}"]`);setTimeout(()=>{floatAt(el,(d>0?'+':'')+d,d>0?'up':'dn');jolt(el,d>0?'hop':'sag')},delay*1000+150)});
+  if(sum>=10)snd('cheer',delay+.2);else if(sum<=-10)snd('boo',delay+.2);
+}
 /* ---------- 点击 ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,v=t.dataset.v;const V=S.V;const U=S.U;
+  const A=window.CAUDIO;if(A){A.init();A.sfx(['pick','og','ot','promise','secg','secp','opick','pcard'].includes(a)?'sel':(a==='draw'?'flip':(a==='tab'?'swish':'tick')))}
   switch(a){
+    case 'tmusic':if(A){A.setPref('music',A.PREF.music>0?0:.7);render()}break;
+    case 'tsfx':if(A){A.setPref('sfx',A.PREF.sfx>0?0:.8);render()}break;
     case 'tab':U.tab=v;render();break;
     case 'ack':send({t:'ack'});break;
     case 'draw':if(t.classList.contains('flip'))break;t.classList.add('flip');setTimeout(()=>send({t:'draw',i:+v}),650);break;

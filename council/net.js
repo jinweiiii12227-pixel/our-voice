@@ -71,7 +71,7 @@ function push(){if(N.role!=='host')return;clearTimeout(pushT);pushT=setTimeout((
   Object.values(N.clients).forEach(cl=>{if(C.G){const V=E.view(C.G,cl.seat);V.log=V.log.slice(-80);sendTo(cl,{t:'view',V})}else sendTo(cl,{t:'lobby',seats:N.seats.map(s=>({name:s.name,on:s.on!==false})),code:N.code})})},40)}
 N.broadcast=push;
 function lobbyUpdate(){if(N.role==='host'&&!N.started)lobby()}
-function lobby(){const box=$('#menu');const link=location.origin+'/council/?room='+N.code;
+function lobby(){const box=$('#menu');const link=location.origin+'/?room='+N.code;
   const seats=N.role==='host'?N.seats:(N.lobbySeats||[]);
   box.innerHTML=`<h2 class="t" style="text-align:center">房间码</h2><div style="text-align:center;font-family:Quest;font-size:48px;letter-spacing:12px;color:#8a3a22">${esc(N.code||'…')}</div>
    ${N.role==='host'?`<button class="btn sec wide" data-a="ncopy" data-v="${esc(link)}">复制邀请链接</button>`:''}
@@ -110,7 +110,7 @@ function leave(){try{N.ch&&A.sb.removeChannel(N.ch)}catch(e){}location.href=loca
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a;
   const nm=()=>cleanName(($('#pn')&&$('#pn').value)||(A.user&&A.user.email&&A.user.email.split('@')[0])||'玩家');
   switch(a){
-    case 'nlogin':A.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/council/'+location.search}});break;
+    case 'nlogin':A.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.search}});break;
     case 'nout':e.preventDefault();A.sb.auth.signOut().finally(()=>location.reload());break;
     case 'nretry':location.reload();break;
     case 'nhost':if(!canPlay())return;N.myName=nm();host(N.myName);break;

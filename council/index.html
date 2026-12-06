@@ -2,8 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<base href="/council/">
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get("class"))location.replace("/classic.html"+location.search)})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>心声 Our Voice · 森林议会（测试版）</title>
+<title>心声 Our Voice · 森林议会</title>
 <meta name="theme-color" content="#2e1c11">
 <link rel="icon" href="../join/favicon.png">
 <link rel="stylesheet" href="style.css">
@@ -11,14 +13,14 @@
 <body>
 <div id="title" class="title"><div class="box">
   <h1>心声</h1><div class="en">OUR VOICE</div>
-  <div class="sub">森林议会 <span class="beta">测试版</span></div>
+  <div class="sub">森林议会</div>
   <div class="pan" id="menu">
     <p class="s" style="margin-top:0">四位领袖要一起救森林，但其中藏着一只<b>蛀木虫</b>。开局时系统随机分配职位，你自己抽阵营。</p>
     <label class="s" for="pn">你的名字</label>
     <input id="pn" class="inp" maxlength="10" placeholder="例如：小明">
     <button class="btn big wide" data-a="solo">单人游戏（你 + 3 个电脑）</button>
     <div id="netmenu"></div>
-    <p class="s" style="text-align:center;margin-bottom:0"><a class="back" href="/" style="color:#8a5a2b">← 回到旧版玩法</a></p>
+    <p class="s" style="text-align:center;margin-bottom:0"><a class="back" href="/classic.html" style="color:#8a5a2b">经典玩法（旧版，含教室模式）</a></p>
   </div>
 </div></div>
 <div id="app" hidden></div>
@@ -26,6 +28,7 @@
 <script src="../vendor/supabase.js"></script>
 <script src="../admin/config.js"></script>
 <script src="../morphdom.min.js"></script>
+<script src="audio.js"></script>
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>

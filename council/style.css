@@ -241,3 +241,40 @@ h3{margin:10px 0 4px;font-weight:400;font-size:calc(var(--fs)*1.15)}
   .cb .ci.xs{width:14px;height:14px}
   .cluebox{display:none}
 }
+
+/* 危机卡 v2：醒目标题 */
+.ccard .alarm{display:inline-block;margin-top:10px;background:var(--alert);color:#fff;padding:1px 10px;border-radius:var(--r);font-size:var(--fss);letter-spacing:2px}
+.ccard.good .alarm{background:var(--good)}
+.ccard .ctitle{font-family:Brush;font-weight:400;font-size:clamp(44px,9vw,64px);line-height:1;margin:8px 0 6px;color:#8a1f12;text-shadow:3px 3px 0 #f0c9a8,0 0 1px #3b0d06;letter-spacing:4px}
+.ccard.good .ctitle{color:#2f6b22;text-shadow:3px 3px 0 #cfe8c0}
+.ccard .forest{font-size:calc(var(--fs)*1.08);margin:6px 0 10px}
+.ccard .ref{margin-top:12px;padding-top:8px;border-top:2px dashed #e3cfae;font-size:var(--fss);color:#7a6248;line-height:1.6}
+
+/* 手感：浮字、横幅、骰子、跳动 */
+.snd{width:34px;height:30px;border-radius:var(--r);background:var(--woodd);color:var(--goldt);box-shadow:0 0 0 2px var(--out);font-size:14px}
+.snd.off{opacity:.45;text-decoration:line-through}
+.floater{position:fixed;z-index:60;transform:translate(-50%,0);pointer-events:none;font-size:calc(var(--fs)*1.25);color:#fff;text-shadow:0 2px 0 #1e110a,0 0 4px #1e110a;animation:floatUp 1.4s var(--e) forwards}
+.floater.up{color:#9ff07a}.floater.dn{color:#ff9f8a}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}15%{opacity:1;transform:translate(-50%,-6px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}
+.bump{animation:bump .5s var(--sp)}@keyframes bump{30%{transform:scale(1.15)}}
+.gp.hop{animation:hop .6s var(--sp)}@keyframes hop{30%{transform:translateY(-10px) scale(1.06)}}
+.gp.sag{animation:sag .6s var(--e)}@keyframes sag{30%{transform:translateY(5px) scale(.95);filter:saturate(.6)}}
+.banner{position:fixed;left:0;right:0;top:34%;z-index:50;pointer-events:none;display:flex;justify-content:center}
+.banner span{background:var(--ink);color:var(--goldt);font-family:Brush;font-size:clamp(34px,7vw,56px);padding:4px 48px;box-shadow:0 0 0 4px var(--out),inset 0 0 0 3px var(--trim);border-radius:var(--r);animation:bannerIn 1.4s var(--e) forwards;letter-spacing:6px}
+.banner.red span{background:var(--red);color:#fff}.banner.purple span{background:var(--purple);color:#fff}
+@keyframes bannerIn{0%{opacity:0;transform:translateX(-60px) skewX(-8deg)}18%{opacity:1;transform:none}78%{opacity:1;transform:none}100%{opacity:0;transform:translateX(60px)}}
+.dicebox{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;background:var(--paper);padding:16px 28px;border-radius:6px;box-shadow:0 0 0 4px var(--out),inset 0 0 0 3px var(--pframe),0 16px 40px rgba(0,0,0,.5);text-align:center;animation:popIn .35s var(--sp) both;min-width:220px}
+.dicebox.out{animation:fadeOut .4s var(--e) forwards}@keyframes fadeOut{to{opacity:0;transform:translate(-50%,-46%)}}
+.dicebox .dname{font-size:var(--fss);color:#6b4a2b;max-width:260px}
+.dicebox .die{width:72px;height:72px;margin:10px auto;display:grid;place-items:center;font-size:40px;background:#fff;border-radius:10px;box-shadow:0 0 0 4px var(--ink),inset 0 -6px 0 #ddd;animation:wob .12s linear infinite}
+.dicebox .die.land{animation:land .35s var(--sp)}
+@keyframes wob{50%{transform:rotate(12deg) scale(.95)}}@keyframes land{0%{transform:scale(1.4)}100%{transform:none}}
+.dicebox .dres{font-family:Brush;font-size:34px;opacity:0;animation:popIn .3s var(--sp) .75s forwards}
+.dicebox .dres.ok{color:#2f7a22}.dicebox .dres.no{color:#b0301a}
+.ccard{animation:slam .55s var(--sp) both}
+@keyframes slam{0%{opacity:0;transform:scale(1.35) rotate(-3deg)}60%{opacity:1;transform:scale(.97) rotate(.5deg)}100%{transform:none}}
+.ccard .ctitle{animation:titleIn .6s var(--sp) .25s both}@keyframes titleIn{0%{opacity:0;transform:scale(1.6);letter-spacing:20px}100%{opacity:1;transform:none}}
+.ccard:not(.good) .alarm{animation:blink 1s steps(2) 3}@keyframes blink{50%{opacity:.35}}
+.paper{animation:paperIn .6s var(--e) both}@keyframes paperIn{0%{opacity:0;transform:translateY(60px) rotate(-4deg)}100%{transform:none}}
+.seat .bub{animation:votePop .45s var(--sp) both}@keyframes votePop{0%{opacity:0;transform:scale(.3) rotate(-12deg)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.floater,.banner{display:none}}
