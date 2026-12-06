@@ -43,7 +43,7 @@ function send(m){if(S.mode==='client'){S.net.sendIntent(m);return}
 function errTxt(r){return({'not usable':'现在不能用这张卡','not your turn':'还没轮到你','cannot accuse':'现在不能指控','cannot amend':'现在不能修正','speaker cannot amend':'议长不能修正自己的议案','need group':'先选一个群体','need player':'先选一个人','bad action':'这个行动现在做不了'}[r])||r}
 function afterChange(){refresh();schedBots()}
 function refresh(){if(S.mode==='client')return render();S.V=E.view(S.G,S.me);if(S.mode==='host')S.net.broadcast();if(S.G.end&&!S.logged){S.logged=1;S.logEvent&&S.logEvent('end',S.mode==='local'?'solo':'online',{win:S.G.end.win,rounds:S.G.end.round})}render()}
-function schedBots(){if(S.botT||S.mode==='client')return;const G=S.G;if(G.end)return;const s=Object.keys(G.need).map(Number).find(x=>G.P[x].bot);if(s===undefined)return;
+function schedBots(){if(S.botT||S.mode==='client')return;if(S.mode==='local'&&window.CTUT&&CTUT.isOpen())return;const G=S.G;if(!G||G.end)return;const s=Object.keys(G.need).map(Number).find(x=>G.P[x].bot);if(s===undefined)return;
   const slow={vote:550,project:650,propose:900,discuss:700,action:600}[G.phase]||380;
   S.botT=setTimeout(()=>{S.botT=null;E.runBots(G,1);refresh();schedBots()},slow)}
 /* ---------- 开局 ---------- */
@@ -59,6 +59,7 @@ function render(){const V=S.V;if(!V)return;
   patch(app,hud(V)+stage(V)+side(V));
   patch($('#ov'),overlay(V));
   try{feel(V)}catch(e){console.error(e)}
+  if(V.phase==='roles'&&window.CTUT&&CTUT.firstEver()&&!S.U.tutAuto){S.U.tutAuto=1;setTimeout(()=>CTUT.open({onDone:()=>{S.U.tutHint=1;render()}}),400)}
 }
 function patch(el,html){if(el._h===html)return;el._h=html;if(window.morphdom){const n=el.cloneNode(false);n.innerHTML=html;morphdom(el,n,{childrenOnly:true,onBeforeElUpdated:(a,b)=>!a.isEqualNode(b)})}else el.innerHTML=html}
 function hud(V){const r=V.res;const sup=Math.round(D.GROUPS.reduce((a,g)=>a+V.grp[g.id].sat,0)/6);
@@ -71,7 +72,7 @@ function hud(V){const r=V.res;const sup=Math.round(D.GROUPS.reduce((a,g)=>a+V.gr
   <span class="meter" data-k="s"><span class="lb">稳定</span>${cells(r.s,10)}<span class="n">${r.s}</span></span>
   <span class="sp"><span class="meter"><span class="lb">支持率</span><span class="n" style="min-width:40px">${sup}%</span></span>
   <span class="tag" style="background:${me.fac==='borer'?'var(--purple)':'var(--good)'}">${RO[me.role].n} · ${me.fac?D.FACTION[me.fac].n:'未抽阵营'}</span>${sndBtns()}</span></header>`}
-function sndBtns(){const P=window.CAUDIO?CAUDIO.PREF:{music:1,sfx:1};return `<button class="snd ${P.music>0?'':'off'}" data-a="tmusic" title="背景音乐" aria-label="背景音乐开关">♪</button><button class="snd ${P.sfx>0?'':'off'}" data-a="tsfx" title="音效" aria-label="音效开关">🔊</button>`}
+function sndBtns(){const P=window.CAUDIO?CAUDIO.PREF:{music:1,sfx:1};return `<button class="snd tutb ${S.U.tutHint&&(S.V&&S.V.round||0)<=1?'hint':''}" data-a="tut" title="怎么玩" aria-label="打开新手教程">?</button><button class="snd ${P.music>0?'':'off'}" data-a="tmusic" title="背景音乐" aria-label="背景音乐开关">♪</button><button class="snd ${P.sfx>0?'':'off'}" data-a="tsfx" title="音效" aria-label="音效开关">🔊</button>`}
 function stage(V){
   const seats=V.P.map((p,i)=>{const [x,y]=SEATPOS[p.role];const dir=x<50?'se':'sw';const need=V.need&&V.need[i];
     const lv=V.lastVote&&V.lastVote.round===V.round&&['action','project','report','propose'].includes(V.phase)?V.lastVote.votes[i]:undefined;
@@ -149,7 +150,7 @@ function winList(V){const w=V.K.win;const avg=D.GROUPS.reduce((a,g)=>a+V.grp[g.i
   const it=[[V.active.length<=w.left&&!V.active.some(a=>E.CR[a.id].swan),'未解决的危机 ≤ '+w.left+'，而且没有黑天鹅'],[V.res.c<=w.c,'危机值 ≤ '+w.c],[V.res.s>=w.s,'稳定度 ≥ '+w.s],[avg>=w.avg,'支持率 ≥ '+w.avg+'%'],[mins>=w.min,'没有群体满意度 < '+w.min],[V.grp.rab.tr==null?null:(D.GROUPS.reduce((a,g)=>a+V.grp[g.id].tr,0)/6>=w.trust),'平均信任度 ≥ '+w.trust+(V.grp.rab.tr==null?'（只有议长知道）':'')],[mins>=25,'没有群体在抗议']];
   return it.map(([ok,t])=>`<li class="${ok?'ok':''}">${esc(t)}</li>`).join('')}
 function meTab(V){const me=V.P[V.me];
-  let h=`<span class="phase">我的身份</span><div class="row"><img class="px" src="${spr(me.role)}" style="width:64px;height:64px" alt=""><div><b style="font-size:20px">${RO[me.role].n}（${RO[me.role].a}）</b><div class="s">${esc(RO[me.role].d)}</div></div></div>`;
+  let h=`<span class="phase">我的身份</span><div class="row"><img class="px" src="${spr(me.role)}" style="width:64px;height:64px" alt=""><div><b style="font-size:20px">${RO[me.role].n}（${RO[me.role].a}）</b><div class="s">${esc(RO[me.role].d)}</div><button class="linkish" data-a="tutrole">📖 我的职位怎么玩</button></div></div>`;
   if(me.fac)h+=`<div class="sec ${me.fac}"><div><b>${D.FACTION[me.fac].n}</b><span class="s">${esc(D.FACTION[me.fac].d)}</span>${me.fac==='borer'?`<div class="s">破坏牌剩 ${me.sab||0} 张</div>`:''}</div></div>`;
   h+=`<h3>秘密行动卡</h3>`;
   const su=V.secUse||[];if(!su.length)h+='<p class="s">没有了。</p>';
@@ -169,17 +170,17 @@ function overlay(V){const need=iNeed(V),me=V.P[V.me],U=S.U;
   if(U.modal==='end'||(V.phase==='end'&&!U.seen.end))return ov(endView(V),'wide');
   if(V.acc&&need==='accvote')return ov(`<div class="pan"><h2 class="t">指控！</h2><p>${pname(V,V.acc.by)} 指控 <b>${pname(V,V.acc.target)}</b> 是蛀木虫。</p><p class="s">≥ 3 票赞成就揭开身份。指错的话稳定度 −2、所有群体信任 −5。</p><div class="votebig"><button class="btn pur" data-a="accvote" data-v="1">赞成揭开</button><button class="btn sec" data-a="accvote" data-v="0">反对</button></div></div>`);
   if(V.amend&&need==='amendvote'){const p=E.PO[V.pol.pick];return ov(`<div class="pan"><h2 class="t">修正案</h2><p>${pname(V,V.amend.by)} 提议把「${esc(p.o[V.pol.opt][0])}」改成「<b>${esc(p.o[V.amend.opt][0])}</b>」</p>${fxChips(p.o[V.amend.opt][1])}<div class="votebig"><button class="btn" data-a="amendvote" data-v="1">赞成修正</button><button class="btn sec" data-a="amendvote" data-v="0">维持原案</button></div></div>`)}
-  if(V.phase==='roles')return ov(`<div class="pan"><h2 class="t">你的职位</h2><img class="roleimg px" src="${spr(me.role)}" alt=""><h2 class="t">${RO[me.role].n}</h2><p>${esc(RO[me.role].d)}</p><div class="end-fac">${V.P.map((p,i)=>`<div><img class="px" src="${spr(p.role)}" style="width:40px;height:40px" alt=""><br>${esc(p.name)}<br><span class="s">${RO[p.role].n}</span></div>`).join('')}</div>${need?'<button class="btn big" data-a="ack">知道了</button>':'<p class="s">等其他人……</p>'}</div>`);
+  if(V.phase==='roles')return ov(`<div class="pan">${window.CTUT&&!CTUT.seenRole(me.role)?CTUT.roleCard(me.role,true):`<h2 class="t">你的职位</h2><img class="roleimg px" src="${spr(me.role)}" alt=""><h2 class="t">${RO[me.role].n}</h2><p>${esc(RO[me.role].d)}</p><p class="s"><button class="linkish" data-a="tutrole">📖 看${RO[me.role].n}的完整玩法</button></p>`}<div class="end-fac rolerow">${V.P.map((p,i)=>`<div><img class="px" src="${spr(p.role)}" style="width:40px;height:40px" alt=""><b>${esc(p.name.replace('（电脑）',''))}</b><span class="s">${RO[p.role].n}${p.bot?' · 电脑':''}${i===V.me?' · 你':''}</span></div>`).join('')}</div>${need?'<button class="btn big" data-a="ack">知道了</button>':'<p class="s">等其他人……</p>'}</div>`);
   if(V.phase==='draw'){if(me.role==='speaker')return ov(`<div class="pan"><h2 class="t">你是议长</h2><div class="cards3"><div class="fcard flip"><div class="b"></div><div class="f face-keeper"><img class="facimg" src="art/fac_keeper.png" alt=""><span class="facname">守林人</span><span class="s">议长一定是守林人</span></div></div></div><p>其他三位部长正在抽阵营：2 张守林人、1 张蛀木虫。</p>${waitingFor(V)}</div>`);
     if(need==='draw'){const n=V.facLeft;let c='';for(let i=0;i<n;i++)c+=`<div class="fcard" data-a="draw" data-v="${i}"><div class="b"></div><div class="f"></div></div>`;return ov(`<div class="pan"><h2 class="t">抽一张阵营卡</h2><p>卡背朝上，自己点一张。抽到什么只有你知道。</p><div class="cards3">${c}</div></div>`)}
     return ov(facReveal(me)+waitingFor(V))}
-  if(V.phase==='reveal')return ov(facReveal(me)+`<div class="pan" style="margin-top:12px"><h3>你的秘密行动卡</h3>${(V.secUse||[]).map(x=>`<div class="sec ${E.SE[x.id].side}"><div><b>${esc(E.SE[x.id].n)}</b><span class="s">${esc(E.SE[x.id].d)}</span></div></div>`).join('')}${me.fac==='borer'?`<p class="s">你还有 ${me.sab} 张「破坏」，可以在共同工程里暗中出。</p>`:''}${need?'<button class="btn big" data-a="ack">开会！</button>':'<p class="s">等其他人……</p>'}</div>`);
+  if(V.phase==='reveal')return ov(facReveal(me)+(window.CTUT&&me.fac&&!CTUT.seenFac(me.fac)?`<div class="pan tg-first" style="margin-top:12px"><h3>第一次当${D.FACTION[me.fac].n}？</h3>${me.fac==='borer'?CTUT.borerTips():CTUT.keeperTips()}</div>`:'')+`<div class="pan" style="margin-top:12px"><h3>你的秘密行动卡</h3>${(V.secUse||[]).map(x=>`<div class="sec ${E.SE[x.id].side}"><div><b>${esc(E.SE[x.id].n)}</b><span class="s">${esc(E.SE[x.id].d)}</span></div></div>`).join('')}${me.fac==='borer'?`<p class="s">你还有 ${me.sab} 张「破坏」，可以在共同工程里暗中出。</p>`:''}${need?'<button class="btn big" data-a="ack">开会！</button>':'<p class="s">等其他人……</p>'}</div>`);
   const held=U.hold&&Date.now()<U.hold;
   if(V.phase==='crisis'&&need&&!U.seen['c'+V.round]&&!held)return ov(crisisCard(V.cr,false,true));
   if(V.phase==='report'&&need&&!U.seen['r'+V.round]&&!held)return ov(newspaper(V,true),'wide');
   return '';
 }
-const ov=(h,cls)=>`<div class="ov"><div class="ovc ${cls||''}">${h}</div></div>`;
+const ov=(h,cls)=>`<div class="ov"><button class="ovhelp" data-a="tut" title="怎么玩" aria-label="打开新手教程">?</button><div class="ovc ${cls||''}">${h}</div></div>`;
 function facReveal(me){const f=me.fac;if(!f)return '';return `<div class="pan"><h2 class="t">你的阵营</h2><div class="cards3"><div class="fcard flip"><div class="b"></div><div class="f face-${f}"><img class="facimg" src="art/fac_${f}.png" alt=""><span class="facname">${D.FACTION[f].n}</span><span class="s">${f==='borer'?'别被发现':'找出蛀木虫'}</span></div></div></div><p>${esc(D.FACTION[f].d)}</p></div>`}
 function crisisCard(id,closeOnly,first){const c=E.CR[id];
   return `<div class="ccard ${c.swan?(c.good?'good':'swan'):''}"><span class="ty">${ci(c.ty,'sm')}${c.swan?(c.good?'意外的好消息':'黑天鹅'):esc(D.CTY[c.ty])}</span>
@@ -272,7 +273,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
     case 'tmusic':if(A){A.setPref('music',A.PREF.music>0?0:.7);render()}break;
     case 'tsfx':if(A){A.setPref('sfx',A.PREF.sfx>0?0:.8);render()}break;
     case 'tab':U.tab=v;render();break;
-    case 'ack':send({t:'ack'});break;
+    case 'ack':if(window.CTUT&&V){const me=V.P[V.me];if(V.phase==='roles')CTUT.markRole(me.role);if(V.phase==='reveal'&&me.fac)CTUT.markFac(me.fac)}send({t:'ack'});break;
+    case 'tut':if(window.CTUT)CTUT.open({page:V?'steps':null,phase:V&&V.phase});break;
+    case 'tutrole':if(window.CTUT&&V)CTUT.open({role:V.P[V.me].role});break;
     case 'draw':if(t.classList.contains('flip'))break;t.classList.add('flip');setTimeout(()=>send({t:'draw',i:+v}),650);break;
     case 'seencrisis':U.seen['c'+V.round]=1;render();break;
     case 'seenreport':U.seen['r'+V.round]=1;render();break;
