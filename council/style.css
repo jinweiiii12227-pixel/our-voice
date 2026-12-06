@@ -198,3 +198,28 @@ h3{margin:10px 0 4px;font-weight:400;font-size:calc(var(--fs)*1.15)}
 .spark{width:100%;height:60px}
 .wl{list-style:none;padding:0;margin:8px 0;text-align:left}
 .wl li{padding:2px 0}.wl li:before{content:"✗ ";color:var(--alert)}.wl li.ok:before{content:"✓ ";color:var(--good)}
+
+/* 主美素材 */
+.gi{image-rendering:pixelated;vertical-align:middle;width:20px;height:20px}
+.gi.xs{width:18px;height:18px;margin-right:1px}
+.gi.em{width:40px;height:40px;display:block;margin:0 auto}
+.gi.lg{width:56px;height:56px;flex:none}
+.ci{image-rendering:pixelated;vertical-align:middle}
+.ci.xs{width:20px;height:20px;margin-right:4px}
+.ci.sm{width:24px;height:24px;margin-right:4px}
+.ccard .ty{display:inline-flex;align-items:center}
+.gp .em{width:36px;height:36px}
+.fcard .b{background:url(art/card_back.jpg) center/cover;box-shadow:0 0 0 4px var(--out)}
+.fcard .b:after{content:none}
+.facimg{width:110px;height:110px;border-radius:50%;box-shadow:0 0 0 3px var(--gold)}
+.face-borer .facimg{box-shadow:0 0 0 3px #8c6bd6}
+.facname{margin:4px 0 0}
+.paper .mast{background:url(art/paper_mast.png) center 0/auto 84px no-repeat;padding:0 0 6px;border-bottom:4px double #2b1d10}
+.paper .mast b{height:84px;line-height:80px;font-size:34px;letter-spacing:8px}
+.paper .mast span{display:block;margin-top:2px}
+.paper .vign{float:left;width:42%;max-width:220px;margin:4px 12px 6px 0;border-radius:3px;box-shadow:0 0 0 2px #b89a66;filter:sepia(.2)}
+.paper .subs{columns:1;overflow:hidden}
+.paper .grid6{clear:both}
+@media (max-width:900px){.gp .em{width:28px;height:28px}.paper .mast{background-size:auto 60px}.paper .mast b{height:60px;line-height:58px;font-size:24px;letter-spacing:4px}.paper .vign{width:100%;max-width:none;float:none;margin:4px 0}}
+
+.ovc .sec{text-align:left}
