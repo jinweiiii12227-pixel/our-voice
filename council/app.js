@@ -13,10 +13,11 @@ const BOTN=['阿栗','小橡','老榆','青苔','松针','蘑菇'];
 const S=window.COUNCIL={mode:null,G:null,V:null,me:0,U:{tab:'gov',sel:{card:0,opt:null,promise:null,decree:false},acted:{},seen:{},sub:null},busy:false};
 /* ---------- 像素字号吸附 ---------- */
 function fit(){const dpr=window.devicePixelRatio||1;const f=t=>12*Math.max(1,Math.round(t*dpr/12))/dpr;const r=document.documentElement.style;
-  const ph=matchMedia('(max-width:900px)').matches;r.setProperty('--fs',f(ph?15:17)+'px');r.setProperty('--fss',f(ph?12:14)+'px')}
+  const ph=matchMedia('(max-width:900px)').matches;r.setProperty('--fs',f(ph?15:17)+'px');r.setProperty('--fss',f(ph?12:14)+'px');r.setProperty('--fsT',f(ph?36:48)+'px')}
 fit();addEventListener('resize',fit);
 /* ---------- 工具 ---------- */
-function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.append(el)}el.textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>el.remove(),2400)}
+function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.append(el)}el.classList.remove('out');el.textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),220)},2400)}
+document.addEventListener('touchstart',()=>{},{passive:true}); // 让 iPhone 显示按下效果
 const spr=(role,dir)=>`../assets/c_${SPR[role]}_${dir||'se'}.png`;
 function fxChips(fx){if(!fx)return '';const out=[];
   ['m','t','f','c','s'].forEach(k=>{if(fx[k]){const good=k==='c'?fx[k]<0:fx[k]>0;out.push(`<span class="chip ${good?'up':'dn'}">${RESN[k]} ${fx[k]>0?'+':''}${fx[k]}</span>`)}});
@@ -56,8 +57,12 @@ window.councilStartSolo=startSolo;
 /* ---------- 画面 ---------- */
 function render(){const V=S.V;if(!V)return;
   const app=$('#app');app.hidden=false;
+  const pk=S.U.tab+'|'+V.phase+'|'+V.round;
   patch(app,hud(V)+stage(V)+side(V));
-  patch($('#ov'),overlay(V));
+  if(S.U.pk!==pk){const pn=$('#panel');if(S.U.pk&&pn&&!RM){pn.classList.remove('swap');void pn.offsetWidth;pn.classList.add('swap')}S.U.pk=pk}
+  const ovEl=$('#ov'),oh=overlay(V),was=ovEl.querySelector('.ov');
+  if(was&&!oh&&!RM){const g=was.cloneNode(true);g.classList.add('ghost');g.removeAttribute('id');g.querySelectorAll('[data-a]').forEach(x=>x.removeAttribute('data-a'));document.body.append(g);setTimeout(()=>g.remove(),260)}
+  patch(ovEl,oh);
   try{feel(V)}catch(e){console.error(e)}
   if(V.phase==='roles'&&window.CTUT&&CTUT.firstEver()&&!S.U.tutAuto){S.U.tutAuto=1;setTimeout(()=>CTUT.open({onDone:()=>{S.U.tutHint=1;render()}}),400)}
 }
@@ -84,7 +89,7 @@ function stage(V){
       <span class="plate"><b>${esc(p.name)}</b><span class="rl">${RO[p.role].n}${p.bot?' · 电脑':''}</span></span></div>`}).join('');
   const act=(V.active||[]).map(a=>{const c=E.CR[a.id];return `<div class="cb ${a.age===0?'new':''}">${ci(c.ty,'xs')}<b>${esc(D.CTY[c.ty])}</b> <span class="cn">${esc(c.n)}</span><span class="cd"> · 难度 ${c.diff}${a.age?` · 拖了 ${a.age} 回合`:''}</span></div>`}).join('');
   const clues=(V.clues||[]).filter(c=>c.r===V.round).slice(-3).map(c=>`<div class="clue">🔍 ${esc(c.t)}</div>`).join('');
-  const crowd=D.GROUPS.map(g=>{const x=V.grp[g.id],m=mood(x.sat);return `<div class="gp ${m}" data-g="${g.id}" title="${g.n}：满意度 ${x.sat}"><span class="mood">${MOODE[m]}</span>${gi(g.id,'em')}<span class="nm">${g.n}</span><span class="bar"><i style="width:${x.sat}%"></i></span>${x.tr!=null?`<span class="tr">信任 ${x.tr}</span>`:''}</div>`}).join('');
+  const crowd=D.GROUPS.map(g=>{const x=V.grp[g.id],m=mood(x.sat);return `<div class="gp ${m}" data-g="${g.id}" title="${g.n}：满意度 ${x.sat}"><span class="mood">${MOODE[m]}</span>${gi(g.id,'em')}<span class="nm">${g.n}</span><span class="bar"><i style="transform:scaleX(${x.sat/100})"></i></span>${x.tr!=null?`<span class="tr">信任 ${x.tr}</span>`:''}</div>`}).join('');
   return `<main class="stage"><div class="world"><span class="fire"></span>${seats}</div><div class="crisisbar">${act}</div><div class="cluebox">${clues}</div><div class="crowd">${crowd}</div></main>`}
 function side(V){const t=S.U.tab;const me=V.P[V.me];const usable=(V.secUse||[]).some(x=>x.ok);
   const tabs=[['gov','议会'],['grp','群众'],['me','我的'+(usable?' ●':'')],['log','记录']].map(([k,n])=>`<button class="${t===k?'on':''}" data-a="tab" data-v="${k}">${n}</button>`).join('');
@@ -92,8 +97,8 @@ function side(V){const t=S.U.tab;const me=V.P[V.me];const usable=(V.secUse||[]).
   return `<aside class="side"><nav class="tabs">${tabs}</nav><section class="pan" id="panel">${body}</section></aside>`}
 const PHN={roles:'分配职位',draw:'抽阵营',reveal:'看身份',crisis:'① 危机',intel:'② 情报',propose:'③ 议案',discuss:'③ 讨论',vote:'④ 投票',action:'⑤ 行动',project:'⑤ 共同工程',report:'⑥ 森林日报',end:'结束'};
 function waitingFor(V){const n=Object.keys(V.need||{}).map(Number);if(!n.length)return '';return `<div class="wait s">等待：${n.map(i=>esc(V.P[i].name)).join('、')}</div>`}
-function polCard(V,pid,{pick,interactive,cardIdx}){const p=E.PO[pid];
-  return `<div class="pcard"><div class="ph"><b>${esc(p.n)}</b><span class="s">${esc(p.ref)}</span></div>${p.o.map((o,i)=>`<button class="op ${pick===i?'on':''}" ${interactive?`data-a="pick" data-c="${cardIdx}" data-v="${i}"`:'disabled'}><span class="k">${'ABCD'[i]}</span>${esc(o[0])}<br>${fxChips(o[1])}${o[2]?`<span class="later">${esc(laterTxt(o[2]))}</span>`:''}</button>`).join('')}</div>`}
+function polCard(V,pid,{pick,interactive,cardIdx,rej}){const p=E.PO[pid];
+  return `<div class="pcard"><div class="ph"><b>${esc(p.n)}</b><span class="s">${esc(p.ref)}</span></div>${p.o.map((o,i)=>`<button class="op ${pick===i?'on':''} ${rej===i?'rej':''}" ${interactive&&rej!==i?`data-a="pick" data-c="${cardIdx}" data-v="${i}"`:'disabled'}><span class="k">${'ABCD'[i]}</span>${esc(o[0])}${rej===i?'<span class="rejt">刚被否决</span>':''}<br>${fxChips(o[1])}${o[2]?`<span class="later">${esc(laterTxt(o[2]))}</span>`:''}</button>`).join('')}</div>`}
 function gov(V){const ph=V.phase,me=V.P[V.me],need=iNeed(V);let h=`<span class="phase">${PHN[ph]||ph}</span>`;
   const pol=V.pol;
   if(ph==='roles'||ph==='draw'||ph==='reveal')return h+`<p>新的一局开始了。看弹出来的卡片。</p>`+waitingFor(V);
@@ -105,7 +110,8 @@ function gov(V){const ph=V.phase,me=V.P[V.me],need=iNeed(V);let h=`<span class="
     if(need==='propose'){const sel=S.U.sel;const pc=pol.cards;
       h+=`<h3>你是议长：从两张政策里选一个选项提案${pol.tries===2?'（第二次：要换选项或换卡）':''}</h3>`;
       h+=`<div class="row">${pc.map((pid,i)=>`<button class="btn ${sel.card===i?'':'sec'}" data-a="pcard" data-v="${i}">${esc(E.PO[pid].n)}</button>`).join('')}</div>`;
-      h+=polCard(V,pc[sel.card],{pick:sel.opt,interactive:true,cardIdx:sel.card});
+      const rej=pol.tries===2&&pc[sel.card]===pol.pick?pol.opt:null;if(rej!=null&&sel.opt===rej)sel.opt=null;
+      h+=polCard(V,pc[sel.card],{pick:sel.opt,interactive:true,cardIdx:sel.card,rej});
       h+=`<h3>承诺（可不选）：下回合我会照顾…</h3><div class="gsel">${D.GROUPS.map(g=>`<button class="${sel.promise===g.id?'on':''}" data-a="promise" data-v="${g.id}">${gi(g.id,'xs')}${g.n}</button>`).join('')}</div><p class="s">兑现：该群体信任 +10；跳票：信任 −15。</p>`;
       const canDecree=!V.decreeUsed&&!(V.noDecree>=V.round);
       if(canDecree)h+=`<label class="row s"><input type="checkbox" data-a="decree" ${sel.decree?'checked':''}> 发布紧急法令（整局一次：不用投票直接通过，所有群体信任 −5）</label>`;

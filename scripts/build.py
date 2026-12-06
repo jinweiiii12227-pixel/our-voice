@@ -63,6 +63,7 @@ if AUTH:
 game = game.replace('/*FONT*/', font_b64(game))
 game = game.replace('__BUILD__', hashlib.sha1(game.encode()).hexdigest()[:10])  # 版本号：内容变了才会变
 # 旧玩法已下架（2026-12-07）：不再输出 classic.html，源码留在 src/ 备查
+import runpy; runpy.run_path(os.path.join(ROOT, 'scripts', 'px_subset.py'))  # 游戏文字有改动时，像素字体子集跟着更新
 # 首页 = 森林议会（council/index.html 里有 <base href="/council/">，放在根目录也能正确载入）
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(open(os.path.join(ROOT, 'council', 'index.html'), encoding='utf-8').read())
 tool = read('src/pixel-tool.src.html')

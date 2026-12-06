@@ -1,4 +1,4 @@
-@font-face{font-family:PX;src:url(../fonts/fusion-pixel-12px-proportional-sc.woff) format('woff');font-display:block}
+/* 像素字体在 px-font.css（scripts/px_subset.py 自动产生） */
 [hidden]{display:none!important}
 @font-face{font-family:Brush;src:url(brush.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Quest;src:url(quest.woff2) format('woff2');font-display:swap}
@@ -362,3 +362,46 @@ h3{margin:10px 0 4px;font-weight:400;font-size:calc(var(--fs)*1.15)}
 @media (prefers-reduced-motion:reduce){.snd.tutb.hint{animation:none}}
 .rolerow b.fn{font-weight:700;margin-top:2px}
 .end-fac div.borer .s{color:#c7b6ff}
+/* ===== v2 丝滑度 + 危机标题（2026-12-07） ===== */
+/* 危机卡标题：像素字、深墨色、不要阴影 */
+.ccard .ctitle{font-family:PX,'PingFang SC',sans-serif;font-weight:400;font-size:var(--fsT,48px);line-height:1.25;color:var(--ink);text-shadow:none;letter-spacing:0;margin:10px 0 4px;animation:ctIn .42s var(--e) .12s both}
+.ccard.good .ctitle{color:#2f6b22;text-shadow:none}
+.ccard.swan .ctitle{color:#2a1d3a}
+@keyframes ctIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* 触控：没有滑鼠的装置不要 hover 悬浮（不然点完会卡在浮起状态） */
+@media (hover:none){.btn:hover:not(:disabled){transform:none;filter:none}.fcard:hover:not(.flip){transform:none}}
+button,[data-a]{touch-action:manipulation}
+/* 所有可点的东西都有按下回馈 */
+.tabs button,.op,.gsel button,.snd,.linkish,.ovhelp,.tut-top nav button,.tut-x{transition:transform .18s var(--e),background-color .18s,color .18s}
+.tabs button:active,.op:active,.gsel button:active,.snd:active,.ovhelp:active,.tut-top nav button:active,.tut-x:active{transform:scale(.95);transition-duration:.05s}
+.op:active{transform:scale(.985)}
+/* 面板换内容：淡入 */
+#panel.swap{animation:panelIn .26s var(--e) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 弹窗离开：淡出缩小，不再瞬间消失 */
+.ov.ghost{pointer-events:none;animation:ovOut .24s var(--e) forwards}
+.ov.ghost .ovc{animation:ovcOut .24s var(--e) forwards}
+@keyframes ovOut{to{opacity:0}}
+@keyframes ovcOut{to{opacity:0;transform:scale(.96) translateY(8px)}}
+/* 满意度条用 transform，不重排版 */
+.gp .bar i{width:100%;right:0;transform-origin:left center;transition:transform .7s var(--e)}
+/* 动画中的角色、篝火交给 GPU */
+.seat .spr,.fire,.gp,.banner,.dicebox,.floater{will-change:transform}
+/* 「?」提示：用光环放大，不再每帧重画阴影 */
+.snd.tutb.hint{animation:none;position:relative}
+.snd.tutb.hint::after{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 0 3px var(--gold);animation:ring 1.4s var(--e) infinite;pointer-events:none}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.45)}}
+/* 吐司淡出 */
+.toast.out{animation:toastOut .22s var(--e) forwards}
+@keyframes toastOut{to{opacity:0;transform:translate(-50%,8px)}}
+/* 切换分页：底线滑动感 */
+.tabs button.on{transition:background-color .2s,color .2s}
+@media (prefers-reduced-motion:reduce){#panel.swap,.ccard .ctitle,.snd.tutb.hint::after{animation:none}}
+/* 掷骰框：用 inset+margin 置中，动画的 transform 不会再把它推歪 */
+.dicebox{left:0;right:0;top:0;bottom:0;margin:auto;width:fit-content;height:fit-content;transform:none}
+.dicebox.out{animation:diceOut .4s var(--e) forwards}
+@keyframes diceOut{to{opacity:0;transform:translateY(12px) scale(.96)}}
+.toast{left:0;right:0;margin:0 auto;width:fit-content;max-width:calc(100% - 32px);transform:none}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+.op.rej{opacity:.5;filter:grayscale(.6)}
+.op .rejt{display:inline-block;margin-left:8px;background:var(--alert);color:#fff;font-size:var(--fss);padding:0 6px;border-radius:var(--r);vertical-align:middle}
