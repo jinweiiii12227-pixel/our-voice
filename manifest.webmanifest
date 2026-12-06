@@ -1,0 +1,17 @@
+{
+  "name": "心声 Our Voice · 森林议会",
+  "short_name": "心声",
+  "description": "四位领袖一起救森林，其中藏着一只蛀木虫。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f2b43",
+  "theme_color": "#2e1c11",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
