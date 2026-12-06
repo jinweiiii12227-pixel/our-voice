@@ -62,13 +62,13 @@ if AUTH:
     game = game.replace('<script src="peerjs.min.js"></script>', '<script src="vendor/supabase.js"></script>\n<script src="peerjs.min.js"></script>', 1)
 game = game.replace('/*FONT*/', font_b64(game))
 game = game.replace('__BUILD__', hashlib.sha1(game.encode()).hexdigest()[:10])  # 版本号：内容变了才会变
-open(os.path.join(ROOT, 'classic.html'), 'w', encoding='utf-8').write(game)
+# 旧玩法已下架（2026-12-07）：不再输出 classic.html，源码留在 src/ 备查
 # 首页 = 森林议会（council/index.html 里有 <base href="/council/">，放在根目录也能正确载入）
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(open(os.path.join(ROOT, 'council', 'index.html'), encoding='utf-8').read())
 tool = read('src/pixel-tool.src.html')
 os.makedirs(os.path.join(ROOT, 'tools'), exist_ok=True)
 open(os.path.join(ROOT, 'tools', 'pixel.html'), 'w', encoding='utf-8').write(tool.replace('/*FONT*/', font_b64(tool)))
-print('built classic.html (经典玩法), index.html (森林议会) and tools/pixel.html')
+print('built index.html (森林议会) and tools/pixel.html')
 import re
 
 # 安全响应头：允许连到你的 Supabase；后台页面 /admin 的设定也一起生成

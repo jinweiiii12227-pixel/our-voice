@@ -60,5 +60,17 @@
       ]
     }
   ],
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/classic.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/classic",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }
