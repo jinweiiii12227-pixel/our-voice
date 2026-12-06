@@ -223,3 +223,21 @@ h3{margin:10px 0 4px;font-weight:400;font-size:calc(var(--fs)*1.15)}
 @media (max-width:900px){.gp .em{width:28px;height:28px}.paper .mast{background-size:auto 60px}.paper .mast b{height:60px;line-height:58px;font-size:24px;letter-spacing:4px}.paper .vign{width:100%;max-width:none;float:none;margin:4px 0}}
 
 .ovc .sec{text-align:left}
+
+/* 手机版篝火广场整理 */
+@media (max-width:900px){
+  .world{width:max(118cqw,177cqh);height:max(78.667cqw,118cqh)}
+  .seat .spr{width:clamp(40px,15cqh,64px);height:clamp(40px,15cqh,64px)}
+  .seat .plate{padding:0 5px;font-size:11px;line-height:1.3;max-width:84px;overflow:hidden;text-overflow:ellipsis}
+  .seat .plate b{font-size:11px}
+  .seat .st{width:18px;min-width:18px;height:18px;font-size:10px;top:-2px;right:-8px}
+  .seat .fac{display:none}
+  .seat.l .bub,.seat.r .bub{bottom:auto;top:18%;margin:0;padding:2px 6px;font-size:11px}
+  .seat.l .bub{right:calc(100% - 6px)}
+  .seat.r .bub{left:calc(100% - 6px)}
+  .crisisbar{left:4px;top:4px;right:4px;max-width:none;flex-direction:row;gap:4px;overflow:hidden}
+  .cb{padding:2px 6px;font-size:11px;white-space:nowrap;max-width:48%;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+  .cb .cd{display:none}
+  .cb .ci.xs{width:14px;height:14px}
+  .cluebox{display:none}
+}

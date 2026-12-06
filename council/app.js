@@ -75,11 +75,11 @@ function stage(V){
     const lv=V.lastVote&&V.lastVote.round===V.round&&['action','project','report','propose'].includes(V.phase)?V.lastVote.votes[i]:undefined;
     const bub=lv===undefined?'':`<span class="bub ${lv?'yes':'no'}">${lv?'赞成':'反对'}</span>`;
     const facTag=p.fac==='borer'&&(V.exposed||V.end||i===V.me)?'<span class="fac tag" style="background:var(--purple)">蛀木虫</span>':(p.role==='speaker'?'<span class="fac tag" style="background:var(--good)">守林人</span>':'');
-    return `<div class="seat ${i===V.me?'me':''} ${need?'turn':''}" style="left:${x}%;top:${y}%">${bub}${facTag}
+    return `<div class="seat ${x<50?'l':'r'} ${i===V.me?'me':''} ${need?'turn':''}" style="left:${x}%;top:${y}%">${bub}${facTag}
       ${need?'<span class="st wait">…</span>':(V.phase!=='end'&&V.round?'<span class="st ok">✓</span>':'')}
       <img class="spr px" src="${spr(p.role,dir)}" alt="${esc(RO[p.role].a)}">
       <span class="plate"><b>${esc(p.name)}</b><span class="rl">${RO[p.role].n}${p.bot?' · 电脑':''}</span></span></div>`}).join('');
-  const act=(V.active||[]).map(a=>{const c=E.CR[a.id];return `<div class="cb ${a.age===0?'new':''}">${ci(c.ty,'xs')}<b>${esc(D.CTY[c.ty])}</b> ${esc(c.n)} · 难度 ${c.diff}${a.age?` · 拖了 ${a.age} 回合`:''}</div>`}).join('');
+  const act=(V.active||[]).map(a=>{const c=E.CR[a.id];return `<div class="cb ${a.age===0?'new':''}">${ci(c.ty,'xs')}<b>${esc(D.CTY[c.ty])}</b> <span class="cn">${esc(c.n)}</span><span class="cd"> · 难度 ${c.diff}${a.age?` · 拖了 ${a.age} 回合`:''}</span></div>`}).join('');
   const clues=(V.clues||[]).filter(c=>c.r===V.round).slice(-3).map(c=>`<div class="clue">🔍 ${esc(c.t)}</div>`).join('');
   const crowd=D.GROUPS.map(g=>{const x=V.grp[g.id],m=mood(x.sat);return `<div class="gp ${m}" title="${g.n}：满意度 ${x.sat}"><span class="mood">${MOODE[m]}</span>${gi(g.id,'em')}<span class="nm">${g.n}</span><span class="bar"><i style="width:${x.sat}%"></i></span>${x.tr!=null?`<span class="tr">信任 ${x.tr}</span>`:''}</div>`}).join('');
   return `<main class="stage"><div class="world"><span class="fire"></span>${seats}</div><div class="crisisbar">${act}</div><div class="cluebox">${clues}</div><div class="crowd">${crowd}</div></main>`}
