@@ -360,3 +360,5 @@ h3{margin:10px 0 4px;font-weight:400;font-size:calc(var(--fs)*1.15)}
 .rolerow b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-weight:400}
 .rolerow .s{font-size:11px;line-height:1.3}
 @media (prefers-reduced-motion:reduce){.snd.tutb.hint{animation:none}}
+.rolerow b.fn{font-weight:700;margin-top:2px}
+.end-fac div.borer .s{color:#c7b6ff}

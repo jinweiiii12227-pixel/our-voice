@@ -209,7 +209,7 @@ function newspaper(V,first){const R=V.report;if(!R)return '';
 function endView(V){const e=V.end;if(!e)return '';const win=e.win==='keeper';
   const h=V.history||[];const W=300,H=60;const lo=Math.min(30,...h.map(x=>x.avg))-5,hi=Math.max(70,...h.map(x=>x.avg))+5;const yy=v=>H-((v-lo)/(hi-lo))*H;const pts=h.map((x,i)=>`${(i/(Math.max(1,h.length-1)))*W},${yy(x.avg)}`).join(' ');const goal=yy(V.K.win.avg);
   return `<div class="pan"><h2 class="t" style="font-size:40px">${win?'🌿 守林人获胜':'🐛 蛀木虫获胜'}</h2><p>${esc(e.why)}</p>
-  <div class="end-fac">${V.P.map(p=>`<div class="${p.fac==='borer'?'borer':''}"><img class="px" src="${spr(p.role)}" style="width:44px;height:44px" alt=""><br>${esc(p.name)}<br><span class="s">${RO[p.role].n}</span><br><b>${p.fac?D.FACTION[p.fac].n:''}</b></div>`).join('')}</div>
+  <div class="end-fac rolerow">${V.P.map((p,i)=>`<div class="${p.fac==='borer'?'borer':''}"><img class="px" src="${spr(p.role)}" style="width:44px;height:44px" alt=""><b>${esc(p.name.replace('（电脑）',''))}</b><span class="s">${RO[p.role].n}${p.bot?' · 电脑':''}${i===V.me?' · 你':''}</span><b class="fn">${p.fac?D.FACTION[p.fac].n:''}</b></div>`).join('')}</div>
   ${h.length>1?`<h3>支持率走势</h3><svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${goal}" y2="${goal}" stroke="#5fbf4a" stroke-width="2" stroke-dasharray="6 4"/><polyline fill="none" stroke="#3b2414" stroke-width="3" points="${pts}"/></svg><p class="s">虚线是获胜门槛 ${V.K.win.avg}%</p>`:''}
   <h3>获胜条件</h3><ul class="wl">${winList(V)}</ul>
   <div class="row" style="justify-content:center"><button class="btn big" data-a="again">再玩一局</button><button class="btn sec" data-a="close">看记录</button></div></div>`}
